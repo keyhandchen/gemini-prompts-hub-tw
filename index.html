@@ -2,31 +2,36 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>Gemini 專屬提示詞一站式點選庫（繁中整合版）</title>
   <style>
     :root {
-      color-scheme: light dark;
-      /* 護眼暖紙 × 莫蘭迪鼠尾草綠 */
-      --bg: light-dark(#f4f1ea, #161817);
-      --surface: light-dark(#fcfbf8, #1f2220);
-      --surface-subtle: light-dark(#ede8de, #282c2a);
-      --border: light-dark(#e3ddd1, #323835);
-      --text: light-dark(#262a28, #ecebe6);
-      --text-muted: light-dark(#616864, #9da5a0);
-      --accent: light-dark(#3b7a67, #6eb39c);
-      --accent-hover: light-dark(#2f6655, #83c4ae);
-      --accent-soft: light-dark(#e6f0ec, #21342e);
-      --accent-text: light-dark(#28594a, #9bd3c0);
-      --success: light-dark(#2f7d5b, #52b788);
-      --star: light-dark(#c27820, #e5a94c);
-      --shadow: light-dark(0 1px 3px rgba(45, 42, 34, 0.05), 0 2px 8px rgba(0, 0, 0, 0.32));
-      --shadow-lg: light-dark(0 12px 30px rgba(45, 42, 34, 0.1), 0 18px 44px rgba(0, 0, 0, 0.55));
+      color-scheme: light;
+      /* 淺莫蘭迪霧灰底 × 活潑蒂芬尼藍 */
+      --bg: #edf0ef;
+      --surface: #fbfcfc;
+      --surface-subtle: #e2e8e7;
+      --border: #d4dfdd;
+      --text: #243030;
+      --text-muted: #5a6c6c;
+      --accent: #12b5b0;
+      --accent-hover: #0d9994;
+      --accent-on: #ffffff;
+      --accent-soft: #dcf3f2;
+      --accent-text: #0a6b68;
+      --success: #169884;
+      --star: #d68b24;
+      --shadow: 0 2px 6px rgba(36, 48, 48, 0.05);
+      --shadow-lg: 0 14px 32px rgba(18, 181, 176, 0.14);
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    button, a, summary, input, textarea {
+      touch-action: manipulation;
+    }
 
     body {
       margin: 0;
@@ -37,9 +42,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Clean Non-Blocking Top Header */
+    /* Clean Non-Blocking Top Header with Tiffany Ribbon */
     .topbar {
       background: var(--surface);
+      border-top: 4px solid var(--accent);
       border-bottom: 1px solid var(--border);
     }
 
@@ -70,13 +76,14 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #3b7a67, #5b8f7d);
+      background: linear-gradient(135deg, #0abab5, #38dcd5);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 18px;
       font-weight: 700;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(10, 186, 181, 0.28);
     }
 
     .brand h1 {
@@ -194,7 +201,7 @@
     .tab[aria-selected="true"] {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--accent-on);
     }
 
     .tab .count {
@@ -365,18 +372,18 @@
     .btn-primary:hover {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--accent-on);
     }
 
     dialog .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--accent-on);
     }
     dialog .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      color: #fff;
+      color: var(--accent-on);
     }
 
     .card-actions .btn { flex: 1; padding: 7px 10px; font-size: 12.5px; }
@@ -666,9 +673,62 @@
       text-decoration: underline;
     }
 
+    /* iPad / Tablet (<= 1024px) */
+    @media (max-width: 1024px) {
+      .topbar-inner { padding: 14px 16px 12px; }
+      .container { padding: 16px 16px 48px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+      .search-wrap { flex: 1 1 220px; max-width: none; }
+    }
+
+    /* Mobile & Touch Devices (<= 640px) */
     @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 12px 14px; gap: 10px; }
+      .header-row { gap: 8px; }
+      .brand { width: 100%; margin-right: 0; }
+      .brand h1 { font-size: 16.5px; }
       .brand p { display: none; }
+      .search-wrap { flex: 1 1 100%; width: 100%; }
+      /* 16px prevents iOS Safari auto-zoom on focus */
+      .search-input, .var-field input, .prompt-textarea { font-size: 16px; }
+      .fav-toggle {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .tab { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
+      .cats-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .cats-bar::-webkit-scrollbar { display: none; }
+      .cat-pill { flex-shrink: 0; min-height: 34px; }
+      .status-bar { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 14px; }
+      .card-actions .btn { min-height: 40px; font-size: 13px; }
+      dialog:modal {
+        width: calc(100vw - 14px);
+        max-height: 92dvh;
+        border-radius: 14px;
+      }
+      .dialog-header { padding: 14px 16px 12px; }
+      .dialog-header h1 { font-size: 17px; }
+      .dialog-body { padding: 12px 16px; }
+      .prompt-textarea { min-height: 200px; }
+      .dialog-footer {
+        padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .dialog-footer-right { width: 100%; }
+      .dialog-footer-right .btn,
+      .dialog-footer > .btn { width: 100%; min-height: 42px; }
     }
   </style>
 </head>
@@ -679,8 +739,8 @@
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">✦</div>
           <div>
-            <h1>Gemini ＆ 三大 AI 提示詞點選庫</h1>
-            <p>Gemini 專屬 × GPT / Claude 通用 × 台灣專家角色 × 去 AI 味寫作規則</p>
+            <h1 id="brandTitle">Gemini ＆ 三大 AI 提示詞點選庫</h1>
+            <p id="brandSubtitle">Gemini 專屬 × GPT / Claude 通用 × 台灣專家角色 × 去 AI 味寫作規則</p>
           </div>
         </div>
 
@@ -691,15 +751,18 @@
         </div>
 
         <button id="favFilterBtn" class="fav-toggle" type="button" aria-pressed="false">
-          <span>★</span> 我的最愛 <span id="favCount">0</span>
+          <span>★</span> <span id="favLabel">我的最愛</span> <span id="favCount">0</span>
         </button>
         <button id="globalPersonaToggle" class="fav-toggle" type="button" aria-pressed="false" title="切換是否自動在所有提示詞帶入您的個性">
           <span>🎭</span> <span id="globalPersonaLabel">個性套用：關</span>
         </button>
         <button id="howToUseBtn" class="fav-toggle" type="button">
-          <span>📖</span> 如何使用
+          <span>📖</span> <span id="howToUseLabel">如何使用</span>
         </button>
-        <a class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+        <button id="uiLangToggle" class="fav-toggle" type="button" title="切換介面語言 / Switch UI Language">
+          <span>🌐</span> <span id="uiLangLabel">EN</span>
+        </button>
+        <a id="openGeminiLink" class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
           ✦ 開啟 Gemini ↗
         </a>
       </div>
@@ -712,7 +775,7 @@
     <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
     <div class="status-bar">
       <span id="resultCount">載入中...</span>
-      <span>點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem</span>
+      <span id="statusHint">點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem</span>
     </div>
     <section id="cardsGrid" class="grid" aria-live="polite"></section>
     <div id="loadMoreWrap" class="load-more-wrap" hidden>
@@ -721,7 +784,7 @@
   </main>
 
   <footer class="site-footer">
-    <a href="mailto:keyhandchen@gmail.com" title="寄信給 keyhandchen@gmail.com">✉ keyhand協作</a>
+    <a id="footerCollabLink" href="mailto:keyhandchen@gmail.com" title="寄信給 keyhandchen@gmail.com">✉ keyhand協作</a>
   </footer>
 
   <dialog id="promptDialog" closedby="any" aria-labelledby="dialogTitle">
@@ -748,14 +811,14 @@
       </div>
 
       <div id="varsBox" class="vars-box" hidden>
-        <div class="vars-title">✏️ 偵測到可替換欄位，直接填寫即可即時套入下方提示詞：</div>
+        <div id="varsTitle" class="vars-title">✏️ 偵測到可替換欄位，直接填寫即可即時套入下方提示詞：</div>
         <div id="varsGrid" class="vars-grid"></div>
       </div>
 
       <details id="personaPanel" class="persona-box" open>
         <summary>
-          <span>🎭 匯入我的個性與語氣（每條提示詞皆可客製化）</span>
-          <span style="font-size:12px; font-weight:500; color:var(--text-muted);">點此展開／收合</span>
+          <span id="personaPanelTitle">🎭 匯入我的個性與語氣（每條提示詞皆可客製化）</span>
+          <span id="personaToggleHint" style="font-size:12px; font-weight:500; color:var(--text-muted);">點此展開／收合</span>
         </summary>
         <div class="persona-content">
           <div class="persona-presets" id="personaPresets">
@@ -767,20 +830,20 @@
           </div>
           <div class="vars-grid">
             <div class="var-field">
-              <label for="personaRole">我的身分／職稱</label>
+              <label id="lblPersonaRole" for="personaRole">我的身分／職稱</label>
               <input id="personaRole" type="text" placeholder="例如：專案經理 / 行銷主管 / 業務總監">
             </div>
             <div class="var-field">
-              <label for="personaAudience">對象（給誰看）</label>
+              <label id="lblPersonaAudience" for="personaAudience">對象（給誰看）</label>
               <input id="personaAudience" type="text" placeholder="例如：總經理 / 大客戶 / 團隊夥伴 / 自己閱讀">
             </div>
             <div class="var-field">
-              <label for="personaTone">我的說話習慣與個性</label>
+              <label id="lblPersonaTone" for="personaTone">我的說話習慣與個性</label>
               <input id="personaTone" type="text" placeholder="例如：直接先講重點、敢講風險、不喜歡客套話">
             </div>
             <div class="var-field">
-              <label for="personaAvoid">禁用雷詞（去 AI 味）</label>
-              <input id="personaAvoid" type="text" placeholder="例如：總而言之、值得注意的是、賦能、抓手">
+              <label id="lblPersonaAvoid" for="personaAvoid">不想出現的詞彙（去 AI 味）</label>
+              <input id="personaAvoid" type="text" placeholder="例如：總而言之、值得注意的是、顯著提升">
             </div>
           </div>
           <div class="persona-actions">
@@ -797,7 +860,7 @@
       <button id="dialogFavBtn" class="btn" type="button">☆ 加入最愛</button>
       <div class="dialog-footer-right">
         <form method="dialog">
-          <button class="btn" type="submit">關閉</button>
+          <button id="dialogCloseTextBtn" class="btn" type="submit">關閉</button>
         </form>
         <button id="dialogCopyBtn" class="btn btn-primary" type="button" autofocus>📋 一鍵複製完整提示詞</button>
       </div>
@@ -807,35 +870,18 @@
   <dialog id="guideDialog" closedby="any" aria-labelledby="guideDialogTitle">
     <div class="dialog-header">
       <div>
-        <div class="badges"><span class="badge">快速上手指南</span></div>
+        <div class="badges"><span id="guideBadge" class="badge">快速上手指南</span></div>
         <h1 id="guideDialogTitle">📖 如何使用本提示詞點選庫</h1>
-        <p>4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答</p>
+        <p id="guideSubtitle">4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答</p>
       </div>
       <form method="dialog">
         <button class="close-icon-btn" type="submit" aria-label="關閉使用說明">✕</button>
       </form>
     </div>
-    <div class="dialog-body" style="gap:12px; font-size:14px;">
-      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
-        <strong>1. 挑選場景分頁或搜尋關鍵字</strong><br>
-        依需求點選上方分頁（如「✨ Gemini 專屬」「📊 商務報表與簡報」「🤝 客戶簡報攻略」「🚀 Antigravity 專用」），或按 <code>/</code> 鍵直接搜尋（例如輸入「射手座」「週報」「面試」）。
-      </div>
-      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
-        <strong>2. 設定一次「我的個性」（全站自動套用）</strong><br>
-        點開任一張卡片，在「🎭 匯入我的個性與語氣」中挑選風格或填入您的職稱、對象、說話習慣與禁用雷詞，再點 <strong>「💾 記住並全域自動套用」</strong>。之後點任何卡片都會自動帶入您的專屬語氣，徹底去除 AI 罐頭感。
-      </div>
-      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
-        <strong>3. 填寫欄位並一鍵複製</strong><br>
-        若提示詞內含 <code>[欄位]</code>，會自動出現輸入框讓您填寫並即時更新；沒時間填也可以直接在卡片上點 <strong>「⚡ 一鍵複製」</strong>。
-      </div>
-      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
-        <strong>4. 貼到 Gemini 或建立專屬 Gem</strong><br>
-        點右上角 <strong>「✦ 開啟 Gemini ↗」</strong>，把複製好的內容直接貼進對話框；若是「Gem 系統指令」或「台灣專家角色」，建議貼進 Gemini 的 <strong>Gem「指令」欄</strong>，以後每次對話都能長期維持該專業角色！
-      </div>
-    </div>
+    <div id="guideBody" class="dialog-body" style="gap:12px; font-size:14px;"></div>
     <div class="dialog-footer" style="justify-content:flex-end;">
       <form method="dialog">
-        <button class="btn btn-primary" type="submit" autofocus>我知道了，開始使用</button>
+        <button id="guideDoneBtn" class="btn btn-primary" type="submit" autofocus>我知道了，開始使用</button>
       </form>
     </div>
   </dialog>
@@ -846,20 +892,199 @@
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
-      const SOURCES = [
-        { id: "gemini-special", label: "✨ Gemini 專屬" },
-        { id: "business-docs", label: "📊 商務報表與簡報" },
-        { id: "client-pitch", label: "🤝 客戶簡報攻略" },
-        { id: "antigravity", label: "🚀 Antigravity 專用" },
-        { id: "latest-2026", label: "🔥 2025–2026 最新" },
-        { id: "universal", label: "🌐 三大 AI 通用" },
-        { id: "zh-templates", label: "繁中實用模板" },
-        { id: "agents", label: "台灣專家角色" },
-        { id: "writing", label: "台灣去 AI 味寫作" },
-        { id: "guides", label: "提示工程指南" },
-        { id: "all", label: "全部" },
+      const UI_LANG_KEY = "prompts_chat_ui_lang_v1";
+      let uiLang = "zh-TW";
+      try {
+        const storedLang = localStorage.getItem(UI_LANG_KEY);
+        if (storedLang === "en" || storedLang === "zh-TW") uiLang = storedLang;
+      } catch {}
+
+      const I18N = {
+        "zh-TW": {
+          docTitle: "Gemini ＆ 三大 AI 提示詞點選庫（台灣繁中整合版）",
+          brandTitle: "Gemini ＆ 三大 AI 提示詞點選庫",
+          brandSubtitle: "Gemini 專屬 × GPT / Claude 通用 × 台灣專家角色 × 去 AI 味寫作規則",
+          searchPlaceholder: "搜尋 Gemini 提示詞、角色、關鍵字（按 / 快速搜尋）",
+          favLabel: "我的最愛",
+          howToUse: "如何使用",
+          openGemini: "✦ 開啟 Gemini ↗",
+          uiSwitchLabel: "EN",
+          personaGlobalOn: "個性套用：開（全站自動）",
+          personaGlobalOff: "個性套用：關",
+          statusHint: "點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem",
+          allCat: "全部",
+          showingPrefix: (shown, total) => `顯示 ${shown.toLocaleString()} / 共 ${total.toLocaleString()} 筆`,
+          emptyState: "找不到符合條件的提示詞，請試著更換關鍵字或切換上方分頁。",
+          loadMore: (rem) => `載入更多（剩餘 ${rem.toLocaleString()} 筆）`,
+          cardOpen: "檢視與填寫",
+          cardCopy: "⚡ 一鍵複製",
+          toastCopied: "✓ 已複製！直接貼到 Gemini / ChatGPT / Claude 即可",
+          toastCopiedPersona: "✓ 已自動帶入您的個性並複製！",
+          toastFavAdded: "★ 已加入我的最愛",
+          toastFavRemoved: "已取消收藏",
+          toastGlobalOn: "🎭 已開啟全站自動套用個性！所有卡片複製皆會帶入",
+          toastGlobalOff: "已暫停全站自動套用個性",
+          toastPresetApplied: (name) => `已套用「${name}」到提示詞！`,
+          toastPersonaOn: "✓ 已匯入您的個性設定到提示詞！",
+          toastPersonaOff: "已取消匯入個性區塊",
+          toastPersonaSaved: "💾 已記住並開啟全站自動套用！之後每張卡片都會自動帶入您的個性",
+          defaultAvoid: "總而言之、值得注意的是、顯著提升、全面改善",
+          enterPlaceholder: (label) => `輸入 ${label}...`,
+          footerCollab: "✉ keyhand協作",
+          varsTitle: "✏️ 偵測到可替換欄位，直接填寫即可即時套入下方提示詞：",
+          personaPanelTitle: "🎭 匯入我的個性與語氣（每條提示詞皆可客製化）",
+          personaToggleHint: "點此展開／收合",
+          lblRole: "我的身分／職稱",
+          phRole: "例如：專案經理 / 行銷主管 / 業務總監",
+          lblAudience: "對象（給誰看）",
+          phAudience: "例如：總經理 / 大客戶 / 團隊夥伴 / 自己閱讀",
+          lblTone: "我的說話習慣與個性",
+          phTone: "例如：直接先講重點、敢講風險、不喜歡客套話",
+          lblAvoid: "不想出現的詞彙（去 AI 味）",
+          phAvoid: "例如：總而言之、值得注意的是、顯著提升",
+          applyPersona: "🎭 匯入個性到下方提示詞",
+          appliedPersona: "✓ 已匯入個性（點擊取消）",
+          savePersona: "💾 記住並全域自動套用",
+          boostOff: "✨ 套用 Gemini 繁中強化格式",
+          boostOn: "✓ 已套用 Gemini 繁中強化格式",
+          favAdd: "☆ 加入最愛",
+          favRemove: "★ 已收藏（點擊取消）",
+          closeBtn: "關閉",
+          copyFull: "📋 一鍵複製完整提示詞",
+          langZhBtn: "繁體中文版",
+          langEnBtn: "英文原版",
+          presets: {
+            pragmatic: "務實冷靜主管風",
+            advisor: "親切專業顧問風",
+            data: "犀利數據決策風",
+            story: "說故事提案魅力風",
+            daily: "自然台灣日常風",
+          },
+          sources: {
+            "gemini-special": "✨ Gemini 專屬",
+            "business-docs": "📊 商務報表與簡報",
+            "client-pitch": "🤝 客戶簡報攻略",
+            "antigravity": "🚀 Antigravity 專用",
+            "latest-2026": "🔥 2025–2026 最新",
+            "universal": "🌐 三大 AI 通用",
+            "zh-templates": "繁中實用模板",
+            "agents": "台灣專家角色",
+            "writing": "台灣去 AI 味寫作",
+            "guides": "提示工程指南",
+            "all": "全部",
+          },
+          guideBadge: "快速上手指南",
+          guideTitle: "📖 如何使用本提示詞點選庫",
+          guideSubtitle: "4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答",
+          guideDone: "我知道了，開始使用",
+          guideSteps: [
+            ["1. 挑選場景分頁或搜尋關鍵字", "依需求點選上方分頁（如「✨ Gemini 專屬」「📊 商務報表與簡報」「🤝 客戶簡報攻略」「🚀 Antigravity 專用」），或按 <code>/</code> 鍵直接搜尋（例如輸入「射手座」「週報」「面試」）。"],
+            ["2. 設定一次「我的個性」（全站自動套用）", "點開任一張卡片，在「🎭 匯入我的個性與語氣」中挑選風格或填入您的職稱、對象、說話習慣與不想出現的詞彙，再點 <strong>「💾 記住並全域自動套用」</strong>。之後點任何卡片都會自動帶入您的專屬語氣，徹底去除 AI 罐頭感。"],
+            ["3. 填寫欄位並一鍵複製", "若提示詞內含 <code>[欄位]</code>，會自動出現輸入框讓您填寫並即時更新；沒時間填也可以直接在卡片上點 <strong>「⚡ 一鍵複製」</strong>。"],
+            ["4. 貼到 Gemini 或建立專屬 Gem", "點右上角 <strong>「✦ 開啟 Gemini ↗」</strong>，把複製好的內容直接貼進對話框；若是「Gem 系統指令」或「台灣專家角色」，建議貼進 Gemini 的 <strong>Gem「指令」欄</strong>，以後每次對話都能長期維持該專業角色！"],
+          ],
+        },
+        "en": {
+          docTitle: "Gemini & AI Prompts Hub (Taiwan zh-TW / EN)",
+          brandTitle: "Gemini & AI Prompts Hub",
+          brandSubtitle: "Gemini Exclusive × GPT / Claude Universal × Persona & Anti-AI-Slop",
+          searchPlaceholder: "Search prompts, roles, keywords (press / to focus)",
+          favLabel: "Favorites",
+          howToUse: "How to Use",
+          openGemini: "✦ Open Gemini ↗",
+          uiSwitchLabel: "繁中",
+          personaGlobalOn: "Persona: ON (Global)",
+          personaGlobalOff: "Persona: OFF",
+          statusHint: "Click any card to customize placeholders & persona, or click Copy for instant use",
+          allCat: "All",
+          showingPrefix: (shown, total) => `Showing ${shown.toLocaleString()} of ${total.toLocaleString()}`,
+          emptyState: "No matching prompts found. Try another keyword or switch tabs.",
+          loadMore: (rem) => `Load more (${rem.toLocaleString()} remaining)`,
+          cardOpen: "Open & Customize",
+          cardCopy: "⚡ Copy",
+          toastCopied: "✓ Copied! Paste into Gemini / ChatGPT / Claude",
+          toastCopiedPersona: "✓ Copied with your custom persona!",
+          toastFavAdded: "★ Added to Favorites",
+          toastFavRemoved: "Removed from Favorites",
+          toastGlobalOn: "🎭 Global Persona ON! Auto-applied to all cards",
+          toastGlobalOff: "Global Persona paused",
+          toastPresetApplied: (name) => `Applied "${name}" to prompt!`,
+          toastPersonaOn: "✓ Persona applied to prompt!",
+          toastPersonaOff: "Persona block removed",
+          toastPersonaSaved: "💾 Saved & enabled globally for all cards!",
+          defaultAvoid: "In conclusion, It is worth noting, Empower, Leverage, Delve, Testament",
+          enterPlaceholder: (label) => `Enter ${label}...`,
+          footerCollab: "✉ Collaborate with keyhand",
+          varsTitle: "✏️ Detected placeholders — fill in to update the prompt live:",
+          personaPanelTitle: "🎭 Import My Persona & Tone (Customize any prompt)",
+          personaToggleHint: "Click to expand / collapse",
+          lblRole: "My Role / Title",
+          phRole: "e.g. Project Manager / Marketing Lead / Sales Director",
+          lblAudience: "Target Audience",
+          phAudience: "e.g. CEO / Key Client / Cross-functional Team",
+          lblTone: "My Tone & Style",
+          phTone: "e.g. Direct, conclusion-first, candid about risks, no fluff",
+          lblAvoid: "Banned AI Clichés",
+          phAvoid: "e.g. In conclusion, It is worth noting, Empower, Leverage",
+          applyPersona: "🎭 Apply Persona to Prompt",
+          appliedPersona: "✓ Persona Applied (Click to remove)",
+          savePersona: "💾 Save & Auto-Apply Globally",
+          boostOff: "✨ Apply Gemini Structured Boost",
+          boostOn: "✓ Gemini Boost Applied",
+          favAdd: "☆ Add to Favorites",
+          favRemove: "★ Favorited (Click to remove)",
+          closeBtn: "Close",
+          copyFull: "📋 Copy Full Prompt",
+          langZhBtn: "Traditional Chinese",
+          langEnBtn: "English Original",
+          presets: {
+            pragmatic: "Pragmatic Executive",
+            advisor: "Friendly Advisor",
+            data: "Sharp Data-Driven",
+            story: "Engaging Storyteller",
+            daily: "Natural Everyday",
+          },
+          sources: {
+            "gemini-special": "✨ Gemini Exclusive",
+            "business-docs": "📊 Business Reports & Slides",
+            "client-pitch": "🤝 Client Pitch Playbook",
+            "antigravity": "🚀 Antigravity Agent",
+            "latest-2026": "🔥 2025–2026 Latest",
+            "universal": "🌐 Universal (Gemini/GPT/Claude)",
+            "zh-templates": "Taiwan zh-TW Templates",
+            "agents": "Expert Personas",
+            "writing": "Taiwan Anti-AI Writing",
+            "guides": "Prompting Guides",
+            "all": "All",
+          },
+          guideBadge: "Quick Start Guide",
+          guideTitle: "📖 How to Use This Prompts Hub",
+          guideSubtitle: "4 simple steps to get personalized, zero-fluff outputs from Gemini, GPT, or Claude",
+          guideDone: "Got it, let's start",
+          guideSteps: [
+            ["1. Pick a tab or search by keyword", "Browse curated tabs above (e.g., Gemini Exclusive, Business Reports & Slides, Client Pitch Playbook, Antigravity Agent) or press <code>/</code> to search instantly."],
+            ["2. Set your Persona once (Auto-apply globally)", "Open any card, choose a preset or enter your role, audience, tone, and banned clichés under 🎭 Import My Persona, then click <strong>Save & Auto-Apply Globally</strong>."],
+            ["3. Fill placeholders & copy in one click", "If a prompt contains <code>[placeholders]</code>, input fields appear automatically and update the prompt live—or click <strong>⚡ Copy</strong> directly on any card."],
+            ["4. Paste into Gemini or save as a Gem", "Click <strong>✦ Open Gemini ↗</strong> and paste directly into chat, or paste system prompts into a <strong>Gemini Gem</strong> for reusable specialized workflows."],
+          ],
+        },
+      };
+
+      const t = (key) => I18N[uiLang][key];
+      const SOURCES_ORDER = [
+        "gemini-special",
+        "business-docs",
+        "client-pitch",
+        "antigravity",
+        "latest-2026",
+        "universal",
+        "zh-templates",
+        "agents",
+        "writing",
+        "guides",
+        "all",
       ];
-      const SOURCE_LABEL_MAP = Object.fromEntries(SOURCES.map(s => [s.id, s.label]));
+      const getSourceLabel = (id) => (I18N[uiLang].sources[id] || id);
 
       const FAV_KEY = "prompts_chat_favorites_v1";
       let favorites = new Set();
@@ -889,6 +1114,9 @@
       const globalPersonaToggle = $("globalPersonaToggle");
       const globalPersonaLabel = $("globalPersonaLabel");
       const howToUseBtn = $("howToUseBtn");
+      const howToUseLabel = $("howToUseLabel");
+      const uiLangToggle = $("uiLangToggle");
+      const uiLangLabel = $("uiLangLabel");
       const guideDialog = $("guideDialog");
       const sourceTabs = $("sourceTabs");
       const categoryBar = $("categoryBar");
@@ -926,7 +1154,7 @@
       }
 
       async function copyText(text, customMsg) {
-        const msg = customMsg || "✓ 已複製！直接貼到 Gemini / ChatGPT / Claude 即可";
+        const msg = customMsg || t("toastCopied");
         try {
           await navigator.clipboard.writeText(text);
           showToast(msg);
@@ -949,10 +1177,10 @@
       function toggleFavorite(id) {
         if (favorites.has(id)) {
           favorites.delete(id);
-          showToast("已取消收藏");
+          showToast(t("toastFavRemoved"));
         } else {
           favorites.add(id);
-          showToast("★ 已加入我的最愛");
+          showToast(t("toastFavAdded"));
         }
         saveFavorites();
         renderCards();
@@ -967,15 +1195,15 @@
           counts[item.source] = (counts[item.source] || 0) + 1;
         }
         sourceTabs.innerHTML = "";
-        for (const s of SOURCES) {
+        for (const sid of SOURCES_ORDER) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "tab";
           btn.role = "tab";
-          btn.setAttribute("aria-selected", String(state.source === s.id));
-          btn.innerHTML = `${s.label} <span class="count">${(counts[s.id] || 0).toLocaleString()}</span>`;
+          btn.setAttribute("aria-selected", String(state.source === sid));
+          btn.innerHTML = `${getSourceLabel(sid)} <span class="count">${(counts[sid] || 0).toLocaleString()}</span>`;
           btn.addEventListener("click", () => {
-            state.source = s.id;
+            state.source = sid;
             state.category = "全部";
             state.shown = state.pageSize;
             renderTabs();
@@ -994,11 +1222,18 @@
         });
       }
 
+      const getCat = (item) => (uiLang === "en" && item.categoryEn) ? item.categoryEn : item.category;
+      const getTitle = (item) => (uiLang === "en" && item.titleEn) ? item.titleEn : item.title;
+      const getSummary = (item) => (uiLang === "en" && item.summaryEn) ? item.summaryEn : item.summary;
+      const getPrompt = (item) => (uiLang === "en" && item.promptEn) ? item.promptEn : item.prompt;
+
       function renderCategories() {
         const base = getSourceItems();
         const catCounts = new Map();
+        const catDisplay = new Map();
         for (const item of base) {
           catCounts.set(item.category, (catCounts.get(item.category) || 0) + 1);
+          if (!catDisplay.has(item.category)) catDisplay.set(item.category, getCat(item));
         }
         const sortedCats = [...catCounts.entries()].sort((a, b) => b[1] - a[1]);
 
@@ -1008,7 +1243,7 @@
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = `cat-pill${state.category === "全部" ? " active" : ""}`;
-        allBtn.textContent = `全部 (${base.length})`;
+        allBtn.textContent = `${t("allCat")} (${base.length})`;
         allBtn.addEventListener("click", () => {
           state.category = "全部";
           state.shown = state.pageSize;
@@ -1021,7 +1256,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `cat-pill${state.category === cat ? " active" : ""}`;
-          btn.textContent = `${cat} (${count})`;
+          btn.textContent = `${catDisplay.get(cat)} (${count})`;
           btn.addEventListener("click", () => {
             state.category = cat;
             state.shown = state.pageSize;
@@ -1042,6 +1277,9 @@
             item.summary.toLowerCase().includes(q) ||
             item.category.toLowerCase().includes(q) ||
             item.prompt.toLowerCase().includes(q) ||
+            (item.titleEn && item.titleEn.toLowerCase().includes(q)) ||
+            (item.summaryEn && item.summaryEn.toLowerCase().includes(q)) ||
+            (item.categoryEn && item.categoryEn.toLowerCase().includes(q)) ||
             (item.promptEn && item.promptEn.toLowerCase().includes(q))
           );
         });
@@ -1049,11 +1287,11 @@
 
       function renderCards() {
         const filtered = getFilteredItems();
-        resultCount.textContent = `顯示 ${Math.min(state.shown, filtered.length).toLocaleString()} / 共 ${filtered.length.toLocaleString()} 筆`;
+        resultCount.textContent = t("showingPrefix")(Math.min(state.shown, filtered.length), filtered.length);
 
         cardsGrid.innerHTML = "";
         if (filtered.length === 0) {
-          cardsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">找不到符合條件的提示詞，請試著更換關鍵字或切換上方分頁。</div>`;
+          cardsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${t("emptyState")}</div>`;
           loadMoreWrap.hidden = true;
           return;
         }
@@ -1070,14 +1308,14 @@
           top.className = "card-top";
           const badges = document.createElement("div");
           badges.className = "badges";
-          badges.innerHTML = `<span class="badge">${escapeHtml(item.category)}</span>` +
-            (state.source === "all" ? `<span class="badge subtle">${escapeHtml(SOURCE_LABEL_MAP[item.source] || "")}</span>` : "");
+          badges.innerHTML = `<span class="badge">${escapeHtml(getCat(item))}</span>` +
+            (state.source === "all" ? `<span class="badge subtle">${escapeHtml(getSourceLabel(item.source))}</span>` : "");
 
           const star = document.createElement("button");
           star.type = "button";
           star.className = `star-btn${isFav ? " active" : ""}`;
           star.textContent = isFav ? "★" : "☆";
-          star.setAttribute("aria-label", isFav ? "取消收藏" : "加入最愛");
+          star.setAttribute("aria-label", isFav ? t("favRemove") : t("favAdd"));
           star.addEventListener("click", (e) => {
             e.stopPropagation();
             toggleFavorite(item.id);
@@ -1087,11 +1325,11 @@
 
           const h2 = document.createElement("h2");
           h2.className = "card-title";
-          h2.textContent = item.title;
+          h2.textContent = getTitle(item);
 
           const p = document.createElement("p");
           p.className = "card-summary";
-          p.textContent = item.summary;
+          p.textContent = getSummary(item);
 
           const actions = document.createElement("div");
           actions.className = "card-actions";
@@ -1099,7 +1337,7 @@
           const openBtn = document.createElement("button");
           openBtn.type = "button";
           openBtn.className = "btn";
-          openBtn.textContent = "檢視與填寫";
+          openBtn.textContent = t("cardOpen");
           openBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             openDialog(item);
@@ -1108,11 +1346,12 @@
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "btn btn-primary";
-          copyBtn.textContent = "⚡ 一鍵複製";
+          copyBtn.textContent = t("cardCopy");
           copyBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const out = globalPersonaEnabled ? item.prompt + buildPersonaBlock() : item.prompt;
-            copyText(out, globalPersonaEnabled ? "✓ 已自動帶入您的個性並複製！" : null);
+            const rawPrompt = getPrompt(item);
+            const out = globalPersonaEnabled ? rawPrompt + buildPersonaBlock() : rawPrompt;
+            copyText(out, globalPersonaEnabled ? t("toastCopiedPersona") : null);
           });
 
           actions.append(openBtn, copyBtn);
@@ -1123,7 +1362,7 @@
 
         cardsGrid.appendChild(frag);
         loadMoreWrap.hidden = filtered.length <= state.shown;
-        loadMoreBtn.textContent = `載入更多（剩餘 ${(filtered.length - state.shown).toLocaleString()} 筆）`;
+        loadMoreBtn.textContent = t("loadMore")(filtered.length - state.shown);
       }
 
       function escapeHtml(str) {
@@ -1133,7 +1372,7 @@
       function updateDialogFavBtn() {
         if (!activeItem) return;
         const isFav = favorites.has(activeItem.id);
-        dialogFavBtn.textContent = isFav ? "★ 已收藏（點擊取消）" : "☆ 加入最愛";
+        dialogFavBtn.textContent = isFav ? t("favRemove") : t("favAdd");
       }
 
       function buildPlaceholders(text) {
@@ -1174,7 +1413,7 @@
           lbl.textContent = label;
           const inp = document.createElement("input");
           inp.type = "text";
-          inp.placeholder = `輸入 ${label}...`;
+          inp.placeholder = t("enterPlaceholder")(label);
           inp.addEventListener("input", () => {
             values.set(token, inp.value);
             updatePrompt();
@@ -1185,6 +1424,9 @@
       }
 
       function wrapForGemini(text) {
+        if (activeLang === "en" || uiLang === "en") {
+          return `# Task Instruction\n${text}\n\n# Gemini Output Guidelines\n- Write clearly, directly, and naturally without generic AI fluff.\n- Lead with the key takeaway, then organize details with clean bullet points or tables.\n- If any context is missing, ask 1–2 targeted questions at the end.`;
+        }
         return `# 任務指令\n${text}\n\n# Gemini 輸出規範\n- 請使用自然流暢的台灣繁體中文回答，避免中國用語與制式 AI 套話。\n- 先給重點結論，再用條列或表格整理細節。\n- 若有需要我補充的背景資訊，請在最後提出 1～2 個關鍵問題。`;
       }
 
@@ -1193,13 +1435,17 @@
         geminiBoosted = false;
         geminiBoostBtn.setAttribute("aria-pressed", "false");
         geminiBoostBtn.classList.remove("btn-primary");
-        geminiBoostBtn.textContent = "✨ 套用 Gemini 繁中強化格式";
+        geminiBoostBtn.textContent = t("boostOff");
         for (const btn of langSwitch.querySelectorAll(".lang-btn")) {
           btn.classList.toggle("active", btn.dataset.lang === lang);
         }
-        basePromptTemplate = (lang === "en" && activeItem.promptEn) ? activeItem.promptEn : activeItem.prompt;
+        const useEn = (lang === "en");
+        dialogTitle.textContent = (useEn && activeItem.titleEn) ? activeItem.titleEn : activeItem.title;
+        dialogSummary.textContent = (useEn && activeItem.summaryEn) ? activeItem.summaryEn : activeItem.summary;
+        basePromptTemplate = (useEn && activeItem.promptEn) ? activeItem.promptEn : activeItem.prompt;
         dialogTextarea.value = basePromptTemplate;
         buildPlaceholders(basePromptTemplate);
+        if (personaApplied) syncPersonaIntoTextarea();
       }
 
       geminiBoostBtn.addEventListener("click", () => {
@@ -1207,7 +1453,7 @@
         geminiBoosted = !geminiBoosted;
         geminiBoostBtn.setAttribute("aria-pressed", String(geminiBoosted));
         geminiBoostBtn.classList.toggle("btn-primary", geminiBoosted);
-        geminiBoostBtn.textContent = geminiBoosted ? "✓ 已套用 Gemini 繁中強化格式" : "✨ 套用 Gemini 繁中強化格式";
+        geminiBoostBtn.textContent = geminiBoosted ? t("boostOn") : t("boostOff");
         const current = dialogTextarea.value;
         if (geminiBoosted) {
           dialogTextarea.value = wrapForGemini(current);
@@ -1219,35 +1465,60 @@
 
       const PERSONA_KEY = "prompts_chat_persona_v1";
       const PERSONA_PRESETS = {
-        pragmatic: {
-          tone: "務實冷靜、先講結論再補細節、少用形容詞、敢直接指出風險與取捨，像資深主管親筆寫的筆記",
-          avoid: "總而言之、值得注意的是、賦能、抓手、顯著提升、全面優化",
+        "zh-TW": {
+          pragmatic: {
+            tone: "務實冷靜、先講結論再補細節、少用形容詞、敢直接指出風險與取捨，像資深主管親筆寫的筆記",
+            avoid: "總而言之、值得注意的是、顯著提升、全面改善、全面最佳化",
+          },
+          advisor: {
+            tone: "親切專業但不過度客套、善用白話與具體案例、語氣穩重有說服力、給對方清楚選擇",
+            avoid: "總而言之、不言而喻、眾所周知、賦能、深耕",
+          },
+          data: {
+            tone: "犀利簡潔、一切拿數字與事實說話、優先用表格與對比呈現、直接收尾在可執行方案",
+            avoid: "大幅成長、非常亮眼、顯著成效、總而言之、值得關注",
+          },
+          story: {
+            tone: "有畫面感與節奏感、從聽眾最在意的真實場景切入、口語自然像真人上台分享、避免說教",
+            avoid: "在當今快速變化的時代、總而言之、值得注意的是、全方位",
+          },
+          daily: {
+            tone: "像台灣朋友自然聊天、白話好懂、不裝腔作勢、直接給我實用的做法與重點",
+            avoid: "總而言之、值得注意的是、賦能、在當今時代",
+          },
         },
-        advisor: {
-          tone: "親切專業但不過度客套、善用白話與具體案例、語氣穩重有說服力、給對方清楚選擇",
-          avoid: "總而言之、不言而喻、眾所周知、賦能、深耕",
-        },
-        data: {
-          tone: "犀利簡潔、一切拿數字與事實說話、優先用表格與對比呈現、直接收尾在可執行方案",
-          avoid: "大幅成長、非常亮眼、顯著成效、總而言之、值得關注",
-        },
-        story: {
-          tone: "有畫面感與節奏感、從聽眾最在意的真實場景切入、口語自然像真人上台分享、避免說教",
-          avoid: "在當今快速變化的時代、總而言之、值得注意的是、全方位",
-        },
-        daily: {
-          tone: "像台灣朋友自然聊天、白話好懂、不裝腔作勢、直接給我實用的做法與重點",
-          avoid: "總而言之、值得注意的是、賦能、在當今時代",
+        "en": {
+          pragmatic: {
+            tone: "Pragmatic, calm, conclusion-first, minimal adjectives, candid about risks and trade-offs, written like a senior leader's own memo",
+            avoid: "In conclusion, It is worth noting, Empower, Leverage, Delve, Seamlessly",
+          },
+          advisor: {
+            tone: "Warm yet professional, plain language with concrete examples, reassuring and persuasive, offering clear options",
+            avoid: "In conclusion, Needless to say, Empower, Testament, Game-changer",
+          },
+          data: {
+            tone: "Sharp, concise, numbers-first, structured tables and comparisons, ending with actionable next steps",
+            avoid: "Significant growth, Remarkable, In conclusion, Worth noting, Synergize",
+          },
+          story: {
+            tone: "Vivid and well-paced, opening with the audience's real-world pain point, natural spoken rhythm, zero lecturing",
+            avoid: "In today's fast-paced world, In conclusion, It is worth noting, Holistic",
+          },
+          daily: {
+            tone: "Natural, friendly, clear everyday English, no pretension, straight to practical takeaways",
+            avoid: "In conclusion, It is worth noting, Empower, Delve",
+          },
         },
       };
 
       let personaApplied = false;
       let globalPersonaEnabled = false;
       const PERSONA_MARKER = "\n\n# 個人風格與語氣匯入（請完全照此個性撰寫，去除 AI 罐頭感）\n";
+      const PERSONA_MARKER_EN = "\n\n# Personal Style & Tone Override (Write authentically in this voice, zero AI fluff)\n";
 
       function updateGlobalPersonaUI() {
         globalPersonaToggle.setAttribute("aria-pressed", String(globalPersonaEnabled));
-        globalPersonaLabel.textContent = globalPersonaEnabled ? "個性套用：開（全站自動）" : "個性套用：關";
+        globalPersonaLabel.textContent = globalPersonaEnabled ? t("personaGlobalOn") : t("personaGlobalOff");
       }
 
       function persistPersona(autoFlag) {
@@ -1262,6 +1533,10 @@
         } catch {}
       }
 
+      function isCjk(str) {
+        return /[\u4e00-\u9fff]/.test(str || "");
+      }
+
       function loadSavedPersona() {
         try {
           const saved = JSON.parse(localStorage.getItem(PERSONA_KEY) || "null");
@@ -1269,13 +1544,13 @@
             personaRole.value = saved.role || "";
             personaAudience.value = saved.audience || "";
             personaTone.value = saved.tone || "";
-            personaAvoid.value = saved.avoid || "總而言之、值得注意的是、賦能、抓手、顯著提升";
+            personaAvoid.value = saved.avoid || t("defaultAvoid");
             globalPersonaEnabled = Boolean(saved.autoApply);
             updateGlobalPersonaUI();
             return;
           }
         } catch {}
-        personaAvoid.value = "總而言之、值得注意的是、賦能、抓手、顯著提升";
+        personaAvoid.value = t("defaultAvoid");
         updateGlobalPersonaUI();
       }
 
@@ -1283,11 +1558,27 @@
         globalPersonaEnabled = !globalPersonaEnabled;
         updateGlobalPersonaUI();
         persistPersona(globalPersonaEnabled);
-        showToast(globalPersonaEnabled ? "🎭 已開啟全站自動套用個性！所有卡片複製皆會帶入" : "已暫停全站自動套用個性");
+        showToast(globalPersonaEnabled ? t("toastGlobalOn") : t("toastGlobalOff"));
       });
 
       function buildPersonaBlock() {
+        const useEn = (activeLang === "en" || uiLang === "en");
         const lines = [];
+        if (useEn) {
+          const r = personaRole.value.trim();
+          const a = personaAudience.value.trim();
+          const tn = personaTone.value.trim();
+          const av = personaAvoid.value.trim();
+          if (r && !isCjk(r)) lines.push(`- My Role: ${r}`);
+          if (a && !isCjk(a)) lines.push(`- Target Audience: ${a}`);
+          if (tn && !isCjk(tn)) lines.push(`- Tone & Style: ${tn}`);
+          if (av && !isCjk(av)) lines.push(`- Banned Clichés: ${av}`);
+          else lines.push(`- Banned Clichés: ${I18N.en.defaultAvoid}`);
+          if (lines.length <= 1) {
+            lines.unshift("- Tone & Style: Authentic, direct, conclusion-first, written like a real human rather than generic AI output");
+          }
+          return PERSONA_MARKER_EN + lines.join("\n");
+        }
         if (personaRole.value.trim()) lines.push(`- 我的身分：${personaRole.value.trim()}`);
         if (personaAudience.value.trim()) lines.push(`- 對象：${personaAudience.value.trim()}`);
         if (personaTone.value.trim()) lines.push(`- 個人語氣與習慣：${personaTone.value.trim()}`);
@@ -1299,7 +1590,9 @@
       }
 
       function stripPersonaBlock(text) {
-        const idx = text.indexOf(PERSONA_MARKER);
+        let idx = text.indexOf(PERSONA_MARKER);
+        if (idx !== -1) return text.slice(0, idx);
+        idx = text.indexOf(PERSONA_MARKER_EN);
         return idx === -1 ? text : text.slice(0, idx);
       }
 
@@ -1311,7 +1604,8 @@
       personaPresets.addEventListener("click", (e) => {
         const btn = e.target.closest(".preset-chip");
         if (!btn) return;
-        const p = PERSONA_PRESETS[btn.dataset.preset];
+        const langPack = PERSONA_PRESETS[uiLang] || PERSONA_PRESETS["zh-TW"];
+        const p = langPack[btn.dataset.preset];
         if (!p) return;
         for (const c of personaPresets.querySelectorAll(".preset-chip")) {
           c.classList.toggle("active", c === btn);
@@ -1319,9 +1613,9 @@
         personaTone.value = p.tone;
         personaAvoid.value = p.avoid;
         personaApplied = true;
-        applyPersonaBtn.textContent = "✓ 已匯入個性（點擊取消）";
+        applyPersonaBtn.textContent = t("appliedPersona");
         syncPersonaIntoTextarea();
-        showToast(`已套用「${btn.textContent}」到提示詞！`);
+        showToast(t("toastPresetApplied")(btn.textContent));
       });
 
       for (const inp of [personaRole, personaAudience, personaTone, personaAvoid]) {
@@ -1332,33 +1626,97 @@
 
       applyPersonaBtn.addEventListener("click", () => {
         personaApplied = !personaApplied;
-        applyPersonaBtn.textContent = personaApplied ? "✓ 已匯入個性（點擊取消）" : "🎭 匯入個性到下方提示詞";
+        applyPersonaBtn.textContent = personaApplied ? t("appliedPersona") : t("applyPersona");
         syncPersonaIntoTextarea();
-        showToast(personaApplied ? "✓ 已匯入您的個性設定到提示詞！" : "已取消匯入個性區塊");
+        showToast(personaApplied ? t("toastPersonaOn") : t("toastPersonaOff"));
       });
 
       savePersonaBtn.addEventListener("click", () => {
         globalPersonaEnabled = true;
         personaApplied = true;
-        applyPersonaBtn.textContent = "✓ 已匯入個性（點擊取消）";
+        applyPersonaBtn.textContent = t("appliedPersona");
         updateGlobalPersonaUI();
         persistPersona(true);
         syncPersonaIntoTextarea();
-        showToast("💾 已記住並開啟全站自動套用！之後每張卡片都會自動帶入您的個性");
+        showToast(t("toastPersonaSaved"));
+      });
+
+      function applyUILang() {
+        document.documentElement.lang = uiLang === "en" ? "en" : "zh-Hant";
+        document.title = t("docTitle");
+        $("brandTitle").textContent = t("brandTitle");
+        $("brandSubtitle").textContent = t("brandSubtitle");
+        searchInput.placeholder = t("searchPlaceholder");
+        $("favLabel").textContent = t("favLabel");
+        howToUseLabel.textContent = t("howToUse");
+        uiLangLabel.textContent = t("uiSwitchLabel");
+        $("openGeminiLink").textContent = t("openGemini");
+        $("statusHint").textContent = t("statusHint");
+        $("footerCollabLink").textContent = t("footerCollab");
+        $("varsTitle").textContent = t("varsTitle");
+        $("personaPanelTitle").textContent = t("personaPanelTitle");
+        $("personaToggleHint").textContent = t("personaToggleHint");
+        $("lblPersonaRole").textContent = t("lblRole");
+        personaRole.placeholder = t("phRole");
+        $("lblPersonaAudience").textContent = t("lblAudience");
+        personaAudience.placeholder = t("phAudience");
+        $("lblPersonaTone").textContent = t("lblTone");
+        personaTone.placeholder = t("phTone");
+        $("lblPersonaAvoid").textContent = t("lblAvoid");
+        personaAvoid.placeholder = t("phAvoid");
+        if (uiLang === "en" && isCjk(personaAvoid.value)) {
+          personaAvoid.value = I18N.en.defaultAvoid;
+        } else if (uiLang === "zh-TW" && personaAvoid.value === I18N.en.defaultAvoid) {
+          personaAvoid.value = I18N["zh-TW"].defaultAvoid;
+        }
+        if (uiLang === "en" && isCjk(personaTone.value)) {
+          personaTone.value = "";
+        }
+        applyPersonaBtn.textContent = personaApplied ? t("appliedPersona") : t("applyPersona");
+        savePersonaBtn.textContent = t("savePersona");
+        geminiBoostBtn.textContent = geminiBoosted ? t("boostOn") : t("boostOff");
+        $("dialogCloseTextBtn").textContent = t("closeBtn");
+        dialogCopyBtn.textContent = t("copyFull");
+        for (const btn of personaPresets.querySelectorAll(".preset-chip")) {
+          btn.textContent = I18N[uiLang].presets[btn.dataset.preset] || btn.textContent;
+        }
+        const langBtns = langSwitch.querySelectorAll(".lang-btn");
+        if (langBtns.length >= 2) {
+          langBtns[0].textContent = t("langZhBtn");
+          langBtns[1].textContent = t("langEnBtn");
+        }
+        $("guideBadge").textContent = t("guideBadge");
+        $("guideDialogTitle").textContent = t("guideTitle");
+        $("guideSubtitle").textContent = t("guideSubtitle");
+        $("guideDoneBtn").textContent = t("guideDone");
+        $("guideBody").innerHTML = t("guideSteps").map(([heading, desc]) =>
+          `<div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;"><strong>${heading}</strong><br>${desc}</div>`
+        ).join("");
+        updateGlobalPersonaUI();
+        updateDialogFavBtn();
+        renderTabs();
+        renderCategories();
+        renderCards();
+      }
+
+      uiLangToggle.addEventListener("click", () => {
+        uiLang = uiLang === "zh-TW" ? "en" : "zh-TW";
+        try { localStorage.setItem(UI_LANG_KEY, uiLang); } catch {}
+        applyUILang();
       });
 
       function openDialog(item) {
         activeItem = item;
         personaApplied = globalPersonaEnabled;
-        applyPersonaBtn.textContent = personaApplied ? "✓ 已匯入個性（點擊取消）" : "🎭 匯入個性到下方提示詞";
+        applyPersonaBtn.textContent = personaApplied ? t("appliedPersona") : t("applyPersona");
         for (const c of personaPresets.querySelectorAll(".preset-chip")) c.classList.remove("active");
         personaPanel.open = true;
-        dialogBadges.innerHTML = `<span class="badge">${escapeHtml(item.category)}</span><span class="badge subtle">${escapeHtml(SOURCE_LABEL_MAP[item.source] || "")}</span>`;
-        dialogTitle.textContent = item.title;
-        dialogSummary.textContent = item.summary;
+        dialogBadges.innerHTML = `<span class="badge">${escapeHtml(getCat(item))}</span><span class="badge subtle">${escapeHtml(getSourceLabel(item.source))}</span>`;
+        dialogTitle.textContent = getTitle(item);
+        dialogSummary.textContent = getSummary(item);
         langSwitch.hidden = !item.promptEn;
         updateDialogFavBtn();
-        applyDialogLang("zh");
+        applyDialogLang(uiLang === "en" ? "en" : "zh");
         if (personaApplied) syncPersonaIntoTextarea();
         dialog.showModal();
       }
@@ -1443,9 +1801,7 @@
       // Init
       loadSavedPersona();
       saveFavorites();
-      renderTabs();
-      renderCategories();
-      renderCards();
+      applyUILang();
     })();
   </script>
 </body>
