@@ -527,6 +527,68 @@
       font-size: 13px;
     }
 
+    /* Persona Import Panel */
+    .persona-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .persona-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .persona-box summary::-webkit-details-marker { display: none; }
+
+    .persona-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .persona-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .persona-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .prompt-textarea {
       width: 100%;
       min-height: 260px;
@@ -631,6 +693,12 @@
         <button id="favFilterBtn" class="fav-toggle" type="button" aria-pressed="false">
           <span>★</span> 我的最愛 <span id="favCount">0</span>
         </button>
+        <button id="globalPersonaToggle" class="fav-toggle" type="button" aria-pressed="false" title="切換是否自動在所有提示詞帶入您的個性">
+          <span>🎭</span> <span id="globalPersonaLabel">個性套用：關</span>
+        </button>
+        <button id="howToUseBtn" class="fav-toggle" type="button">
+          <span>📖</span> 如何使用
+        </button>
         <a class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
           ✦ 開啟 Gemini ↗
         </a>
@@ -684,6 +752,44 @@
         <div id="varsGrid" class="vars-grid"></div>
       </div>
 
+      <details id="personaPanel" class="persona-box" open>
+        <summary>
+          <span>🎭 匯入我的個性與語氣（每條提示詞皆可客製化）</span>
+          <span style="font-size:12px; font-weight:500; color:var(--text-muted);">點此展開／收合</span>
+        </summary>
+        <div class="persona-content">
+          <div class="persona-presets" id="personaPresets">
+            <button type="button" class="preset-chip" data-preset="pragmatic">務實冷靜主管風</button>
+            <button type="button" class="preset-chip" data-preset="advisor">親切專業顧問風</button>
+            <button type="button" class="preset-chip" data-preset="data">犀利數據決策風</button>
+            <button type="button" class="preset-chip" data-preset="story">說故事提案魅力風</button>
+            <button type="button" class="preset-chip" data-preset="daily">自然台灣日常風</button>
+          </div>
+          <div class="vars-grid">
+            <div class="var-field">
+              <label for="personaRole">我的身分／職稱</label>
+              <input id="personaRole" type="text" placeholder="例如：專案經理 / 行銷主管 / 業務總監">
+            </div>
+            <div class="var-field">
+              <label for="personaAudience">對象（給誰看）</label>
+              <input id="personaAudience" type="text" placeholder="例如：總經理 / 大客戶 / 團隊夥伴 / 自己閱讀">
+            </div>
+            <div class="var-field">
+              <label for="personaTone">我的說話習慣與個性</label>
+              <input id="personaTone" type="text" placeholder="例如：直接先講重點、敢講風險、不喜歡客套話">
+            </div>
+            <div class="var-field">
+              <label for="personaAvoid">禁用雷詞（去 AI 味）</label>
+              <input id="personaAvoid" type="text" placeholder="例如：總而言之、值得注意的是、賦能、抓手">
+            </div>
+          </div>
+          <div class="persona-actions">
+            <button id="applyPersonaBtn" type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12.5px;">🎭 匯入個性到下方提示詞</button>
+            <button id="savePersonaBtn" type="button" class="btn" style="padding:6px 12px; font-size:12.5px;">💾 記住並全域自動套用</button>
+          </div>
+        </div>
+      </details>
+
       <textarea id="dialogTextarea" class="prompt-textarea" aria-label="完整提示詞內容"></textarea>
     </div>
 
@@ -698,6 +804,42 @@
     </div>
   </dialog>
 
+  <dialog id="guideDialog" closedby="any" aria-labelledby="guideDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <div class="badges"><span class="badge">快速上手指南</span></div>
+        <h1 id="guideDialogTitle">📖 如何使用本提示詞點選庫</h1>
+        <p>4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答</p>
+      </div>
+      <form method="dialog">
+        <button class="close-icon-btn" type="submit" aria-label="關閉使用說明">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body" style="gap:12px; font-size:14px;">
+      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
+        <strong>1. 挑選場景分頁或搜尋關鍵字</strong><br>
+        依需求點選上方分頁（如「✨ Gemini 專屬」「📊 商務報表與簡報」「🤝 客戶簡報攻略」「🚀 Antigravity 專用」），或按 <code>/</code> 鍵直接搜尋（例如輸入「射手座」「週報」「面試」）。
+      </div>
+      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
+        <strong>2. 設定一次「我的個性」（全站自動套用）</strong><br>
+        點開任一張卡片，在「🎭 匯入我的個性與語氣」中挑選風格或填入您的職稱、對象、說話習慣與禁用雷詞，再點 <strong>「💾 記住並全域自動套用」</strong>。之後點任何卡片都會自動帶入您的專屬語氣，徹底去除 AI 罐頭感。
+      </div>
+      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
+        <strong>3. 填寫欄位並一鍵複製</strong><br>
+        若提示詞內含 <code>[欄位]</code>，會自動出現輸入框讓您填寫並即時更新；沒時間填也可以直接在卡片上點 <strong>「⚡ 一鍵複製」</strong>。
+      </div>
+      <div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;">
+        <strong>4. 貼到 Gemini 或建立專屬 Gem</strong><br>
+        點右上角 <strong>「✦ 開啟 Gemini ↗」</strong>，把複製好的內容直接貼進對話框；若是「Gem 系統指令」或「台灣專家角色」，建議貼進 Gemini 的 <strong>Gem「指令」欄</strong>，以後每次對話都能長期維持該專業角色！
+      </div>
+    </div>
+    <div class="dialog-footer" style="justify-content:flex-end;">
+      <form method="dialog">
+        <button class="btn btn-primary" type="submit" autofocus>我知道了，開始使用</button>
+      </form>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
@@ -706,6 +848,8 @@
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
       const SOURCES = [
         { id: "gemini-special", label: "✨ Gemini 專屬" },
+        { id: "business-docs", label: "📊 商務報表與簡報" },
+        { id: "client-pitch", label: "🤝 客戶簡報攻略" },
         { id: "antigravity", label: "🚀 Antigravity 專用" },
         { id: "latest-2026", label: "🔥 2025–2026 最新" },
         { id: "universal", label: "🌐 三大 AI 通用" },
@@ -742,6 +886,10 @@
       const clearSearch = $("clearSearch");
       const favFilterBtn = $("favFilterBtn");
       const favCount = $("favCount");
+      const globalPersonaToggle = $("globalPersonaToggle");
+      const globalPersonaLabel = $("globalPersonaLabel");
+      const howToUseBtn = $("howToUseBtn");
+      const guideDialog = $("guideDialog");
       const sourceTabs = $("sourceTabs");
       const categoryBar = $("categoryBar");
       const resultCount = $("resultCount");
@@ -756,6 +904,14 @@
       const geminiBoostBtn = $("geminiBoostBtn");
       const varsBox = $("varsBox");
       const varsGrid = $("varsGrid");
+      const personaPanel = $("personaPanel");
+      const personaPresets = $("personaPresets");
+      const personaRole = $("personaRole");
+      const personaAudience = $("personaAudience");
+      const personaTone = $("personaTone");
+      const personaAvoid = $("personaAvoid");
+      const applyPersonaBtn = $("applyPersonaBtn");
+      const savePersonaBtn = $("savePersonaBtn");
       const dialogTextarea = $("dialogTextarea");
       const dialogFavBtn = $("dialogFavBtn");
       const dialogCopyBtn = $("dialogCopyBtn");
@@ -769,10 +925,11 @@
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
 
-      async function copyText(text) {
+      async function copyText(text, customMsg) {
+        const msg = customMsg || "✓ 已複製！直接貼到 Gemini / ChatGPT / Claude 即可";
         try {
           await navigator.clipboard.writeText(text);
-          showToast("✓ 已複製！直接貼到 Gemini / ChatGPT / Claude 即可");
+          showToast(msg);
         } catch {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -780,7 +937,7 @@
           ta.select();
           document.execCommand("copy");
           ta.remove();
-          showToast("✓ 已複製到剪貼簿！");
+          showToast(msg);
         }
       }
 
@@ -954,7 +1111,8 @@
           copyBtn.textContent = "⚡ 一鍵複製";
           copyBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            copyText(item.prompt);
+            const out = globalPersonaEnabled ? item.prompt + buildPersonaBlock() : item.prompt;
+            copyText(out, globalPersonaEnabled ? "✓ 已自動帶入您的個性並複製！" : null);
           });
 
           actions.append(openBtn, copyBtn);
@@ -1006,7 +1164,7 @@
             const val = values.get(token);
             if (val) result = result.split(token).join(val);
           }
-          dialogTextarea.value = result;
+          dialogTextarea.value = personaApplied ? result + buildPersonaBlock() : result;
         };
 
         for (const { token, label } of unique) {
@@ -1059,14 +1217,149 @@
         }
       });
 
+      const PERSONA_KEY = "prompts_chat_persona_v1";
+      const PERSONA_PRESETS = {
+        pragmatic: {
+          tone: "務實冷靜、先講結論再補細節、少用形容詞、敢直接指出風險與取捨，像資深主管親筆寫的筆記",
+          avoid: "總而言之、值得注意的是、賦能、抓手、顯著提升、全面優化",
+        },
+        advisor: {
+          tone: "親切專業但不過度客套、善用白話與具體案例、語氣穩重有說服力、給對方清楚選擇",
+          avoid: "總而言之、不言而喻、眾所周知、賦能、深耕",
+        },
+        data: {
+          tone: "犀利簡潔、一切拿數字與事實說話、優先用表格與對比呈現、直接收尾在可執行方案",
+          avoid: "大幅成長、非常亮眼、顯著成效、總而言之、值得關注",
+        },
+        story: {
+          tone: "有畫面感與節奏感、從聽眾最在意的真實場景切入、口語自然像真人上台分享、避免說教",
+          avoid: "在當今快速變化的時代、總而言之、值得注意的是、全方位",
+        },
+        daily: {
+          tone: "像台灣朋友自然聊天、白話好懂、不裝腔作勢、直接給我實用的做法與重點",
+          avoid: "總而言之、值得注意的是、賦能、在當今時代",
+        },
+      };
+
+      let personaApplied = false;
+      let globalPersonaEnabled = false;
+      const PERSONA_MARKER = "\n\n# 個人風格與語氣匯入（請完全照此個性撰寫，去除 AI 罐頭感）\n";
+
+      function updateGlobalPersonaUI() {
+        globalPersonaToggle.setAttribute("aria-pressed", String(globalPersonaEnabled));
+        globalPersonaLabel.textContent = globalPersonaEnabled ? "個性套用：開（全站自動）" : "個性套用：關";
+      }
+
+      function persistPersona(autoFlag) {
+        try {
+          localStorage.setItem(PERSONA_KEY, JSON.stringify({
+            role: personaRole.value.trim(),
+            audience: personaAudience.value.trim(),
+            tone: personaTone.value.trim(),
+            avoid: personaAvoid.value.trim(),
+            autoApply: autoFlag,
+          }));
+        } catch {}
+      }
+
+      function loadSavedPersona() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PERSONA_KEY) || "null");
+          if (saved) {
+            personaRole.value = saved.role || "";
+            personaAudience.value = saved.audience || "";
+            personaTone.value = saved.tone || "";
+            personaAvoid.value = saved.avoid || "總而言之、值得注意的是、賦能、抓手、顯著提升";
+            globalPersonaEnabled = Boolean(saved.autoApply);
+            updateGlobalPersonaUI();
+            return;
+          }
+        } catch {}
+        personaAvoid.value = "總而言之、值得注意的是、賦能、抓手、顯著提升";
+        updateGlobalPersonaUI();
+      }
+
+      globalPersonaToggle.addEventListener("click", () => {
+        globalPersonaEnabled = !globalPersonaEnabled;
+        updateGlobalPersonaUI();
+        persistPersona(globalPersonaEnabled);
+        showToast(globalPersonaEnabled ? "🎭 已開啟全站自動套用個性！所有卡片複製皆會帶入" : "已暫停全站自動套用個性");
+      });
+
+      function buildPersonaBlock() {
+        const lines = [];
+        if (personaRole.value.trim()) lines.push(`- 我的身分：${personaRole.value.trim()}`);
+        if (personaAudience.value.trim()) lines.push(`- 對象：${personaAudience.value.trim()}`);
+        if (personaTone.value.trim()) lines.push(`- 個人語氣與習慣：${personaTone.value.trim()}`);
+        if (personaAvoid.value.trim()) lines.push(`- 絕對禁用詞彙：${personaAvoid.value.trim()}`);
+        if (lines.length === 0) {
+          lines.push("- 個人語氣與習慣：自然真誠、直接切重點、像真人親筆撰寫而非 AI 一鍵生成");
+        }
+        return PERSONA_MARKER + lines.join("\n");
+      }
+
+      function stripPersonaBlock(text) {
+        const idx = text.indexOf(PERSONA_MARKER);
+        return idx === -1 ? text : text.slice(0, idx);
+      }
+
+      function syncPersonaIntoTextarea() {
+        const clean = stripPersonaBlock(dialogTextarea.value);
+        dialogTextarea.value = personaApplied ? clean + buildPersonaBlock() : clean;
+      }
+
+      personaPresets.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-chip");
+        if (!btn) return;
+        const p = PERSONA_PRESETS[btn.dataset.preset];
+        if (!p) return;
+        for (const c of personaPresets.querySelectorAll(".preset-chip")) {
+          c.classList.toggle("active", c === btn);
+        }
+        personaTone.value = p.tone;
+        personaAvoid.value = p.avoid;
+        personaApplied = true;
+        applyPersonaBtn.textContent = "✓ 已匯入個性（點擊取消）";
+        syncPersonaIntoTextarea();
+        showToast(`已套用「${btn.textContent}」到提示詞！`);
+      });
+
+      for (const inp of [personaRole, personaAudience, personaTone, personaAvoid]) {
+        inp.addEventListener("input", () => {
+          if (personaApplied) syncPersonaIntoTextarea();
+        });
+      }
+
+      applyPersonaBtn.addEventListener("click", () => {
+        personaApplied = !personaApplied;
+        applyPersonaBtn.textContent = personaApplied ? "✓ 已匯入個性（點擊取消）" : "🎭 匯入個性到下方提示詞";
+        syncPersonaIntoTextarea();
+        showToast(personaApplied ? "✓ 已匯入您的個性設定到提示詞！" : "已取消匯入個性區塊");
+      });
+
+      savePersonaBtn.addEventListener("click", () => {
+        globalPersonaEnabled = true;
+        personaApplied = true;
+        applyPersonaBtn.textContent = "✓ 已匯入個性（點擊取消）";
+        updateGlobalPersonaUI();
+        persistPersona(true);
+        syncPersonaIntoTextarea();
+        showToast("💾 已記住並開啟全站自動套用！之後每張卡片都會自動帶入您的個性");
+      });
+
       function openDialog(item) {
         activeItem = item;
+        personaApplied = globalPersonaEnabled;
+        applyPersonaBtn.textContent = personaApplied ? "✓ 已匯入個性（點擊取消）" : "🎭 匯入個性到下方提示詞";
+        for (const c of personaPresets.querySelectorAll(".preset-chip")) c.classList.remove("active");
+        personaPanel.open = true;
         dialogBadges.innerHTML = `<span class="badge">${escapeHtml(item.category)}</span><span class="badge subtle">${escapeHtml(SOURCE_LABEL_MAP[item.source] || "")}</span>`;
         dialogTitle.textContent = item.title;
         dialogSummary.textContent = item.summary;
         langSwitch.hidden = !item.promptEn;
         updateDialogFavBtn();
         applyDialogLang("zh");
+        if (personaApplied) syncPersonaIntoTextarea();
         dialog.showModal();
       }
 
@@ -1130,18 +1423,25 @@
         dialog.returnValue = "";
       });
 
+      howToUseBtn.addEventListener("click", () => {
+        guideDialog.showModal();
+      });
+
       // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
       if (!("closedBy" in HTMLDialogElement.prototype)) {
         const outside = (e, d) => {
           const r = d.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        let pressedOutside = false;
-        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
-        dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+        for (const d of [dialog, guideDialog]) {
+          let pressedOutside = false;
+          d.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, d); });
+          d.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, d)) d.close(); });
+        }
       }
 
       // Init
+      loadSavedPersona();
       saveFavorites();
       renderTabs();
       renderCategories();
