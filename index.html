@@ -3,28 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("prompts_chat_theme_v1");
+        const hour = new Date().getHours();
+        const autoNight = (hour >= 18 || hour < 6);
+        const mode = (saved === "light" || saved === "dark") ? saved : (autoNight ? "dark" : "light");
+        document.querySelector('meta[name="color-scheme"]').content = mode;
+      } catch {}
+    })();
+  </script>
   <title>Gemini 專屬提示詞一站式點選庫（繁中整合版）</title>
   <style>
     :root {
-      color-scheme: light;
-      /* 淺莫蘭迪霧灰底 × 活潑蒂芬尼藍 */
-      --bg: #edf0ef;
-      --surface: #fbfcfc;
-      --surface-subtle: #e2e8e7;
-      --border: #d4dfdd;
-      --text: #243030;
-      --text-muted: #5a6c6c;
-      --accent: #12b5b0;
-      --accent-hover: #0d9994;
-      --accent-on: #ffffff;
-      --accent-soft: #dcf3f2;
-      --accent-text: #0a6b68;
-      --success: #169884;
-      --star: #d68b24;
-      --shadow: 0 2px 6px rgba(36, 48, 48, 0.05);
-      --shadow-lg: 0 14px 32px rgba(18, 181, 176, 0.14);
+      color-scheme: light dark;
+      /* 日間：淺莫蘭迪霧灰底 × 活潑蒂芬尼藍 ｜ 晚間：護眼深莫蘭迪灰青底 × 柔和蒂芬尼藍 */
+      --bg: light-dark(#edf0ef, #1a2223);
+      --surface: light-dark(#fbfcfc, #222c2e);
+      --surface-subtle: light-dark(#e2e8e7, #2b3739);
+      --border: light-dark(#d4dfdd, #354548);
+      --text: light-dark(#243030, #dce6e6);
+      --text-muted: light-dark(#5a6c6c, #99aeb0);
+      --accent: light-dark(#12b5b0, #3dc9c3);
+      --accent-hover: light-dark(#0d9994, #5cd8d2);
+      --accent-on: light-dark(#ffffff, #102425);
+      --accent-soft: light-dark(#dcf3f2, #1f3c3e);
+      --accent-text: light-dark(#0a6b68, #8ce3df);
+      --success: light-dark(#169884, #4ccbb8);
+      --star: light-dark(#d68b24, #e6ae4c);
+      --shadow: light-dark(0 2px 6px rgba(36, 48, 48, 0.05), 0 2px 10px rgba(0, 0, 0, 0.28));
+      --shadow-lg: light-dark(0 14px 32px rgba(18, 181, 176, 0.14), 0 18px 44px rgba(0, 0, 0, 0.48));
       --radius: 14px;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -762,6 +780,9 @@
         <button id="uiLangToggle" class="fav-toggle" type="button" title="切換介面語言 / Switch UI Language">
           <span>🌐</span> <span id="uiLangLabel">EN</span>
         </button>
+        <button id="themeToggle" class="fav-toggle" type="button" title="切換日間／夜間護眼模式">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">夜間護眼</span>
+        </button>
         <a id="openGeminiLink" class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
           ✦ 開啟 Gemini ↗
         </a>
@@ -909,6 +930,8 @@
           howToUse: "如何使用",
           openGemini: "✦ 開啟 Gemini ↗",
           uiSwitchLabel: "EN",
+          themeNight: "夜間護眼",
+          themeDay: "日間淺色",
           personaGlobalOn: "個性套用：開（全站自動）",
           personaGlobalOff: "個性套用：關",
           statusHint: "點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem",
@@ -993,6 +1016,8 @@
           howToUse: "How to Use",
           openGemini: "✦ Open Gemini ↗",
           uiSwitchLabel: "繁中",
+          themeNight: "Night",
+          themeDay: "Day",
           personaGlobalOn: "Persona: ON (Global)",
           personaGlobalOff: "Persona: OFF",
           statusHint: "Click any card to customize placeholders & persona, or click Copy for instant use",
@@ -1117,6 +1142,29 @@
       const howToUseLabel = $("howToUseLabel");
       const uiLangToggle = $("uiLangToggle");
       const uiLangLabel = $("uiLangLabel");
+      const themeToggle = $("themeToggle");
+      const themeIcon = $("themeIcon");
+      const themeLabel = $("themeLabel");
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const THEME_KEY = "prompts_chat_theme_v1";
+
+      function getCurrentTheme() {
+        return colorSchemeMeta.content === "dark" ? "dark" : "light";
+      }
+
+      function updateThemeUI() {
+        const isDark = getCurrentTheme() === "dark";
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? t("themeDay") : t("themeNight");
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const next = getCurrentTheme() === "dark" ? "light" : "dark";
+        colorSchemeMeta.content = next;
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+        updateThemeUI();
+      });
       const guideDialog = $("guideDialog");
       const sourceTabs = $("sourceTabs");
       const categoryBar = $("categoryBar");
@@ -1693,6 +1741,7 @@
           `<div style="background:var(--surface-subtle); padding:12px 14px; border-radius:10px;"><strong>${heading}</strong><br>${desc}</div>`
         ).join("");
         updateGlobalPersonaUI();
+        updateThemeUI();
         updateDialogFavBtn();
         renderTabs();
         renderCategories();
