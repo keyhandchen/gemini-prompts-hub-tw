@@ -580,6 +580,30 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .site-footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 22px 36px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .site-footer a:hover {
+      background: var(--accent-soft);
+      text-decoration: underline;
+    }
+
     @media (max-width: 640px) {
       .grid { grid-template-columns: 1fr; }
       .brand p { display: none; }
@@ -627,6 +651,10 @@
       <button id="loadMoreBtn" class="btn" type="button">顯示更多提示詞</button>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <a href="mailto:keyhandchen@gmail.com" title="寄信給 keyhandchen@gmail.com">✉ keyhand協作</a>
+  </footer>
 
   <dialog id="promptDialog" closedby="any" aria-labelledby="dialogTitle">
     <div class="dialog-header">
