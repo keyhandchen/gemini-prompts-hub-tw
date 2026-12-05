@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Gemini 專屬提示詞一站式點選庫（繁中整合版）</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      /* 護眼暖紙 × 莫蘭迪鼠尾草綠 */
+      --bg: light-dark(#f4f1ea, #161817);
+      --surface: light-dark(#fcfbf8, #1f2220);
+      --surface-subtle: light-dark(#ede8de, #282c2a);
+      --border: light-dark(#e3ddd1, #323835);
+      --text: light-dark(#262a28, #ecebe6);
+      --text-muted: light-dark(#616864, #9da5a0);
+      --accent: light-dark(#3b7a67, #6eb39c);
+      --accent-hover: light-dark(#2f6655, #83c4ae);
+      --accent-soft: light-dark(#e6f0ec, #21342e);
+      --accent-text: light-dark(#28594a, #9bd3c0);
+      --success: light-dark(#2f7d5b, #52b788);
+      --star: light-dark(#c27820, #e5a94c);
+      --shadow: light-dark(0 1px 3px rgba(45, 42, 34, 0.05), 0 2px 8px rgba(0, 0, 0, 0.32));
+      --shadow-lg: light-dark(0 12px 30px rgba(45, 42, 34, 0.1), 0 18px 44px rgba(0, 0, 0, 0.55));
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean Non-Blocking Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b7a67, #5b8f7d);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .clear-btn.visible { display: block; }
+    .clear-btn:hover { background: var(--border); color: var(--text); }
+
+    .fav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .fav-toggle:hover { border-color: var(--star); }
+    .fav-toggle[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--star) 15%, var(--surface));
+      border-color: var(--star);
+      color: var(--star);
+    }
+
+    /* Source Tabs — wrap cleanly so nothing is ever cut off */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .tab:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tab .count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 60px;
+    }
+
+    /* Category Pills */
+    .cats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .cat-pill:hover { color: var(--text); border-color: var(--accent); }
+    .cat-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge.subtle {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 17px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+    .star-btn:hover { background: var(--surface-subtle); }
+    .star-btn.active { color: var(--star); }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .card-summary {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      transition: all 0.12s;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent-text);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    dialog .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    dialog .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .card-actions .btn { flex: 1; padding: 7px 10px; font-size: 12.5px; }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Native Modal Dialog (Modern Web Guidance) */
+    dialog:modal {
+      overscroll-behavior: contain;
+      width: min(780px, calc(100vw - 28px));
+      max-height: calc(100dvh - 36px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 14, 24, 0.55);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-header h1 {
+      margin: 6px 0 4px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .dialog-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .close-icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-icon-btn:hover { border-color: var(--accent); }
+
+    .dialog-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .vars-box {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vars-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .var-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .var-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .dialog-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dialog-footer-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .brand p { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">✦</div>
+          <div>
+            <h1>Gemini ＆ 三大 AI 提示詞點選庫</h1>
+            <p>Gemini 專屬 × GPT / Claude 通用 × 台灣專家角色 × 去 AI 味寫作規則</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋 Gemini 提示詞、角色、關鍵字（按 / 快速搜尋）" aria-label="搜尋提示詞">
+          <button id="clearSearch" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <button id="favFilterBtn" class="fav-toggle" type="button" aria-pressed="false">
+          <span>★</span> 我的最愛 <span id="favCount">0</span>
+        </button>
+        <a class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+          ✦ 開啟 Gemini ↗
+        </a>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="提示詞來源分類" id="sourceTabs"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
+    <div class="status-bar">
+      <span id="resultCount">載入中...</span>
+      <span>點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem</span>
+    </div>
+    <section id="cardsGrid" class="grid" aria-live="polite"></section>
+    <div id="loadMoreWrap" class="load-more-wrap" hidden>
+      <button id="loadMoreBtn" class="btn" type="button">顯示更多提示詞</button>
+    </div>
+  </main>
+
+  <dialog id="promptDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div>
+        <div id="dialogBadges" class="badges"></div>
+        <h1 id="dialogTitle">標題</h1>
+        <p id="dialogSummary"></p>
+      </div>
+      <form method="dialog">
+        <button class="close-icon-btn" type="submit" aria-label="關閉視窗">✕</button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div id="langSwitch" class="lang-switch" hidden>
+          <button type="button" class="lang-btn active" data-lang="zh">繁體中文版</button>
+          <button type="button" class="lang-btn" data-lang="en">英文原版</button>
+        </div>
+        <button id="geminiBoostBtn" type="button" class="btn" aria-pressed="false" style="padding:6px 12px; font-size:12.5px;">
+          ✨ 套用 Gemini 繁中強化格式
+        </button>
+      </div>
+
+      <div id="varsBox" class="vars-box" hidden>
+        <div class="vars-title">✏️ 偵測到可替換欄位，直接填寫即可即時套入下方提示詞：</div>
+        <div id="varsGrid" class="vars-grid"></div>
+      </div>
+
+      <textarea id="dialogTextarea" class="prompt-textarea" aria-label="完整提示詞內容"></textarea>
+    </div>
+
+    <div class="dialog-footer">
+      <button id="dialogFavBtn" class="btn" type="button">☆ 加入最愛</button>
+      <div class="dialog-footer-right">
+        <form method="dialog">
+          <button class="btn" type="submit">關閉</button>
+        </form>
+        <button id="dialogCopyBtn" class="btn btn-primary" type="button" autofocus>📋 一鍵複製完整提示詞</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
+      const SOURCES = [
+        { id: "gemini-special", label: "✨ Gemini 專屬" },
+        { id: "antigravity", label: "🚀 Antigravity 專用" },
+        { id: "latest-2026", label: "🔥 2025–2026 最新" },
+        { id: "universal", label: "🌐 三大 AI 通用" },
+        { id: "zh-templates", label: "繁中實用模板" },
+        { id: "agents", label: "台灣專家角色" },
+        { id: "writing", label: "台灣去 AI 味寫作" },
+        { id: "guides", label: "提示工程指南" },
+        { id: "all", label: "全部" },
+      ];
+      const SOURCE_LABEL_MAP = Object.fromEntries(SOURCES.map(s => [s.id, s.label]));
+
+      const FAV_KEY = "prompts_chat_favorites_v1";
+      let favorites = new Set();
+      try {
+        favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+      } catch {}
+
+      let state = {
+        source: "gemini-special",
+        category: "全部",
+        query: "",
+        onlyFav: false,
+        pageSize: 60,
+        shown: 60,
+      };
+
+      let activeItem = null;
+      let activeLang = "zh";
+      let basePromptTemplate = "";
+      let geminiBoosted = false;
+
+      const $ = id => document.getElementById(id);
+      const searchInput = $("searchInput");
+      const clearSearch = $("clearSearch");
+      const favFilterBtn = $("favFilterBtn");
+      const favCount = $("favCount");
+      const sourceTabs = $("sourceTabs");
+      const categoryBar = $("categoryBar");
+      const resultCount = $("resultCount");
+      const cardsGrid = $("cardsGrid");
+      const loadMoreWrap = $("loadMoreWrap");
+      const loadMoreBtn = $("loadMoreBtn");
+      const dialog = $("promptDialog");
+      const dialogBadges = $("dialogBadges");
+      const dialogTitle = $("dialogTitle");
+      const dialogSummary = $("dialogSummary");
+      const langSwitch = $("langSwitch");
+      const geminiBoostBtn = $("geminiBoostBtn");
+      const varsBox = $("varsBox");
+      const varsGrid = $("varsGrid");
+      const dialogTextarea = $("dialogTextarea");
+      const dialogFavBtn = $("dialogFavBtn");
+      const dialogCopyBtn = $("dialogCopyBtn");
+      const toast = $("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("✓ 已複製！直接貼到 Gemini / ChatGPT / Claude 即可");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("✓ 已複製到剪貼簿！");
+        }
+      }
+
+      function saveFavorites() {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch {}
+        favCount.textContent = favorites.size;
+      }
+
+      function toggleFavorite(id) {
+        if (favorites.has(id)) {
+          favorites.delete(id);
+          showToast("已取消收藏");
+        } else {
+          favorites.add(id);
+          showToast("★ 已加入我的最愛");
+        }
+        saveFavorites();
+        renderCards();
+        if (activeItem && activeItem.id === id) {
+          updateDialogFavBtn();
+        }
+      }
+
+      function renderTabs() {
+        const counts = { all: ALL_ITEMS.length };
+        for (const item of ALL_ITEMS) {
+          counts[item.source] = (counts[item.source] || 0) + 1;
+        }
+        sourceTabs.innerHTML = "";
+        for (const s of SOURCES) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab";
+          btn.role = "tab";
+          btn.setAttribute("aria-selected", String(state.source === s.id));
+          btn.innerHTML = `${s.label} <span class="count">${(counts[s.id] || 0).toLocaleString()}</span>`;
+          btn.addEventListener("click", () => {
+            state.source = s.id;
+            state.category = "全部";
+            state.shown = state.pageSize;
+            renderTabs();
+            renderCategories();
+            renderCards();
+          });
+          sourceTabs.appendChild(btn);
+        }
+      }
+
+      function getSourceItems() {
+        return ALL_ITEMS.filter(item => {
+          if (state.onlyFav && !favorites.has(item.id)) return false;
+          if (state.source !== "all" && item.source !== state.source) return false;
+          return true;
+        });
+      }
+
+      function renderCategories() {
+        const base = getSourceItems();
+        const catCounts = new Map();
+        for (const item of base) {
+          catCounts.set(item.category, (catCounts.get(item.category) || 0) + 1);
+        }
+        const sortedCats = [...catCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+        categoryBar.innerHTML = "";
+        if (sortedCats.length <= 1) return;
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = `cat-pill${state.category === "全部" ? " active" : ""}`;
+        allBtn.textContent = `全部 (${base.length})`;
+        allBtn.addEventListener("click", () => {
+          state.category = "全部";
+          state.shown = state.pageSize;
+          renderCategories();
+          renderCards();
+        });
+        categoryBar.appendChild(allBtn);
+
+        for (const [cat, count] of sortedCats) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cat-pill${state.category === cat ? " active" : ""}`;
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            state.category = cat;
+            state.shown = state.pageSize;
+            renderCategories();
+            renderCards();
+          });
+          categoryBar.appendChild(btn);
+        }
+      }
+
+      function getFilteredItems() {
+        const q = state.query.trim().toLowerCase();
+        return getSourceItems().filter(item => {
+          if (state.category !== "全部" && item.category !== state.category) return false;
+          if (!q) return true;
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.summary.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.prompt.toLowerCase().includes(q) ||
+            (item.promptEn && item.promptEn.toLowerCase().includes(q))
+          );
+        });
+      }
+
+      function renderCards() {
+        const filtered = getFilteredItems();
+        resultCount.textContent = `顯示 ${Math.min(state.shown, filtered.length).toLocaleString()} / 共 ${filtered.length.toLocaleString()} 筆`;
+
+        cardsGrid.innerHTML = "";
+        if (filtered.length === 0) {
+          cardsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">找不到符合條件的提示詞，請試著更換關鍵字或切換上方分頁。</div>`;
+          loadMoreWrap.hidden = true;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        const slice = filtered.slice(0, state.shown);
+
+        for (const item of slice) {
+          const card = document.createElement("article");
+          card.className = "card";
+          const isFav = favorites.has(item.id);
+
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const badges = document.createElement("div");
+          badges.className = "badges";
+          badges.innerHTML = `<span class="badge">${escapeHtml(item.category)}</span>` +
+            (state.source === "all" ? `<span class="badge subtle">${escapeHtml(SOURCE_LABEL_MAP[item.source] || "")}</span>` : "");
+
+          const star = document.createElement("button");
+          star.type = "button";
+          star.className = `star-btn${isFav ? " active" : ""}`;
+          star.textContent = isFav ? "★" : "☆";
+          star.setAttribute("aria-label", isFav ? "取消收藏" : "加入最愛");
+          star.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleFavorite(item.id);
+          });
+
+          top.append(badges, star);
+
+          const h2 = document.createElement("h2");
+          h2.className = "card-title";
+          h2.textContent = item.title;
+
+          const p = document.createElement("p");
+          p.className = "card-summary";
+          p.textContent = item.summary;
+
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "btn";
+          openBtn.textContent = "檢視與填寫";
+          openBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openDialog(item);
+          });
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-primary";
+          copyBtn.textContent = "⚡ 一鍵複製";
+          copyBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            copyText(item.prompt);
+          });
+
+          actions.append(openBtn, copyBtn);
+          card.append(top, h2, p, actions);
+          card.addEventListener("click", () => openDialog(item));
+          frag.appendChild(card);
+        }
+
+        cardsGrid.appendChild(frag);
+        loadMoreWrap.hidden = filtered.length <= state.shown;
+        loadMoreBtn.textContent = `載入更多（剩餘 ${(filtered.length - state.shown).toLocaleString()} 筆）`;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function updateDialogFavBtn() {
+        if (!activeItem) return;
+        const isFav = favorites.has(activeItem.id);
+        dialogFavBtn.textContent = isFav ? "★ 已收藏（點擊取消）" : "☆ 加入最愛";
+      }
+
+      function buildPlaceholders(text) {
+        // Match [佔位符] or ${Name:Default} (reasonable lengths only)
+        const matches = [...text.matchAll(/\[([^\]\n]{1,30})\]|\$\{([^}\n]{1,40})\}/g)];
+        const unique = [];
+        const seen = new Set();
+        for (const m of matches) {
+          const token = m[0];
+          const label = m[1] || m[2];
+          if (!seen.has(token) && unique.length < 6) {
+            seen.add(token);
+            unique.push({ token, label });
+          }
+        }
+
+        varsGrid.innerHTML = "";
+        if (unique.length === 0) {
+          varsBox.hidden = true;
+          return;
+        }
+
+        varsBox.hidden = false;
+        const values = new Map();
+        const updatePrompt = () => {
+          let result = basePromptTemplate;
+          for (const { token } of unique) {
+            const val = values.get(token);
+            if (val) result = result.split(token).join(val);
+          }
+          dialogTextarea.value = result;
+        };
+
+        for (const { token, label } of unique) {
+          const wrap = document.createElement("div");
+          wrap.className = "var-field";
+          const lbl = document.createElement("label");
+          lbl.textContent = label;
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.placeholder = `輸入 ${label}...`;
+          inp.addEventListener("input", () => {
+            values.set(token, inp.value);
+            updatePrompt();
+          });
+          wrap.append(lbl, inp);
+          varsGrid.appendChild(wrap);
+        }
+      }
+
+      function wrapForGemini(text) {
+        return `# 任務指令\n${text}\n\n# Gemini 輸出規範\n- 請使用自然流暢的台灣繁體中文回答，避免中國用語與制式 AI 套話。\n- 先給重點結論，再用條列或表格整理細節。\n- 若有需要我補充的背景資訊，請在最後提出 1～2 個關鍵問題。`;
+      }
+
+      function applyDialogLang(lang) {
+        activeLang = lang;
+        geminiBoosted = false;
+        geminiBoostBtn.setAttribute("aria-pressed", "false");
+        geminiBoostBtn.classList.remove("btn-primary");
+        geminiBoostBtn.textContent = "✨ 套用 Gemini 繁中強化格式";
+        for (const btn of langSwitch.querySelectorAll(".lang-btn")) {
+          btn.classList.toggle("active", btn.dataset.lang === lang);
+        }
+        basePromptTemplate = (lang === "en" && activeItem.promptEn) ? activeItem.promptEn : activeItem.prompt;
+        dialogTextarea.value = basePromptTemplate;
+        buildPlaceholders(basePromptTemplate);
+      }
+
+      geminiBoostBtn.addEventListener("click", () => {
+        if (!activeItem) return;
+        geminiBoosted = !geminiBoosted;
+        geminiBoostBtn.setAttribute("aria-pressed", String(geminiBoosted));
+        geminiBoostBtn.classList.toggle("btn-primary", geminiBoosted);
+        geminiBoostBtn.textContent = geminiBoosted ? "✓ 已套用 Gemini 繁中強化格式" : "✨ 套用 Gemini 繁中強化格式";
+        const current = dialogTextarea.value;
+        if (geminiBoosted) {
+          dialogTextarea.value = wrapForGemini(current);
+        } else {
+          dialogTextarea.value = basePromptTemplate;
+          buildPlaceholders(basePromptTemplate);
+        }
+      });
+
+      function openDialog(item) {
+        activeItem = item;
+        dialogBadges.innerHTML = `<span class="badge">${escapeHtml(item.category)}</span><span class="badge subtle">${escapeHtml(SOURCE_LABEL_MAP[item.source] || "")}</span>`;
+        dialogTitle.textContent = item.title;
+        dialogSummary.textContent = item.summary;
+        langSwitch.hidden = !item.promptEn;
+        updateDialogFavBtn();
+        applyDialogLang("zh");
+        dialog.showModal();
+      }
+
+      // Events
+      let searchTimer = null;
+      searchInput.addEventListener("input", () => {
+        clearSearch.classList.toggle("visible", searchInput.value.length > 0);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.query = searchInput.value;
+          state.shown = state.pageSize;
+          renderCards();
+        }, 120);
+      });
+
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        clearSearch.classList.remove("visible");
+        state.query = "";
+        state.shown = state.pageSize;
+        renderCards();
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && !dialog.open && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      favFilterBtn.addEventListener("click", () => {
+        state.onlyFav = !state.onlyFav;
+        favFilterBtn.setAttribute("aria-pressed", String(state.onlyFav));
+        state.category = "全部";
+        state.shown = state.pageSize;
+        renderCategories();
+        renderCards();
+      });
+
+      loadMoreBtn.addEventListener("click", () => {
+        state.shown += state.pageSize;
+        renderCards();
+      });
+
+      langSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest(".lang-btn");
+        if (!btn || !activeItem) return;
+        applyDialogLang(btn.dataset.lang);
+      });
+
+      dialogFavBtn.addEventListener("click", () => {
+        if (activeItem) toggleFavorite(activeItem.id);
+      });
+
+      dialogCopyBtn.addEventListener("click", () => {
+        copyText(dialogTextarea.value);
+      });
+
+      dialog.addEventListener("close", () => {
+        dialog.returnValue = "";
+      });
+
+      // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+
+      // Init
+      saveFavorites();
+      renderTabs();
+      renderCategories();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
