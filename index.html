@@ -757,6 +757,36 @@
       .dialog-footer-right .btn,
       .dialog-footer > .btn { width: 100%; min-height: 42px; }
     }
+    .tab-guide {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .tab-guide strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tab-guide-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent-strong, var(--accent));
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -802,6 +832,7 @@
   </header>
 
   <main class="container">
+    <div id="tabGuideBar" class="tab-guide" aria-live="polite"></div>
     <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
     <div class="status-bar">
       <span id="resultCount">載入中...</span>
@@ -996,8 +1027,10 @@
           },
           sources: {
             "gemini-special": "✨ Gemini 專屬",
+            "notebooklm": "📓 Google Notebook 專用",
             "business-docs": "📊 商務報表與簡報",
             "client-pitch": "🤝 客戶簡報攻略",
+            "learning-methods": "🎓 高效學習方法",
             "antigravity": "🚀 Antigravity 專用",
             "latest-2026": "🔥 2025–2026 最新",
             "universal": "🌐 三大 AI 通用",
@@ -1006,6 +1039,21 @@
             "writing": "台灣去 AI 味寫作",
             "guides": "提示工程指南",
             "all": "全部",
+          },
+          sourceGuides: {
+            "gemini-special": ["推薦：Google Gemini（Gems / @Workspace / Deep Research / Canvas）", "直接貼進 Gemini 對話框，或將 Gem 類存入左側「Gems」系統指令欄長期複用。"],
+            "notebooklm": ["推薦：Google Notebook（需先上傳來源）", "請先上傳 PDF、文件、YouTube 或個人筆記；標註「語音／影片／簡報／資訊圖表」者請貼進右側 Studio 自訂指令欄。"],
+            "business-docs": ["推薦：Gemini Pro / Claude / ChatGPT", "寫正式報表、決策摘要與簡報大綱；建議先開啟上方「🎭 個性套用」帶入職稱與語氣，徹底去掉 AI 味。"],
+            "client-pitch": ["推薦：Gemini / Claude / ChatGPT", "提案前依客戶性格或星座選一張，貼入簡報草稿幫你抓雷區、改開場白與模擬刁鑽提問。"],
+            "learning-methods": ["推薦：Gemini / ChatGPT / Claude（直接一問一答互動）", "免先上傳檔案即可啟動費曼教學、主動回憶、刻意練習或一天重啟人生教練；若要讀特定講義請改用「📓 Google Notebook 專用」。"],
+            "antigravity": ["推薦：Google Antigravity 本機開發代理", "直接貼在 Antigravity 對話框執行，發揮它讀寫本機檔案、寫程式、開瀏覽器實測與建立 Skill 的能力。"],
+            "latest-2026": ["推薦：Gemini Thinking / Claude / GPT 推理模型", "2025–2026 最新實戰工作法（情境卡、Vibe Coding 規格書、防幻覺查核、現代生圖與 Mermaid 圖表）。"],
+            "universal": ["推薦：Gemini / ChatGPT / Claude 皆適用", "精選跨平台萬用專家提示詞，點卡片填寫欄位即可直接使用，也可搭配「🎭 個性套用」。"],
+            "zh-templates": ["推薦：Gemini / ChatGPT / Claude 皆適用", "已汰除過時 2023 舊玩法，保留高實用的中文任務模板、翻譯與語文練習工具。"],
+            "agents": ["推薦：Gemini Gems / Claude Projects / 自訂指令", "台灣在地化專家角色設定，最適合存成常駐系統指令反覆呼叫。"],
+            "writing": ["推薦：Gemini / Claude / ChatGPT（寫作潤稿必備）", "專治翻譯腔、中國大陸用語與 AI 八股味，建議放在寫作任務前面一起送出。"],
+            "guides": ["推薦：Gemini / ChatGPT / Claude 皆適用", "進階提示工程技法範例（Few-Shot、思維鏈、ReAct），幫你寫出更精準的指令。"],
+            "all": ["全站雙語提示詞總覽", "依需求點選上方專區，或按 / 鍵搜尋關鍵字，快速找到最適合的工具與模型提示詞。"],
           },
           guideBadge: "快速上手指南",
           guideTitle: "📖 如何使用本提示詞點選庫",
@@ -1082,8 +1130,10 @@
           },
           sources: {
             "gemini-special": "✨ Gemini Exclusive",
+            "notebooklm": "📓 Google Notebook",
             "business-docs": "📊 Business Reports & Slides",
             "client-pitch": "🤝 Client Pitch Playbook",
+            "learning-methods": "🎓 Learning Methods",
             "antigravity": "🚀 Antigravity Agent",
             "latest-2026": "🔥 2025–2026 Latest",
             "universal": "🌐 Universal (Gemini/GPT/Claude)",
@@ -1092,6 +1142,21 @@
             "writing": "Taiwan Anti-AI Writing",
             "guides": "Prompting Guides",
             "all": "All",
+          },
+          sourceGuides: {
+            "gemini-special": ["Best on: Google Gemini (Gems / @Workspace / Deep Research / Canvas)", "Paste directly into Gemini chat, or save Gem prompts into your left-sidebar Gems instructions for reuse."],
+            "notebooklm": ["Best on: Google Notebook (Upload sources first)", "Upload PDFs, docs, YouTube links, or notes first; paste Audio/Video/Slide/Infographic prompts into Studio custom instructions."],
+            "business-docs": ["Best on: Gemini Pro / Claude / ChatGPT", "For executive reports, metrics analysis, and slide decks—enable 🎭 Persona above to match your exact voice."],
+            "client-pitch": ["Best on: Gemini / Claude / ChatGPT", "Pick the card matching your client's style or zodiac sign to tailor your opener, anticipate objections, and avoid landmines."],
+            "learning-methods": ["Best on: Gemini / ChatGPT / Claude (Interactive 1-on-1)", "No file upload required—start Feynman, active recall, deliberate practice, or 1-Day Life Reset immediately. (For specific textbooks/notes, use 📓 Google Notebook.)"],
+            "antigravity": ["Best on: Google Antigravity Agent", "Paste directly into Antigravity to leverage local file edits, scripts, built-in browser verification, and Skills/Rules."],
+            "latest-2026": ["Best on: Gemini Thinking / Claude / GPT Reasoning", "Modern 2025–2026 workflows: Context Cards, Vibe Coding specs, anti-hallucination audits, modern image prompts & Mermaid diagrams."],
+            "universal": ["Best on: Gemini / ChatGPT / Claude", "Curated cross-platform expert prompts—fill placeholders or enable 🎭 Persona to customize any card."],
+            "zh-templates": ["Best on: Gemini / ChatGPT / Claude", "Pruned of outdated 2023 toys; retains practical templates, writing assistants, and language coaching."],
+            "agents": ["Best on: Gemini Gems / Claude Projects / System Prompts", "Deep specialist personas tailored for Taiwan—ideal to save as reusable system instructions."],
+            "writing": ["Best on: Gemini / Claude / ChatGPT", "Eliminates translationese and AI clichés—prepend these rules before any drafting or editing task."],
+            "guides": ["Best on: Gemini / ChatGPT / Claude", "Prompt engineering technique templates (Few-Shot, Chain-of-Thought, ReAct) to sharpen your own prompts."],
+            "all": ["Complete Bilingual Prompts Library", "Pick a specialized tab above or press / to search across all tools and models."],
           },
           guideBadge: "Quick Start Guide",
           guideTitle: "📖 How to Use This Prompts Hub",
@@ -1109,8 +1174,10 @@
       const t = (key) => I18N[uiLang][key];
       const SOURCES_ORDER = [
         "gemini-special",
+        "notebooklm",
         "business-docs",
         "client-pitch",
+        "learning-methods",
         "antigravity",
         "latest-2026",
         "universal",
@@ -1178,6 +1245,7 @@
       });
       const guideDialog = $("guideDialog");
       const sourceTabs = $("sourceTabs");
+      const tabGuideBar = $("tabGuideBar");
       const categoryBar = $("categoryBar");
       const resultCount = $("resultCount");
       const cardsGrid = $("cardsGrid");
@@ -1286,7 +1354,19 @@
       const getSummary = (item) => (uiLang === "en" && item.summaryEn) ? item.summaryEn : item.summary;
       const getPrompt = (item) => (uiLang === "en" && item.promptEn) ? item.promptEn : item.prompt;
 
+      function renderTabGuide() {
+        const guides = I18N[uiLang].sourceGuides || {};
+        const pair = guides[state.source] || guides.all;
+        if (!pair) {
+          tabGuideBar.hidden = true;
+          return;
+        }
+        tabGuideBar.hidden = false;
+        tabGuideBar.innerHTML = `<span class="tab-guide-tag">💡 ${escapeHtml(pair[0])}</span><span>${escapeHtml(pair[1])}</span>`;
+      }
+
       function renderCategories() {
+        renderTabGuide();
         const base = getSourceItems();
         const catCounts = new Map();
         const catDisplay = new Map();
