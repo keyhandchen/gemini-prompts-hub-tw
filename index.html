@@ -672,9 +672,18 @@
       margin: 0 auto;
       padding: 20px 22px 36px;
       border-top: 1px solid var(--border);
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 13px;
       color: var(--text-muted);
+    }
+
+    .footer-sep {
+      color: var(--border);
+      user-select: none;
     }
 
     .site-footer a {
@@ -806,6 +815,8 @@
 
   <footer class="site-footer">
     <a id="footerCollabLink" href="mailto:keyhandchen@gmail.com" title="寄信給 keyhandchen@gmail.com">✉ keyhand協作</a>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <a id="footerThreadsLink" href="https://www.threads.com/@keyhand" target="_blank" rel="noopener noreferrer" title="前往 Threads @keyhand">🧵 Threads (@keyhand)</a>
   </footer>
 
   <dialog id="promptDialog" closedby="any" aria-labelledby="dialogTitle">
