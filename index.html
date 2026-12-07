@@ -714,6 +714,10 @@
       .search-wrap { flex: 1 1 220px; max-width: none; }
     }
 
+    .mobile-picker-btn {
+      display: none;
+    }
+
     /* Mobile & Touch Devices (<= 640px) */
     @media (max-width: 640px) {
       .topbar-inner { padding: 10px 12px; gap: 8px; }
@@ -733,19 +737,43 @@
         padding: 7px 10px;
         font-size: 13.5px;
       }
-      #howToUseBtn, #openGeminiLink { display: none; }
+      #openGeminiLink { display: none; }
       .ui-lang-group { flex: 0 0 auto; }
       .ui-lang-btn { padding: 6px 8px; font-size: 13px; }
+      .mobile-picker-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 42px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-subtle, var(--surface));
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+      .mobile-picker-btn[hidden] { display: none; }
+      .mobile-picker-btn .picker-chevron {
+        font-size: 12px;
+        color: var(--text-muted);
+        transition: transform 0.15s ease;
+      }
+      .mobile-picker-btn[aria-expanded="true"] .picker-chevron {
+        transform: rotate(180deg);
+      }
       .tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
+        display: none;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-top: 4px;
         gap: 6px;
       }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tab { flex-shrink: 0; min-height: 38px; padding: 7px 12px; font-size: 13.5px; }
+      .tabs.mobile-open { display: flex; }
+      .tab { min-height: 38px; padding: 7px 12px; font-size: 13.5px; }
       .container { padding: 12px 12px 40px; min-width: 0; }
       .tab-guide {
         padding: 9px 12px;
@@ -763,15 +791,16 @@
       }
       .tab-guide > span:last-child { display: none; }
       .cats-bar {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 4px;
+        display: none;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        margin-top: 6px;
         margin-bottom: 10px;
-        scrollbar-width: none;
+        gap: 6px;
       }
-      .cats-bar::-webkit-scrollbar { display: none; }
-      .cat-pill { flex-shrink: 0; min-height: 36px; font-size: 13px; padding: 6px 12px; }
+      .cats-bar.mobile-open { display: flex; }
+      #mobileCatToggle { margin-bottom: 10px; }
+      .cat-pill { min-height: 36px; font-size: 13px; padding: 6px 12px; }
       .status-bar { font-size: 13px; margin-bottom: 10px; }
       #statusHint { display: none; }
       .grid { grid-template-columns: 1fr; gap: 12px; min-width: 0; }
@@ -905,12 +934,20 @@
         </a>
       </div>
 
+      <button id="mobileTabToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="sourceTabs">
+        <span id="mobileTabLabel">📂 切換專區</span>
+        <span class="picker-chevron" aria-hidden="true">▼</span>
+      </button>
       <nav class="tabs" role="tablist" aria-label="提示詞來源分類" id="sourceTabs"></nav>
     </div>
   </header>
 
   <main class="container">
     <div id="tabGuideBar" class="tab-guide" aria-live="polite"></div>
+    <button id="mobileCatToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="categoryBar" hidden>
+      <span id="mobileCatLabel">🏷️ 子分類</span>
+      <span class="picker-chevron" aria-hidden="true">▼</span>
+    </button>
     <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
     <div class="status-bar">
       <span id="resultCount">載入中...</span>
@@ -1484,8 +1521,27 @@
       });
       const guideDialog = $("guideDialog");
       const sourceTabs = $("sourceTabs");
+      const mobileTabToggle = $("mobileTabToggle");
+      const mobileTabLabel = $("mobileTabLabel");
       const tabGuideBar = $("tabGuideBar");
+      const mobileCatToggle = $("mobileCatToggle");
+      const mobileCatLabel = $("mobileCatLabel");
       const categoryBar = $("categoryBar");
+
+      function setMobileTabsOpen(open) {
+        sourceTabs.classList.toggle("mobile-open", open);
+        mobileTabToggle.setAttribute("aria-expanded", String(open));
+      }
+      function setMobileCatsOpen(open) {
+        categoryBar.classList.toggle("mobile-open", open);
+        mobileCatToggle.setAttribute("aria-expanded", String(open));
+      }
+      mobileTabToggle.addEventListener("click", () => {
+        setMobileTabsOpen(!sourceTabs.classList.contains("mobile-open"));
+      });
+      mobileCatToggle.addEventListener("click", () => {
+        setMobileCatsOpen(!categoryBar.classList.contains("mobile-open"));
+      });
       const resultCount = $("resultCount");
       const cardsGrid = $("cardsGrid");
       const loadMoreWrap = $("loadMoreWrap");
@@ -1572,12 +1628,17 @@
             state.source = sid;
             state.category = "全部";
             state.shown = state.pageSize;
+            setMobileTabsOpen(false);
+            setMobileCatsOpen(false);
             renderTabs();
             renderCategories();
             renderCards();
           });
           sourceTabs.appendChild(btn);
         }
+        const activeCount = (counts[state.source] || 0).toLocaleString();
+        const tabPrefix = uiLang === "ja" ? "📂 カテゴリ：" : uiLang === "en" ? "📂 Section: " : "📂 切換專區：";
+        mobileTabLabel.textContent = `${tabPrefix}${getSourceLabel(state.source)} (${activeCount})`;
       }
 
       function getSourceItems() {
@@ -1616,7 +1677,17 @@
         const sortedCats = [...catCounts.entries()].sort((a, b) => b[1] - a[1]);
 
         categoryBar.innerHTML = "";
-        if (sortedCats.length <= 1) return;
+        if (sortedCats.length <= 1) {
+          mobileCatToggle.hidden = true;
+          setMobileCatsOpen(false);
+          return;
+        }
+        mobileCatToggle.hidden = false;
+        const catPrefix = uiLang === "ja" ? "🏷️ 詳細分類：" : uiLang === "en" ? "🏷️ Filter: " : "🏷️ 子分類：";
+        const activeCatLabel = state.category === "全部"
+          ? `${t("allCat")} (${base.length})`
+          : `${catDisplay.get(state.category) || state.category} (${catCounts.get(state.category) || 0})`;
+        mobileCatLabel.textContent = `${catPrefix}${activeCatLabel}`;
 
         const allBtn = document.createElement("button");
         allBtn.type = "button";
@@ -1625,6 +1696,7 @@
         allBtn.addEventListener("click", () => {
           state.category = "全部";
           state.shown = state.pageSize;
+          setMobileCatsOpen(false);
           renderCategories();
           renderCards();
         });
@@ -1638,6 +1710,7 @@
           btn.addEventListener("click", () => {
             state.category = cat;
             state.shown = state.pageSize;
+            setMobileCatsOpen(false);
             renderCategories();
             renderCards();
           });
