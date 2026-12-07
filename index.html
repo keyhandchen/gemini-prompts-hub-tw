@@ -787,6 +787,32 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    .ui-lang-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .ui-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .ui-lang-btn:hover { color: var(--text); }
+    .ui-lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -816,9 +842,11 @@
         <button id="howToUseBtn" class="fav-toggle" type="button">
           <span>📖</span> <span id="howToUseLabel">如何使用</span>
         </button>
-        <button id="uiLangToggle" class="fav-toggle" type="button" title="切換介面語言 / Switch UI Language">
-          <span>🌐</span> <span id="uiLangLabel">EN</span>
-        </button>
+        <div id="uiLangSwitch" class="ui-lang-group" role="group" aria-label="切換語言 / Language / 言語切替">
+          <button type="button" class="ui-lang-btn active" data-uilang="zh-TW">繁中</button>
+          <button type="button" class="ui-lang-btn" data-uilang="en">EN</button>
+          <button type="button" class="ui-lang-btn" data-uilang="ja">日本語</button>
+        </div>
         <button id="themeToggle" class="fav-toggle" type="button" title="切換日間／夜間護眼模式">
           <span id="themeIcon">🌙</span> <span id="themeLabel">夜間護眼</span>
         </button>
@@ -866,7 +894,8 @@
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <div id="langSwitch" class="lang-switch" hidden>
           <button type="button" class="lang-btn active" data-lang="zh">繁體中文版</button>
-          <button type="button" class="lang-btn" data-lang="en">英文原版</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語版</button>
         </div>
         <button id="geminiBoostBtn" type="button" class="btn" aria-pressed="false" style="padding:6px 12px; font-size:12.5px;">
           ✨ 套用 Gemini 繁中強化格式
@@ -951,16 +980,71 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=20261207ja2"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
       const UI_LANG_KEY = "prompts_chat_ui_lang_v1";
+      const IP_LANG_KEY = "prompts_chat_ip_lang_v1";
+      let hasManualLang = false;
       let uiLang = "zh-TW";
       try {
         const storedLang = localStorage.getItem(UI_LANG_KEY);
-        if (storedLang === "en" || storedLang === "zh-TW") uiLang = storedLang;
+        if (storedLang === "en" || storedLang === "zh-TW" || storedLang === "ja") {
+          uiLang = storedLang;
+          hasManualLang = true;
+        } else {
+          const cachedIpLang = sessionStorage.getItem(IP_LANG_KEY);
+          if (cachedIpLang === "en" || cachedIpLang === "zh-TW" || cachedIpLang === "ja") {
+            uiLang = cachedIpLang;
+          } else {
+            const navLang = (navigator.language || "").toLowerCase();
+            if (navLang.startsWith("ja")) uiLang = "ja";
+            else if (navLang.startsWith("zh")) uiLang = "zh-TW";
+            else uiLang = "en";
+          }
+        }
       } catch {}
+
+      function countryToUiLang(code) {
+        const cc = String(code || "").toUpperCase();
+        if (cc === "JP") return "ja";
+        if (cc === "TW" || cc === "HK" || cc === "MO") return "zh-TW";
+        return "en";
+      }
+
+      async function detectLangByIP() {
+        if (hasManualLang) return;
+        try {
+          if (sessionStorage.getItem(IP_LANG_KEY)) return;
+        } catch {}
+        const endpoints = [
+          { url: "https://api.country.is/", parse: (d) => d && d.country },
+          { url: "https://ipwho.is/?fields=country_code", parse: (d) => d && d.country_code },
+        ];
+        for (const ep of endpoints) {
+          if (hasManualLang) return;
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 2500);
+          try {
+            const res = await fetch(ep.url, { signal: ctrl.signal, cache: "no-store" });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const cc = ep.parse(data);
+            if (!cc || hasManualLang) return;
+            const detected = countryToUiLang(cc);
+            try { sessionStorage.setItem(IP_LANG_KEY, detected); } catch {}
+            if (detected !== uiLang && !hasManualLang) {
+              uiLang = detected;
+              applyUILang();
+            }
+            return;
+          } catch {
+            clearTimeout(timer);
+          }
+        }
+      }
 
       const I18N = {
         "zh-TW": {
@@ -1018,6 +1102,7 @@
           copyFull: "📋 一鍵複製完整提示詞",
           langZhBtn: "繁體中文版",
           langEnBtn: "英文原版",
+          langJaBtn: "日文版",
           presets: {
             pragmatic: "務實冷靜主管風",
             advisor: "親切專業顧問風",
@@ -1120,7 +1205,8 @@
           closeBtn: "Close",
           copyFull: "📋 Copy Full Prompt",
           langZhBtn: "Traditional Chinese",
-          langEnBtn: "English Original",
+          langEnBtn: "English",
+          langJaBtn: "Japanese",
           presets: {
             pragmatic: "Pragmatic Executive",
             advisor: "Friendly Advisor",
@@ -1167,6 +1253,110 @@
             ["2. Set your Persona once (Auto-apply globally)", "Open any card, choose a preset or enter your role, audience, tone, and banned clichés under 🎭 Import My Persona, then click <strong>Save & Auto-Apply Globally</strong>."],
             ["3. Fill placeholders & copy in one click", "If a prompt contains <code>[placeholders]</code>, input fields appear automatically and update the prompt live—or click <strong>⚡ Copy</strong> directly on any card."],
             ["4. Paste into Gemini or save as a Gem", "Click <strong>✦ Open Gemini ↗</strong> and paste directly into chat, or paste system prompts into a <strong>Gemini Gem</strong> for reusable specialized workflows."],
+          ],
+        },
+        "ja": {
+          docTitle: "Gemini・三大AI プロンプト集（日本語・繁体字中国語・英語対応）",
+          brandTitle: "Gemini・三大AI プロンプト集",
+          brandSubtitle: "Gemini専用 × Google Notebook × GPT / Claude汎用 × 専門家ペルソナ",
+          searchPlaceholder: "プロンプト・役割・キーワードを検索（/ キーで検索欄へ移動）",
+          favLabel: "お気に入り",
+          howToUse: "使い方",
+          openGemini: "✦ Gemini を開く ↗",
+          uiSwitchLabel: "日本語",
+          themeNight: "夜間モード",
+          themeDay: "昼間モード",
+          personaGlobalOn: "ペルソナ自動適用：オン",
+          personaGlobalOff: "ペルソナ自動適用：オフ",
+          statusHint: "カードを開いて入力欄の編集やペルソナ適用ができます。「⚡ コピー」でそのまま貼り付けも可能です",
+          allCat: "すべて",
+          showingPrefix: (shown, total) => `${total.toLocaleString()} 件中 ${shown.toLocaleString()} 件を表示`,
+          emptyState: "該当するプロンプトが見つかりませんでした。別のキーワードやタブをお試しください。",
+          loadMore: (rem) => `さらに表示（残り ${rem.toLocaleString()} 件）`,
+          cardOpen: "詳細を見る・編集",
+          cardCopy: "⚡ コピー",
+          toastCopied: "✓ コピーしました。Gemini / ChatGPT / Claude に貼り付けてご利用ください",
+          toastCopiedPersona: "✓ ペルソナ設定を含めてコピーしました",
+          toastFavAdded: "★ お気に入りに追加しました",
+          toastFavRemoved: "お気に入りから削除しました",
+          toastGlobalOn: "🎭 全カードへのペルソナ自動適用を有効にしました",
+          toastGlobalOff: "ペルソナ自動適用を無効にしました",
+          toastPresetApplied: (name) => `「${name}」の文体を適用しました`,
+          toastPersonaOn: "✓ プロンプトにペルソナ設定を反映しました",
+          toastPersonaOff: "ペルソナ設定を解除しました",
+          toastPersonaSaved: "💾 保存し、すべてのカードへの自動適用を有効にしました",
+          defaultAvoid: "総じて、注目すべきことに、包括的、飛躍的に、革新的な、〜と言えるでしょう",
+          enterPlaceholder: (label) => `${label}を入力してください`,
+          footerCollab: "✉ keyhandへのお問い合わせ",
+          varsTitle: "✏️ 入力項目を検出しました。記入すると下のプロンプトへ即座に反映されます：",
+          personaPanelTitle: "🎭 自分の立場・文体を設定（すべてのプロンプトに反映可能）",
+          personaToggleHint: "クリックで開閉",
+          lblRole: "ご自身の立場・職種",
+          phRole: "例：プロジェクトマネージャー／マーケティング担当／営業責任者",
+          lblAudience: "想定する読み手・相手",
+          phAudience: "例：経営層／重要顧客／社内チーム",
+          lblTone: "希望する文体・話し方",
+          phTone: "例：結論先行、簡潔で落ち着いた丁寧語、リスクも率直に明記",
+          lblAvoid: "使用を避けたい表現（AI特有の定型句）",
+          phAvoid: "例：総じて、注目すべきことに、包括的、〜と言えるでしょう",
+          applyPersona: "🎭 プロンプトに文体を適用",
+          appliedPersona: "✓ 文体を適用中（クリックで解除）",
+          savePersona: "💾 保存して全カードへ自動適用",
+          boostOff: "✨ Gemini向け構造化出力ルールを追加",
+          boostOn: "✓ Gemini向け構造化ルール適用中",
+          favAdd: "☆ お気に入りに追加",
+          favRemove: "★ お気に入り登録済み（クリックで解除）",
+          closeBtn: "閉じる",
+          copyFull: "📋 プロンプト全文をコピー",
+          langZhBtn: "繁体字中国語",
+          langEnBtn: "English",
+          langJaBtn: "日本語版",
+          presets: {
+            pragmatic: "実務的・落ち着いた管理職調",
+            advisor: "丁寧で信頼感のある顧問調",
+            data: "簡潔・データ重視の分析調",
+            story: "分かりやすく惹きつける提案調",
+            daily: "自然で分かりやすい標準日本語",
+          },
+          sources: {
+            "gemini-special": "✨ Gemini 専用",
+            "notebooklm": "📓 Google Notebook 専用",
+            "business-docs": "📊 ビジネス資料・報告書",
+            "client-pitch": "🤝 顧客別プレゼン攻略",
+            "learning-methods": "🎓 効率的な学習法",
+            "antigravity": "🚀 Antigravity 専用",
+            "latest-2026": "🔥 2025–2026 最新手法",
+            "universal": "🌐 三大AI 汎用",
+            "zh-templates": "実用テンプレート集",
+            "agents": "専門家ペルソナ",
+            "writing": "自然な文章執筆ルール",
+            "guides": "プロンプト設計ガイド",
+            "all": "すべて",
+          },
+          sourceGuides: {
+            "gemini-special": ["推奨：Google Gemini（Gems / @Workspace / Deep Research / Canvas）", "Geminiのチャット欄に直接貼り付けるか、Gem用プロンプトは左メニューの「Gems」指示欄に登録して繰り返しご活用ください。"],
+            "notebooklm": ["推奨：Google Notebook（先に資料をアップロード）", "PDF・文書・YouTube・メモをソースとして追加したうえでご利用ください。音声・動画・スライド・インフォグラフィック系はStudioのカスタム指示欄に貼り付けます。"],
+            "business-docs": ["推奨：Gemini Pro / Claude / ChatGPT", "正式な報告書・データ分析・プレゼン構成の作成に適しています。上部の「🎭 ペルソナ自動適用」で立場と文体を指定すると自然な仕上がりになります。"],
+            "client-pitch": ["推奨：Gemini / Claude / ChatGPT", "商談や提案の前に顧客のタイプや星座に合わせて選び、提案書の草案を添えて改善点や想定質問を確認できます。"],
+            "learning-methods": ["推奨：Gemini / ChatGPT / Claude（一問一答の対話形式）", "資料のアップロード不要で、ファインマン学習法・アクティブリコール・意図的練習・1日人生再設計をすぐに始められます。（特定の教材で学ぶ場合は「📓 Google Notebook 専用」をご活用ください。）"],
+            "antigravity": ["推奨：Google Antigravity（ローカル開発エージェント）", "Antigravityのチャット欄に貼り付けて実行します。ローカルファイルの編集、スクリプト作成、ブラウザ検証、Skill作成に最適化されています。"],
+            "latest-2026": ["推奨：Gemini Thinking / Claude / GPT 推論モデル", "コンテキストカード、Vibe Coding仕様書、事実確認チェック、最新画像生成、Mermaid図表など2025〜2026年の実践手法をまとめています。"],
+            "universal": ["推奨：Gemini / ChatGPT / Claude 全般", "主要な生成AIでそのまま使える汎用プロンプト集です。入力欄を埋めるか「🎭 ペルソナ自動適用」と組み合わせてご利用ください。"],
+            "zh-templates": ["推奨：Gemini / ChatGPT / Claude 全般", "時代遅れの旧式プロンプトを整理し、実務や語学学習に役立つテンプレートのみを厳選しています。"],
+            "agents": ["推奨：Gemini Gems / Claude Projects / カスタム指示", "専門分野ごとの詳細な役割設定です。システム指示として登録しておくと継続的に活用できます。"],
+            "writing": ["推奨：Gemini / Claude / ChatGPT（執筆・推敲向け）", "翻訳調やAI特有の定型表現を抑え、自然で読みやすい文章に整えるためのルール集です。執筆依頼の前に添えてお使いください。"],
+            "guides": ["推奨：Gemini / ChatGPT / Claude 全般", "Few-Shot、思考の連鎖（CoT）、ReActなど、プロンプトの精度を高める設計技法の実例集です。"],
+            "all": ["全プロンプト一覧（3言語対応）", "上部のタブで用途別に絞り込むか、/ キーでキーワード検索して最適なプロンプトをお探しください。"],
+          },
+          guideBadge: "クイックガイド",
+          guideTitle: "📖 このプロンプト集の使い方",
+          guideSubtitle: "4つのステップで、Gemini・ChatGPT・Claude から自然で的確な回答を引き出せます",
+          guideDone: "分かりました、始める",
+          guideSteps: [
+            ["1. 用途別タブまたはキーワードで選ぶ", "上部のタブ（「✨ Gemini 専用」「📓 Google Notebook 専用」「📊 ビジネス資料・報告書」「🎓 効率的な学習法」など）を選ぶか、<code>/</code> キーで検索できます。"],
+            ["2. 自分の立場・文体を一度だけ設定（全カードへ自動適用）", "任意のカードを開き、「🎭 自分の立場・文体を設定」から希望のスタイルや職種を入力して <strong>「💾 保存して全カードへ自動適用」</strong> を押すと、以後はすべてのカードに自然な文体が反映されます。"],
+            ["3. 入力欄を埋めてワンクリックでコピー", "プロンプト内に <code>[入力項目]</code> がある場合は入力欄が自動で表示され、記入内容が即座に反映されます。急ぐときはカード上の <strong>「⚡ コピー」</strong> から直接コピーできます。"],
+            ["4. Gemini や Google Notebook に貼り付けて実行", "右上の <strong>「✦ Gemini を開く ↗」</strong> からチャット欄へ貼り付けてご利用ください。役割設定系は <strong>Gemini Gem の指示欄</strong> に保存すると毎回同じ品質で活用できます。"],
           ],
         },
       };
@@ -1218,8 +1408,7 @@
       const globalPersonaLabel = $("globalPersonaLabel");
       const howToUseBtn = $("howToUseBtn");
       const howToUseLabel = $("howToUseLabel");
-      const uiLangToggle = $("uiLangToggle");
-      const uiLangLabel = $("uiLangLabel");
+      const uiLangSwitch = $("uiLangSwitch");
       const themeToggle = $("themeToggle");
       const themeIcon = $("themeIcon");
       const themeLabel = $("themeLabel");
@@ -1349,10 +1538,10 @@
         });
       }
 
-      const getCat = (item) => (uiLang === "en" && item.categoryEn) ? item.categoryEn : item.category;
-      const getTitle = (item) => (uiLang === "en" && item.titleEn) ? item.titleEn : item.title;
-      const getSummary = (item) => (uiLang === "en" && item.summaryEn) ? item.summaryEn : item.summary;
-      const getPrompt = (item) => (uiLang === "en" && item.promptEn) ? item.promptEn : item.prompt;
+      const getCat = (item) => (uiLang === "ja" && item.categoryJa) ? item.categoryJa : (uiLang === "en" && item.categoryEn) ? item.categoryEn : item.category;
+      const getTitle = (item) => (uiLang === "ja" && item.titleJa) ? item.titleJa : (uiLang === "en" && item.titleEn) ? item.titleEn : item.title;
+      const getSummary = (item) => (uiLang === "ja" && item.summaryJa) ? item.summaryJa : (uiLang === "en" && item.summaryEn) ? item.summaryEn : item.summary;
+      const getPrompt = (item) => (uiLang === "ja" && item.promptJa) ? item.promptJa : (uiLang === "en" && item.promptEn) ? item.promptEn : item.prompt;
 
       function renderTabGuide() {
         const guides = I18N[uiLang].sourceGuides || {};
@@ -1419,7 +1608,11 @@
             (item.titleEn && item.titleEn.toLowerCase().includes(q)) ||
             (item.summaryEn && item.summaryEn.toLowerCase().includes(q)) ||
             (item.categoryEn && item.categoryEn.toLowerCase().includes(q)) ||
-            (item.promptEn && item.promptEn.toLowerCase().includes(q))
+            (item.promptEn && item.promptEn.toLowerCase().includes(q)) ||
+            (item.titleJa && item.titleJa.toLowerCase().includes(q)) ||
+            (item.summaryJa && item.summaryJa.toLowerCase().includes(q)) ||
+            (item.categoryJa && item.categoryJa.toLowerCase().includes(q)) ||
+            (item.promptJa && item.promptJa.toLowerCase().includes(q))
           );
         });
       }
@@ -1563,7 +1756,10 @@
       }
 
       function wrapForGemini(text) {
-        if (activeLang === "en" || uiLang === "en") {
+        if (activeLang === "ja" || (activeLang !== "en" && activeLang !== "zh" && uiLang === "ja")) {
+          return `# タスク指示\n${text}\n\n# Gemini 出力ガイドライン\n- 正確で自然な標準日本語（丁寧語）で回答し、ネットスラングやAI特有の定型表現は使用しないでください。\n- 最初に結論と要点を述べ、その後に箇条書きや表で詳細を整理してください。\n- 前提情報が不足している場合は、最後に重要な確認事項を1〜2点質問してください。`;
+        }
+        if (activeLang === "en") {
           return `# Task Instruction\n${text}\n\n# Gemini Output Guidelines\n- Write clearly, directly, and naturally without generic AI fluff.\n- Lead with the key takeaway, then organize details with clean bullet points or tables.\n- If any context is missing, ask 1–2 targeted questions at the end.`;
         }
         return `# 任務指令\n${text}\n\n# Gemini 輸出規範\n- 請使用自然流暢的台灣繁體中文回答，避免中國用語與制式 AI 套話。\n- 先給重點結論，再用條列或表格整理細節。\n- 若有需要我補充的背景資訊，請在最後提出 1～2 個關鍵問題。`;
@@ -1578,10 +1774,19 @@
         for (const btn of langSwitch.querySelectorAll(".lang-btn")) {
           btn.classList.toggle("active", btn.dataset.lang === lang);
         }
-        const useEn = (lang === "en");
-        dialogTitle.textContent = (useEn && activeItem.titleEn) ? activeItem.titleEn : activeItem.title;
-        dialogSummary.textContent = (useEn && activeItem.summaryEn) ? activeItem.summaryEn : activeItem.summary;
-        basePromptTemplate = (useEn && activeItem.promptEn) ? activeItem.promptEn : activeItem.prompt;
+        if (lang === "ja") {
+          dialogTitle.textContent = activeItem.titleJa || activeItem.title;
+          dialogSummary.textContent = activeItem.summaryJa || activeItem.summary;
+          basePromptTemplate = activeItem.promptJa || activeItem.prompt;
+        } else if (lang === "en") {
+          dialogTitle.textContent = activeItem.titleEn || activeItem.title;
+          dialogSummary.textContent = activeItem.summaryEn || activeItem.summary;
+          basePromptTemplate = activeItem.promptEn || activeItem.prompt;
+        } else {
+          dialogTitle.textContent = activeItem.title;
+          dialogSummary.textContent = activeItem.summary;
+          basePromptTemplate = activeItem.prompt;
+        }
         dialogTextarea.value = basePromptTemplate;
         buildPlaceholders(basePromptTemplate);
         if (personaApplied) syncPersonaIntoTextarea();
@@ -1648,12 +1853,35 @@
             avoid: "In conclusion, It is worth noting, Empower, Delve",
           },
         },
+        "ja": {
+          pragmatic: {
+            tone: "実務的かつ落ち着いた丁寧語。結論を最初に述べ、過度な修飾語を避け、リスクやトレードオフを率直に明記する管理職の報告書調",
+            avoid: "総じて、注目すべきことに、飛躍的に、包括的、〜と言えるでしょう",
+          },
+          advisor: {
+            tone: "丁寧で親しみやすく、専門的な内容を平易な言葉と具体例で分かりやすく伝え、相手が判断しやすい選択肢を示す顧問調",
+            avoid: "総じて、言うまでもなく、周知のとおり、革新的な、包括的",
+          },
+          data: {
+            tone: "簡潔かつ論理的。数値と事実を根拠に表や比較で整理し、実行可能なアクションで締めくくる分析調",
+            avoid: "大幅な成長、目覚ましい成果、総じて、注目すべきことに",
+          },
+          story: {
+            tone: "聞き手が共感しやすい具体的な課題から入り、流れとリズムを意識した説得力のある丁寧な提案調",
+            avoid: "急速に変化する現代において、総じて、注目すべきことに、全方位",
+          },
+          daily: {
+            tone: "自然で読みやすい標準日本語（丁寧語）。ネットスラングや大げさな表現を使わず、実用的な要点を分かりやすく伝える",
+            avoid: "総じて、注目すべきことに、〜と言えるでしょう、革新的な",
+          },
+        },
       };
 
       let personaApplied = false;
       let globalPersonaEnabled = false;
       const PERSONA_MARKER = "\n\n# 個人風格與語氣匯入（請完全照此個性撰寫，去除 AI 罐頭感）\n";
       const PERSONA_MARKER_EN = "\n\n# Personal Style & Tone Override (Write authentically in this voice, zero AI fluff)\n";
+      const PERSONA_MARKER_JA = "\n\n# 文体・立場指定（この方針に従い、自然で正確な標準日本語で記述してください）\n";
 
       function updateGlobalPersonaUI() {
         globalPersonaToggle.setAttribute("aria-pressed", String(globalPersonaEnabled));
@@ -1701,9 +1929,9 @@
       });
 
       function buildPersonaBlock() {
-        const useEn = (activeLang === "en" || uiLang === "en");
+        const targetLang = dialog.open ? activeLang : (uiLang === "en" ? "en" : uiLang === "ja" ? "ja" : "zh");
         const lines = [];
-        if (useEn) {
+        if (targetLang === "en") {
           const r = personaRole.value.trim();
           const a = personaAudience.value.trim();
           const tn = personaTone.value.trim();
@@ -1718,6 +1946,21 @@
           }
           return PERSONA_MARKER_EN + lines.join("\n");
         }
+        if (targetLang === "ja") {
+          const r = personaRole.value.trim();
+          const a = personaAudience.value.trim();
+          const tn = personaTone.value.trim();
+          const av = personaAvoid.value.trim();
+          if (r) lines.push(`- 立場・職種：${r}`);
+          if (a) lines.push(`- 想定する相手：${a}`);
+          if (tn) lines.push(`- 希望する文体：${tn}`);
+          if (av) lines.push(`- 使用を避ける表現：${av}`);
+          else lines.push(`- 使用を避ける表現：${I18N.ja.defaultAvoid}`);
+          if (lines.length <= 1) {
+            lines.unshift("- 希望する文体：正確で自然な標準日本語（丁寧語）、ネットスラング禁止、結論先行で分かりやすく記述する");
+          }
+          return PERSONA_MARKER_JA + lines.join("\n");
+        }
         if (personaRole.value.trim()) lines.push(`- 我的身分：${personaRole.value.trim()}`);
         if (personaAudience.value.trim()) lines.push(`- 對象：${personaAudience.value.trim()}`);
         if (personaTone.value.trim()) lines.push(`- 個人語氣與習慣：${personaTone.value.trim()}`);
@@ -1729,10 +1972,11 @@
       }
 
       function stripPersonaBlock(text) {
-        let idx = text.indexOf(PERSONA_MARKER);
-        if (idx !== -1) return text.slice(0, idx);
-        idx = text.indexOf(PERSONA_MARKER_EN);
-        return idx === -1 ? text : text.slice(0, idx);
+        for (const marker of [PERSONA_MARKER, PERSONA_MARKER_EN, PERSONA_MARKER_JA]) {
+          const idx = text.indexOf(marker);
+          if (idx !== -1) return text.slice(0, idx);
+        }
+        return text;
       }
 
       function syncPersonaIntoTextarea() {
@@ -1781,14 +2025,16 @@
       });
 
       function applyUILang() {
-        document.documentElement.lang = uiLang === "en" ? "en" : "zh-Hant";
+        document.documentElement.lang = uiLang === "en" ? "en" : uiLang === "ja" ? "ja" : "zh-Hant";
         document.title = t("docTitle");
         $("brandTitle").textContent = t("brandTitle");
         $("brandSubtitle").textContent = t("brandSubtitle");
         searchInput.placeholder = t("searchPlaceholder");
         $("favLabel").textContent = t("favLabel");
         howToUseLabel.textContent = t("howToUse");
-        uiLangLabel.textContent = t("uiSwitchLabel");
+        for (const btn of uiLangSwitch.querySelectorAll(".ui-lang-btn")) {
+          btn.classList.toggle("active", btn.dataset.uilang === uiLang);
+        }
         $("openGeminiLink").textContent = t("openGemini");
         $("statusHint").textContent = t("statusHint");
         $("footerCollabLink").textContent = t("footerCollab");
@@ -1803,10 +2049,9 @@
         personaTone.placeholder = t("phTone");
         $("lblPersonaAvoid").textContent = t("lblAvoid");
         personaAvoid.placeholder = t("phAvoid");
-        if (uiLang === "en" && isCjk(personaAvoid.value)) {
-          personaAvoid.value = I18N.en.defaultAvoid;
-        } else if (uiLang === "zh-TW" && personaAvoid.value === I18N.en.defaultAvoid) {
-          personaAvoid.value = I18N["zh-TW"].defaultAvoid;
+        const allDefaults = [I18N["zh-TW"].defaultAvoid, I18N.en.defaultAvoid, I18N.ja.defaultAvoid];
+        if (allDefaults.includes(personaAvoid.value) || (uiLang === "en" && isCjk(personaAvoid.value))) {
+          personaAvoid.value = t("defaultAvoid");
         }
         if (uiLang === "en" && isCjk(personaTone.value)) {
           personaTone.value = "";
@@ -1820,9 +2065,10 @@
           btn.textContent = I18N[uiLang].presets[btn.dataset.preset] || btn.textContent;
         }
         const langBtns = langSwitch.querySelectorAll(".lang-btn");
-        if (langBtns.length >= 2) {
+        if (langBtns.length >= 3) {
           langBtns[0].textContent = t("langZhBtn");
           langBtns[1].textContent = t("langEnBtn");
+          langBtns[2].textContent = t("langJaBtn");
         }
         $("guideBadge").textContent = t("guideBadge");
         $("guideDialogTitle").textContent = t("guideTitle");
@@ -1839,9 +2085,15 @@
         renderCards();
       }
 
-      uiLangToggle.addEventListener("click", () => {
-        uiLang = uiLang === "zh-TW" ? "en" : "zh-TW";
-        try { localStorage.setItem(UI_LANG_KEY, uiLang); } catch {}
+      uiLangSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ui-lang-btn");
+        if (!btn) return;
+        const nextLang = btn.dataset.uilang;
+        if (!nextLang) return;
+        hasManualLang = true;
+        try { localStorage.setItem(UI_LANG_KEY, nextLang); } catch {}
+        if (nextLang === uiLang) return;
+        uiLang = nextLang;
         applyUILang();
       });
 
@@ -1854,9 +2106,9 @@
         dialogBadges.innerHTML = `<span class="badge">${escapeHtml(getCat(item))}</span><span class="badge subtle">${escapeHtml(getSourceLabel(item.source))}</span>`;
         dialogTitle.textContent = getTitle(item);
         dialogSummary.textContent = getSummary(item);
-        langSwitch.hidden = !item.promptEn;
+        langSwitch.hidden = !(item.promptEn || item.promptJa);
         updateDialogFavBtn();
-        applyDialogLang(uiLang === "en" ? "en" : "zh");
+        applyDialogLang(uiLang === "ja" ? "ja" : uiLang === "en" ? "en" : "zh");
         if (personaApplied) syncPersonaIntoTextarea();
         dialog.showModal();
       }
@@ -1942,6 +2194,7 @@
       loadSavedPersona();
       saveFavorites();
       applyUILang();
+      detectLangByIP();
     })();
   </script>
 </body>
