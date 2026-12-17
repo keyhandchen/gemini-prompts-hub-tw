@@ -1054,6 +1054,37 @@
         <div id="varsGrid" class="vars-grid"></div>
       </div>
 
+      <details id="nlmStylePanel" class="persona-box" open hidden>
+        <summary>
+          <span id="nlmStyleTitle">🎨 呈現風格與配色（不落俗套・去制式模板感）</span>
+          <span id="nlmStyleToggleHint" style="font-size:12px; font-weight:500; color:var(--text-muted);">點此展開／收合</span>
+        </summary>
+        <div class="persona-content">
+          <div class="persona-presets" id="nlmStylePresets">
+            <button type="button" class="preset-chip" data-style="editorial">雜誌編輯莫蘭迪</button>
+            <button type="button" class="preset-chip" data-style="kyoto">京都紙墨靜謐</button>
+            <button type="button" class="preset-chip" data-style="swiss">瑞士設計極簡</button>
+            <button type="button" class="preset-chip" data-style="cinema">質感深夜劇院</button>
+            <button type="button" class="preset-chip" data-style="botanical">自然植物圖鑑</button>
+            <button type="button" class="preset-chip" data-style="riso">復古海報撞色</button>
+          </div>
+          <div class="vars-grid">
+            <div class="var-field">
+              <label id="lblNlmStyle" for="nlmStyleInput">呈現風格與版面調性（可自由輸入）</label>
+              <input id="nlmStyleInput" type="text" placeholder="例如：編輯雜誌感大留白、手繪筆記本風、極簡瑞士網格">
+            </div>
+            <div class="var-field">
+              <label id="lblNlmPalette" for="nlmPaletteInput">指定配色與視覺禁忌（不落俗套）</label>
+              <input id="nlmPaletteInput" type="text" placeholder="例如：奶油燕麥底 × 炭墨字 × 陶土橘點綴；拒絕制式藍白簡報與廉價紫黑漸層">
+            </div>
+          </div>
+          <div class="persona-actions">
+            <button id="applyNlmStyleBtn" type="button" class="btn">🎨 套用風格與配色到提示詞</button>
+            <button id="saveNlmStyleBtn" type="button" class="btn btn-primary">💾 記住並套用到所有 Notebook 提示詞</button>
+          </div>
+        </div>
+      </details>
+
       <details id="personaPanel" class="persona-box" open>
         <summary>
           <span id="personaPanelTitle">🎭 匯入我的個性與語氣（每條提示詞皆可客製化）</span>
@@ -1291,9 +1322,10 @@
           guideTitle: "📖 如何使用本提示詞點選庫",
           guideSubtitle: "4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答",
           guideDone: "我知道了，開始使用",
-          changelogSummary: "🕒 最近更新：2026-12-17｜Google Notebook 新增心智圖與知識圖譜、6 種漫畫風格、會議／業務網頁與新版 GPT Canvas（全站 485 筆）",
+          changelogSummary: "🕒 最近更新：2026-12-18｜Google Notebook 全提示詞支援「🎨 呈現風格與配色（不落俗套）」自選與自由輸入（全站 485 筆）",
           changelogHint: "點此展開／收合更新紀錄 ▾",
           changelogItems: [
+            ["2026-12-18", "🎨 Google Notebook 專區全部 75 筆提示詞新增「呈現風格與配色」客製面板：內建 6 種不落俗套美學預設（雜誌編輯莫蘭迪、京都紙墨靜謐、瑞士設計極簡、質感深夜劇院、自然植物圖鑑、復古海報撞色）與自由輸入欄，可一鍵記憶並自動套用到所有 Notebook 提示詞。"],
             ["2026-12-17", "🧠 Google Notebook 新增「🧠 心智圖與知識圖譜（4 筆：XMind/Markmap 可匯出編輯、Mermaid 語法、MECE 策略問題樹、一頁式互動心智圖網頁）」與「🎨 漫畫風格與分鏡創作（7 筆）」，並完成 HTML 網頁防截斷修復與會議／業務／新版 GPT Canvas 擴充。"],
             ["2026-12-10", "📓 Google Notebook 新增 19 筆三語提示詞：寫實紀實／高管決策／白板手繪／課前複習等 4 種影片總覽、知識漫畫分鏡、4 種一頁式網頁、錄音檔／新語音模式，以及 Data Tables、外文對照與團隊問答 SOP。"],
             ["2026-12-08", "📱 手機版大幅優化：防縮放跑版、放大適合閱讀字體、取消左右滑動改為「📂 切換專區／🏷️ 子分類」收合展開點選，並保留「📖 如何使用」與三語切換。"],
@@ -1404,9 +1436,10 @@
           guideTitle: "📖 How to Use This Prompts Hub",
           guideSubtitle: "4 simple steps to get personalized, zero-fluff outputs from Gemini, GPT, or Claude",
           guideDone: "Got it, let's start",
-          changelogSummary: "🕒 Last Updated: 2026-12-17 | Added Mind Maps, 6 Comic Styles, Meeting/Sales Webpages & New GPT Canvas (485 prompts)",
+          changelogSummary: "🕒 Last Updated: 2026-12-18 | Added Anti-Cliché Style & Color Palette Picker for all 75 Google Notebook prompts (485 prompts)",
           changelogHint: "Click to expand changelog ▾",
           changelogItems: [
+            ["2026-12-18", "🎨 Added a dedicated Presentation Style & Color Palette customizer to every Google Notebook prompt (6 anti-cliché presets: Editorial Morandi, Kyoto Paper & Ink, Swiss Modernist, Warm Editorial Dark, Botanical Field Notes, Retro Risograph + custom input & auto-apply)."],
             ["2026-12-17", "🧠 Added Mind Maps & Knowledge Graphs (XMind/Markmap export, Mermaid mindmap, MECE strategy tree, interactive HTML mind map) and Comic & Manga Styles (7 styles) in Google Notebook, plus HTML truncation fixes, Meeting/Work/Sales webpages & New GPT Canvas builders."],
             ["2026-12-10", "📓 Added 19 trilingual Google Notebook prompts: 4 Video Overview styles (Realistic Documentary / Executive / Whiteboard / Exam Review), comics, 4 one-page HTML styles, audio/podcast, Data Tables, cross-lingual research & team SOP."],
             ["2026-12-08", "📱 Mobile UX upgrade: prevented zoom overflow, enlarged readable fonts, replaced horizontal swiping with collapsible section/filter pickers, and kept How to Use visible."],
@@ -1517,9 +1550,10 @@
           guideTitle: "📖 本プロンプト集のご利用方法",
           guideSubtitle: "4つのステップで、Gemini・ChatGPT・Claude から自然で的確な回答を引き出していただけます",
           guideDone: "承知いたしました。利用を開始する",
-          changelogSummary: "🕒 最終更新：2026-12-17｜Google Notebook にマインドマップ・6種漫画スタイル・会議／営業Web・新版GPT Canvas を追加（全485件）",
+          changelogSummary: "🕒 最終更新：2026-12-18｜Google Notebook 全プロンプトに「🎨 表現スタイル・配色設定」機能を追加（全485件）",
           changelogHint: "クリックで更新履歴を開閉 ▾",
           changelogItems: [
+            ["2026-12-18", "🎨 Google Notebook 専用プロンプト全75件に「表現スタイル・配色設定」パネルを追加いたしました（ありきたりなデザインを避ける6種の洗練スタイル＋自由入力・自動反映対応）。"],
             ["2026-12-17", "🧠 Google Notebook に「🧠 マインドマップ・知識図解」（XMind／Markmap出力・Mermaid記法・MECEロジックツリー・1ページ対話型HTML）と「🎨 漫画スタイル・絵コンテ作成」を新設し、HTML途中省略対策および会議・営業Web・新版GPT Canvas向けを拡充いたしました。"],
             ["2026-12-10", "📓 Google Notebook 専用に19件を追加いたしました（リアル調・経営層・白板・復習の4種動画概要、解説漫画、4種1ページWeb、録音活用、Data Tables、多言語対照、チーム共有ルール）。"],
             ["2026-12-08", "📱 スマートフォン表示を最適化いたしました（拡大縮小時の崩れ防止、読みやすい文字サイズ調整、横スクロール廃止および開閉式カテゴリ選択の導入）。"],
@@ -1891,9 +1925,11 @@
           copyBtn.textContent = t("cardCopy");
           copyBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const rawPrompt = getPrompt(item);
-            const out = globalPersonaEnabled ? rawPrompt + buildPersonaBlock() : rawPrompt;
-            copyText(out, globalPersonaEnabled ? t("toastCopiedPersona") : null);
+            let out = getPrompt(item);
+            if (item.source === "notebooklm" && uiLang === "zh-TW") out += NLM_ZHTW_BLOCK;
+            if (item.source === "notebooklm" && globalNlmStyleEnabled) out += buildNlmStyleBlock();
+            if (globalPersonaEnabled) out += buildPersonaBlock();
+            copyText(out, (globalPersonaEnabled || (item.source === "notebooklm" && globalNlmStyleEnabled)) ? t("toastCopiedPersona") : null);
           });
 
           actions.append(openBtn, copyBtn);
@@ -1945,7 +1981,10 @@
             const val = values.get(token);
             if (val) result = result.split(token).join(val);
           }
-          dialogTextarea.value = personaApplied ? result + buildPersonaBlock() : result;
+          if (activeItem && activeItem.source === "notebooklm" && activeLang === "zh") result += NLM_ZHTW_BLOCK;
+          if (nlmStyleApplied && activeItem && activeItem.source === "notebooklm") result += buildNlmStyleBlock();
+          if (personaApplied) result += buildPersonaBlock();
+          dialogTextarea.value = result;
         };
 
         for (const { token, label } of unique) {
@@ -1972,7 +2011,7 @@
         if (activeLang === "en") {
           return `# Task Instruction\n${text}\n\n# Gemini Output Guidelines\n- Write clearly, directly, and naturally without generic AI fluff.\n- Lead with the key takeaway, then organize details with clean bullet points or tables.\n- If any context is missing, ask 1–2 targeted questions at the end.`;
         }
-        return `# 任務指令\n${text}\n\n# Gemini 輸出規範\n- 請使用自然流暢的台灣繁體中文回答，避免中國用語與制式 AI 套話。\n- 先給重點結論，再用條列或表格整理細節。\n- 若有需要我補充的背景資訊，請在最後提出 1～2 個關鍵問題。`;
+        return `# 任務指令\n${text}\n\n# Gemini 輸出規範\n- 所有文字與圖像／圖表內呈現的文字，皆必須使用正確的**台灣正體繁體中文**，嚴禁混用簡體字、錯別字、中國用語與制式 AI 套話。\n- 先給重點結論，再用條列或表格整理細節。\n- 若有需要我補充的背景資訊，請在最後提出 1～2 個關鍵問題。`;
       }
 
       function applyDialogLang(lang) {
@@ -1999,7 +2038,7 @@
         }
         dialogTextarea.value = basePromptTemplate;
         buildPlaceholders(basePromptTemplate);
-        if (personaApplied) syncPersonaIntoTextarea();
+        syncExtrasIntoTextarea();
       }
 
       geminiBoostBtn.addEventListener("click", () => {
@@ -2189,10 +2228,190 @@
         return text;
       }
 
-      function syncPersonaIntoTextarea() {
-        const clean = stripPersonaBlock(dialogTextarea.value);
-        dialogTextarea.value = personaApplied ? clean + buildPersonaBlock() : clean;
+      // === Google Notebook Anti-Cliché Style & Color Palette Customizer ===
+      const NLM_STYLE_KEY = "prompts_chat_nlm_style_v1";
+      const nlmStylePanel = $("nlmStylePanel");
+      const nlmStylePresets = $("nlmStylePresets");
+      const nlmStyleInput = $("nlmStyleInput");
+      const nlmPaletteInput = $("nlmPaletteInput");
+      const applyNlmStyleBtn = $("applyNlmStyleBtn");
+      const saveNlmStyleBtn = $("saveNlmStyleBtn");
+      const NLM_STYLE_MARKER = "\n\n# 呈現風格與配色指定（不落俗套、拒絕制式模板感）\n";
+      const NLM_STYLE_MARKER_EN = "\n\n# Visual Style & Color Palette Override (Original, Non-Generic, Zero Cliché)\n";
+      const NLM_STYLE_MARKER_JA = "\n\n# 表現スタイル・配色のご指定（ありきたりな定型テンプレートを避けた洗練デザイン）\n";
+
+      const NLM_STYLE_PRESETS = {
+        "zh-TW": {
+          editorial: { label: "雜誌編輯莫蘭迪", style: "精品雜誌編輯風、大面積呼吸留白、襯線標題搭無襯線內文、不堆砌卡片邊框", palette: "奶油燕麥底 #F5F2EB × 炭墨字 #1E2426 × 陶土橘 #C86D51／鼠尾草綠 #6B8F71 點綴；拒絕制式藍白簡報與廉價紫藍 AI 漸層" },
+          kyoto: { label: "京都紙墨靜謐", style: "日式和紙手帖與建築冊風格、克制留白、細緻分隔線、沉靜耐看", palette: "溫潤和紙白 #FAF8F4 × 濃墨 #232320 × 群青 #2B4C7E／微朱紅 #B83B2A 點綴；零霓虹色、零過度陰影" },
+          swiss: { label: "瑞士設計極簡", style: "瑞士國際主義網格排版、超大數據字體、俐落幾何層級、極致清晰", palette: "純白 #FFFFFF × 深黑 #111111 × 單一包浩斯紅 #D9381E 或鈷藍 #0047AB 點綴；絕不用雜亂彩虹色" },
+          cinema: { label: "質感深夜劇院", style: "低調奢華深色專題風、柔和霧面卡片、電影級對比與精緻字距", palette: "溫潤炭黑 #181A1B × 象牙白 #F0ECE2 × 霧面香檳金 #D4AF6A 點綴；拒絕廉價螢光紫黑科幻風" },
+          botanical: { label: "自然植物圖鑑", style: "精裝自然圖鑑與復古研究筆記風、溫暖插畫感與清楚圖註層級", palette: "淡亞麻米 #F4F1EA × 森林深綠 #1F3A2E × 琥珀棕 #B86B35 點綴；自然溫潤、零科技冷硬感" },
+          riso: { label: "復古海報撞色", style: "孔版印刷（Risograph）獨立誌風格、高辨識度大膽留白與俐落幾何區塊", palette: "暖米紙 #F7F2E7 × 深海軍藍 #1D3557 × 珊瑚橘紅 #E05A47 點綴；打破沉悶公文模板感" },
+        },
+        "en": {
+          editorial: { label: "Editorial Morandi", style: "High-craft magazine editorial layout, generous whitespace, serif headlines + clean sans body, zero generic card clutter", palette: "Warm oat #F5F2EB × charcoal #1E2426 × terracotta #C86D51 / sage #6B8F71 accents; avoid generic corporate blue or cliché purple AI gradients" },
+          kyoto: { label: "Kyoto Paper & Ink", style: "Quiet Japanese paper-and-ink monograph aesthetic, restrained dividers, calm timeless rhythm", palette: "Washi white #FAF8F4 × sumi ink #232320 × indigo #2B4C7E / vermilion #B83B2A micro-accents; zero neon glows" },
+          swiss: { label: "Swiss Modernist", style: "Strict Swiss grid typography, oversized metric numerals, razor-sharp hierarchy", palette: "Crisp white #FFFFFF × jet black #111111 × single Bauhaus red #D9381E or cobalt #0047AB accent; zero rainbow clutter" },
+          cinema: { label: "Warm Editorial Dark", style: "Understated dark editorial showcase, matte surfaces, refined letter-spacing", palette: "Warm charcoal #181A1B × ivory #F0ECE2 × muted champagne gold #D4AF6A; zero cheap neon-purple dark themes" },
+          botanical: { label: "Botanical Field Notes", style: "Hardcover field-guide & natural research notebook aesthetic with clear visual annotations", palette: "Linen cream #F4F1EA × deep forest #1F3A2E × warm amber #B86B35; organic, never sterile" },
+          riso: { label: "Retro Risograph", style: "Independent risograph print zine aesthetic, bold contrast, memorable geometric blocks", palette: "Warm newsprint #F7F2E7 × deep navy #1D3557 × coral red #E05A47; breaks dull corporate templates" },
+        },
+        "ja": {
+          editorial: { label: "雑誌風くすみカラー", style: "洗練された雑誌エディトリアル調、豊かな余白、明朝系見出しと読みやすい本文の組み合わせ", palette: "生成り #F5F2EB × 墨炭 #1E2426 × テラコッタ #C86D51・セージグリーン #6B8F71；ありきたりな青白スライドや紫グラデーションを回避" },
+          kyoto: { label: "和紙と墨の静謐調", style: "京都の建築書・和紙冊子のような静謐な余白設計、繊細な罫線、飽きのこない品格", palette: "和紙白 #FAF8F4 × 濃墨 #232320 × 群青 #2B4C7E・朱色 #B83B2A の控えめな差し色" },
+          swiss: { label: "スイス・ミニマル", style: "厳格なグリッド設計、大きく明快な数値表示、無駄を削ぎ落とした機能美", palette: "純白 #FFFFFF × 漆黒 #111111 × 単色の差し色（赤 #D9381E または紺青 #0047AB）のみ" },
+          cinema: { label: "上質なダーク調", style: "落ち着いたマット質感のダークテーマ、上品な文字間と映画的なコントラスト", palette: "温かみのある炭黒 #181A1B × 象牙色 #F0ECE2 × 控えめなシャンパンゴールド #D4AF6A；派手な蛍光色は不使用" },
+          botanical: { label: "自然図鑑ノート風", style: "上製本の図鑑や研究手帖のような温かみと整理された注釈レイアウト", palette: "亜麻色 #F4F1EA × 深緑 #1F3A2E × 琥珀色 #B86B35；自然で目に優しい配色" },
+          riso: { label: "リソグラフ印刷調", style: "独立系出版物・リソグラフ印刷のような印象的なコントラストと大胆な構図", palette: "暖色紙 #F7F2E7 × 濃紺 #1D3557 × 珊瑚色 #E05A47；退屈な定型資料からの脱却" },
+        },
+      };
+
+      let nlmStyleApplied = false;
+      let globalNlmStyleEnabled = false;
+
+      function loadSavedNlmStyle() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(NLM_STYLE_KEY) || "null");
+          if (saved) {
+            nlmStyleInput.value = saved.style || "";
+            nlmPaletteInput.value = saved.palette || "";
+            globalNlmStyleEnabled = Boolean(saved.autoApply);
+          }
+        } catch {}
       }
+
+      function stripNlmStyleBlock(text) {
+        for (const marker of [NLM_STYLE_MARKER, NLM_STYLE_MARKER_EN, NLM_STYLE_MARKER_JA]) {
+          const idx = text.indexOf(marker);
+          if (idx !== -1) return text.slice(0, idx);
+        }
+        return text;
+      }
+
+      function buildNlmStyleBlock() {
+        const targetLang = dialog.open ? activeLang : (uiLang === "en" ? "en" : uiLang === "ja" ? "ja" : "zh");
+        const st = nlmStyleInput.value.trim();
+        const pa = nlmPaletteInput.value.trim();
+        const lines = [];
+        if (targetLang === "en") {
+          if (st) lines.push(`- Presentation Style & Layout: ${st}`);
+          if (pa) lines.push(`- Color Palette & Visual Guardrails: ${pa}`);
+          if (lines.length === 0) lines.push("- Visual Direction: Original editorial aesthetic with restrained whitespace—avoid generic corporate blue/white decks or cliché neon AI gradients");
+          return NLM_STYLE_MARKER_EN + lines.join("\n");
+        }
+        if (targetLang === "ja") {
+          if (st) lines.push(`- 表現スタイル・レイアウト：${st}`);
+          if (pa) lines.push(`- 配色・回避すべき表現：${pa}`);
+          if (lines.length === 0) lines.push("- デザイン方針：ありきたりな定型テンプレートや派手なAI調グラデーションを避け、余白を活かした上品で独自性のある表現にしてください");
+          return NLM_STYLE_MARKER_JA + lines.join("\n");
+        }
+        if (st) lines.push(`- 呈現風格與版面調性：${st}`);
+        if (pa) lines.push(`- 指定配色與視覺禁忌：${pa}`);
+        if (lines.length === 0) lines.push("- 視覺原則：不落俗套、拒絕制式藍白簡報與廉價紫黑 AI 漸層，善用留白與克制高級配色");
+        return NLM_STYLE_MARKER + lines.join("\n");
+      }
+
+      const NLM_ZHTW_MARKER = "\n\n# 語言與圖像文字嚴格規範（台灣正體繁體中文）\n";
+      const NLM_ZHTW_BLOCK = NLM_ZHTW_MARKER +
+        "- 所有輸出文字與視覺產出（含資訊圖表、簡報、影片字幕、漫畫對話框、圖表標籤與網頁介面）皆必須使用**正確的台灣正體繁體中文（Traditional Chinese）**。\n" +
+        "- 嚴禁混用簡體字、錯別字、中國大陸用語或亂碼字形；圖像與資訊圖表中的中文標題與標籤請保持字數精簡、筆畫精準清晰。";
+
+      function stripNlmZhtwBlock(text) {
+        const idx = text.indexOf(NLM_ZHTW_MARKER);
+        return idx === -1 ? text : text.slice(0, idx);
+      }
+
+      function syncExtrasIntoTextarea() {
+        let clean = stripPersonaBlock(stripNlmStyleBlock(stripNlmZhtwBlock(dialogTextarea.value)));
+        if (activeItem && activeItem.source === "notebooklm" && activeLang === "zh") clean += NLM_ZHTW_BLOCK;
+        if (nlmStyleApplied && activeItem && activeItem.source === "notebooklm") clean += buildNlmStyleBlock();
+        if (personaApplied) clean += buildPersonaBlock();
+        dialogTextarea.value = clean;
+      }
+
+      function syncPersonaIntoTextarea() {
+        syncExtrasIntoTextarea();
+      }
+
+      function updateNlmStyleUI() {
+        const pack = NLM_STYLE_PRESETS[uiLang] || NLM_STYLE_PRESETS["zh-TW"];
+        for (const btn of nlmStylePresets.querySelectorAll(".preset-chip")) {
+          const item = pack[btn.dataset.style];
+          if (item) btn.textContent = item.label;
+        }
+        if (uiLang === "en") {
+          $("nlmStyleTitle").textContent = "🎨 Presentation Style & Color Palette (Original, Anti-Cliché)";
+          $("nlmStyleToggleHint").textContent = "Click to expand / collapse";
+          $("lblNlmStyle").textContent = "Style & Layout Direction (Type freely or pick above)";
+          nlmStyleInput.placeholder = "e.g. Magazine editorial whitespace, hand-drawn field guide, Swiss grid";
+          $("lblNlmPalette").textContent = "Color Palette & Visual Guardrails";
+          nlmPaletteInput.placeholder = "e.g. Warm oat #F5F2EB × charcoal × terracotta; no cliché blue/purple AI gradients";
+          applyNlmStyleBtn.textContent = nlmStyleApplied ? "✓ Style & Palette Applied (Click to remove)" : "🎨 Apply Style & Palette to Prompt";
+          saveNlmStyleBtn.textContent = "💾 Save & Auto-Apply to All Notebook Prompts";
+        } else if (uiLang === "ja") {
+          $("nlmStyleTitle").textContent = "🎨 表現スタイル・配色設定（ありきたりな定型デザインを回避）";
+          $("nlmStyleToggleHint").textContent = "クリックで開閉";
+          $("lblNlmStyle").textContent = "表現スタイル・レイアウト方針（自由入力可）";
+          nlmStyleInput.placeholder = "例：雑誌風の余白設計、手描き図鑑調、スイス・ミニマルグリッド";
+          $("lblNlmPalette").textContent = "ご希望の配色・避けたい表現";
+          nlmPaletteInput.placeholder = "例：生成り×墨炭×テラコッタ；ありきたりな青白スライドや蛍光色は不使用";
+          applyNlmStyleBtn.textContent = nlmStyleApplied ? "✓ スタイル・配色を適用中（クリックで解除）" : "🎨 スタイル・配色をプロンプトへ反映";
+          saveNlmStyleBtn.textContent = "💾 保存して全 Notebook プロンプトへ自動反映";
+        } else {
+          $("nlmStyleTitle").textContent = "🎨 呈現風格與配色（不落俗套・去制式模板感）";
+          $("nlmStyleToggleHint").textContent = "點此展開／收合";
+          $("lblNlmStyle").textContent = "呈現風格與版面調性（可自由輸入）";
+          nlmStyleInput.placeholder = "例如：編輯雜誌感大留白、手繪筆記本風、極簡瑞士網格";
+          $("lblNlmPalette").textContent = "指定配色與視覺禁忌（不落俗套）";
+          nlmPaletteInput.placeholder = "例如：奶油燕麥底 × 炭墨字 × 陶土橘點綴；拒絕制式藍白簡報與廉價紫黑漸層";
+          applyNlmStyleBtn.textContent = nlmStyleApplied ? "✓ 已套用風格與配色（點擊取消）" : "🎨 套用風格與配色到提示詞";
+          saveNlmStyleBtn.textContent = "💾 記住並套用到所有 Notebook 提示詞";
+        }
+      }
+
+      nlmStylePresets.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-chip");
+        if (!btn) return;
+        const pack = NLM_STYLE_PRESETS[uiLang] || NLM_STYLE_PRESETS["zh-TW"];
+        const p = pack[btn.dataset.style];
+        if (!p) return;
+        for (const c of nlmStylePresets.querySelectorAll(".preset-chip")) c.classList.toggle("active", c === btn);
+        nlmStyleInput.value = p.style;
+        nlmPaletteInput.value = p.palette;
+        nlmStyleApplied = true;
+        updateNlmStyleUI();
+        syncExtrasIntoTextarea();
+        showToast(t("toastPresetApplied")(btn.textContent));
+      });
+
+      for (const inp of [nlmStyleInput, nlmPaletteInput]) {
+        inp.addEventListener("input", () => {
+          if (nlmStyleApplied) syncExtrasIntoTextarea();
+        });
+      }
+
+      applyNlmStyleBtn.addEventListener("click", () => {
+        nlmStyleApplied = !nlmStyleApplied;
+        updateNlmStyleUI();
+        syncExtrasIntoTextarea();
+        showToast(nlmStyleApplied ? t("toastPersonaOn") : t("toastPersonaOff"));
+      });
+
+      saveNlmStyleBtn.addEventListener("click", () => {
+        globalNlmStyleEnabled = true;
+        nlmStyleApplied = true;
+        try {
+          localStorage.setItem(NLM_STYLE_KEY, JSON.stringify({
+            style: nlmStyleInput.value.trim(),
+            palette: nlmPaletteInput.value.trim(),
+            autoApply: true,
+          }));
+        } catch {}
+        updateNlmStyleUI();
+        syncExtrasIntoTextarea();
+        showToast(t("toastPersonaSaved"));
+      });
 
       personaPresets.addEventListener("click", (e) => {
         const btn = e.target.closest(".preset-chip");
@@ -2293,6 +2512,7 @@
           `<li class="changelog-item"><span class="changelog-date">${escapeHtml(date)}</span><span>${escapeHtml(desc)}</span></li>`
         ).join("");
         updateGlobalPersonaUI();
+        updateNlmStyleUI();
         updateThemeUI();
         updateDialogFavBtn();
         renderTabs();
@@ -2314,17 +2534,23 @@
 
       function openDialog(item) {
         activeItem = item;
+        const isNlm = item.source === "notebooklm";
+        nlmStylePanel.hidden = !isNlm;
+        nlmStyleApplied = isNlm && globalNlmStyleEnabled;
+        for (const c of nlmStylePresets.querySelectorAll(".preset-chip")) c.classList.remove("active");
+        nlmStylePanel.open = true;
+        updateNlmStyleUI();
         personaApplied = globalPersonaEnabled;
         applyPersonaBtn.textContent = personaApplied ? t("appliedPersona") : t("applyPersona");
         for (const c of personaPresets.querySelectorAll(".preset-chip")) c.classList.remove("active");
-        personaPanel.open = true;
+        personaPanel.open = !isNlm;
         dialogBadges.innerHTML = `<span class="badge">${escapeHtml(getCat(item))}</span><span class="badge subtle">${escapeHtml(getSourceLabel(item.source))}</span>`;
         dialogTitle.textContent = getTitle(item);
         dialogSummary.textContent = getSummary(item);
         langSwitch.hidden = !(item.promptEn || item.promptJa);
         updateDialogFavBtn();
         applyDialogLang(uiLang === "ja" ? "ja" : uiLang === "en" ? "en" : "zh");
-        if (personaApplied) syncPersonaIntoTextarea();
+        syncExtrasIntoTextarea();
         dialog.showModal();
       }
 
@@ -2407,6 +2633,7 @@
 
       // Init
       loadSavedPersona();
+      loadSavedNlmStyle();
       saveFavorites();
       applyUILang();
       detectLangByIP();
