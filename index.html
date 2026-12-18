@@ -944,6 +944,32 @@
       color: var(--text);
       font-weight: 600;
     }
+    .var-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 6px;
+    }
+    .var-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .var-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong, var(--accent));
+    }
+    .var-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -1158,7 +1184,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261218music500b"></script>
+  <script src="data.js?v=20261218slots"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
@@ -1953,17 +1979,49 @@
         dialogFavBtn.textContent = isFav ? t("favRemove") : t("favAdd");
       }
 
+      function parsePlaceholderField(fullText, matchIndex, rawLabel) {
+        let displayLabel = rawLabel;
+        let optionStr = rawLabel;
+        const prefixRe = /^(?:例如|選擇[^：:]*|輸入[^：:]*|例|選択|e\.g\.|choose[^:]*|select[^:]*)\s*[：:]\s*/i;
+        const prefixMatch = rawLabel.match(prefixRe);
+        if (prefixMatch) {
+          optionStr = rawLabel.slice(prefixMatch[0].length).trim();
+          const lineStart = fullText.lastIndexOf("\n", matchIndex) + 1;
+          const before = fullText.slice(lineStart, matchIndex);
+          const ctxMatch = before.match(/(?:\*\*)?([^*\n：:「」【】\[\]]{2,18})(?:\*\*)?\s*[：:]\s*$/);
+          if (ctxMatch) {
+            displayLabel = ctxMatch[1].trim();
+          } else {
+            displayLabel = prefixMatch[0].replace(/[：:\s]+$/, "").trim();
+          }
+        } else {
+          const kvMatch = rawLabel.match(/^([^：:]{2,14})[：:]\s*(.+)$/);
+          if (kvMatch && (/ \/ |／/.test(kvMatch[2]))) {
+            displayLabel = kvMatch[1].trim();
+            optionStr = kvMatch[2].trim();
+          }
+        }
+        let options = [];
+        if (/ \/ |／/.test(optionStr)) {
+          options = optionStr.split(/\s*\/\s*|／/).map(s => s.trim()).filter(s => s.length >= 1 && s.length <= 36);
+          if (options.length < 2 || options.length > 7) options = [];
+        }
+        return { displayLabel, options };
+      }
+
       function buildPlaceholders(text) {
-        // Match [佔位符] or ${Name:Default} (reasonable lengths only)
-        const matches = [...text.matchAll(/\[([^\]\n]{1,30})\]|\$\{([^}\n]{1,40})\}/g)];
+        // Match [佔位符] (not followed by '(' for markdown links) or ${Name:Default}
+        const matches = [...text.matchAll(/\[([^\]\n]{1,95})\](?!\()|\$\{([^}\n]{1,60})\}/g)];
         const unique = [];
         const seen = new Set();
         for (const m of matches) {
           const token = m[0];
-          const label = m[1] || m[2];
-          if (!seen.has(token) && unique.length < 6) {
+          const rawLabel = m[1] || m[2];
+          if (/^(?:x|X| )$/.test(rawLabel)) continue;
+          if (!seen.has(token) && unique.length < 8) {
             seen.add(token);
-            unique.push({ token, label });
+            const { displayLabel, options } = parsePlaceholderField(text, m.index, rawLabel);
+            unique.push({ token, label: displayLabel, rawLabel, options });
           }
         }
 
@@ -1987,19 +2045,57 @@
           dialogTextarea.value = result;
         };
 
-        for (const { token, label } of unique) {
+        for (const { token, label, options } of unique) {
           const wrap = document.createElement("div");
           wrap.className = "var-field";
+          if (options.length > 0) wrap.style.gridColumn = "1 / -1";
           const lbl = document.createElement("label");
           lbl.textContent = label;
+          wrap.appendChild(lbl);
+
           const inp = document.createElement("input");
           inp.type = "text";
           inp.placeholder = t("enterPlaceholder")(label);
-          inp.addEventListener("input", () => {
-            values.set(token, inp.value);
-            updatePrompt();
-          });
-          wrap.append(lbl, inp);
+
+          if (options.length > 0) {
+            const chipsWrap = document.createElement("div");
+            chipsWrap.className = "var-chips";
+            for (const opt of options) {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "var-chip";
+              chip.textContent = opt;
+              chip.addEventListener("click", () => {
+                const isSame = values.get(token) === opt;
+                for (const c of chipsWrap.querySelectorAll(".var-chip")) c.classList.remove("active");
+                if (isSame) {
+                  values.delete(token);
+                  inp.value = "";
+                } else {
+                  chip.classList.add("active");
+                  values.set(token, opt);
+                  inp.value = opt;
+                }
+                updatePrompt();
+              });
+              chipsWrap.appendChild(chip);
+            }
+            wrap.appendChild(chipsWrap);
+            inp.addEventListener("input", () => {
+              for (const c of chipsWrap.querySelectorAll(".var-chip")) {
+                c.classList.toggle("active", c.textContent === inp.value.trim());
+              }
+              values.set(token, inp.value);
+              updatePrompt();
+            });
+          } else {
+            inp.addEventListener("input", () => {
+              values.set(token, inp.value);
+              updatePrompt();
+            });
+          }
+
+          wrap.appendChild(inp);
           varsGrid.appendChild(wrap);
         }
       }
