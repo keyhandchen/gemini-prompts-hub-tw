@@ -1643,6 +1643,7 @@
 
       const t = (key) => I18N[uiLang][key];
       const SOURCES_ORDER = [
+        "all",
         "gemini-special",
         "notebooklm",
         "business-docs",
@@ -1655,7 +1656,6 @@
         "agents",
         "writing",
         "guides",
-        "all",
       ];
       const getSourceLabel = (id) => (I18N[uiLang].sources[id] || id);
 
@@ -1666,7 +1666,7 @@
       } catch {}
 
       let state = {
-        source: "gemini-special",
+        source: "notebooklm",
         category: "全部",
         query: "",
         onlyFav: false,
