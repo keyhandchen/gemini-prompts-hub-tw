@@ -1268,7 +1268,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261221music"></script>
+  <script src="data.js?v=20261221comic2"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
@@ -2106,7 +2106,7 @@
 
       function buildPlaceholders(text) {
         // Match [佔位符] (not followed by '(' for markdown links) or ${Name:Default}
-        const matches = [...text.matchAll(/\[([^\]\n]{1,260})\](?!\()|\$\{([^}\n]{1,60})\}/g)];
+        const matches = [...text.matchAll(/\[([^\]\n]{1,360})\](?!\()|\$\{([^}\n]{1,60})\}/g)];
         const unique = [];
         const seen = new Set();
         for (const m of matches) {
