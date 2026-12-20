@@ -1268,7 +1268,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261220card7"></script>
+  <script src="data.js?v=20261221music"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
@@ -2113,7 +2113,7 @@
           const token = m[0];
           const rawLabel = m[1] || m[2];
           if (/^(?:x|X| )$/.test(rawLabel)) continue;
-          if (!seen.has(token) && unique.length < 14) {
+          if (!seen.has(token) && unique.length < 16) {
             seen.add(token);
             const { displayLabel, options } = parsePlaceholderField(text, m.index, rawLabel);
             unique.push({ token, label: displayLabel, rawLabel, options });
