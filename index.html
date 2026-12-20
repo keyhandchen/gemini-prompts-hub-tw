@@ -743,22 +743,66 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         width: 100%;
-        min-height: 42px;
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--surface-subtle, var(--surface));
+        min-height: 48px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1.5px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+        background: color-mix(in srgb, var(--accent) 7%, var(--surface));
         color: var(--text);
-        font-size: 14px;
+        font-size: 15.5px;
         font-weight: 600;
         cursor: pointer;
         text-align: left;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      #mobileTabToggle {
+        border-left: 4px solid var(--accent);
+      }
+      #mobileCatToggle {
+        background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+        border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+        border-left: 4px solid color-mix(in srgb, var(--accent) 68%, var(--text-muted));
       }
       .mobile-picker-btn[hidden] { display: none; }
+      #mobileTabLabel,
+      #mobileCatLabel {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+        flex-shrink: 0;
+        letter-spacing: 0.01em;
+      }
+      .step-badge-2 {
+        background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+        color: var(--accent-strong, var(--accent));
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      }
+      .picker-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
       .mobile-picker-btn .picker-chevron {
-        font-size: 12px;
-        color: var(--text-muted);
+        font-size: 13px;
+        color: var(--accent-strong, var(--accent));
+        flex-shrink: 0;
         transition: transform 0.15s ease;
       }
       .mobile-picker-btn[aria-expanded="true"] .picker-chevron {
@@ -1046,7 +1090,7 @@
       </details>
 
       <button id="mobileTabToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="sourceTabs">
-        <span id="mobileTabLabel">📂 切換專區</span>
+        <span id="mobileTabLabel"><span class="step-badge">1 先按我</span><span class="picker-text">切換專區</span></span>
         <span class="picker-chevron" aria-hidden="true">▼</span>
       </button>
       <nav class="tabs" role="tablist" aria-label="提示詞來源分類" id="sourceTabs"></nav>
@@ -1056,7 +1100,7 @@
   <main class="container">
     <div id="tabGuideBar" class="tab-guide" aria-live="polite"></div>
     <button id="mobileCatToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="categoryBar" hidden>
-      <span id="mobileCatLabel">🏷️ 子分類</span>
+      <span id="mobileCatLabel"><span class="step-badge step-badge-2">2 再按我</span><span class="picker-text">子分類</span></span>
       <span class="picker-chevron" aria-hidden="true">▼</span>
     </button>
     <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
@@ -1833,8 +1877,9 @@
           sourceTabs.appendChild(btn);
         }
         const activeCount = (counts[state.source] || 0).toLocaleString();
-        const tabPrefix = uiLang === "ja" ? "📂 カテゴリ：" : uiLang === "en" ? "📂 Section: " : "📂 切換專區：";
-        mobileTabLabel.textContent = `${tabPrefix}${getSourceLabel(state.source)} (${activeCount})`;
+        const tabBadge = uiLang === "ja" ? "1 最初に押す" : uiLang === "en" ? "1 Tap First" : "1 先按我";
+        const tabPrefix = uiLang === "ja" ? "カテゴリ：" : uiLang === "en" ? "Section: " : "切換專區：";
+        mobileTabLabel.innerHTML = `<span class="step-badge">${escapeHtml(tabBadge)}</span><span class="picker-text">${escapeHtml(tabPrefix + getSourceLabel(state.source) + " (" + activeCount + ")")}</span>`;
       }
 
       function getSourceItems() {
@@ -1879,11 +1924,12 @@
           return;
         }
         mobileCatToggle.hidden = false;
-        const catPrefix = uiLang === "ja" ? "🏷️ 詳細分類：" : uiLang === "en" ? "🏷️ Filter: " : "🏷️ 子分類：";
+        const catBadge = uiLang === "ja" ? "2 次に押す" : uiLang === "en" ? "2 Tap Next" : "2 再按我";
+        const catPrefix = uiLang === "ja" ? "詳細分類：" : uiLang === "en" ? "Filter: " : "子分類：";
         const activeCatLabel = state.category === "全部"
           ? `${t("allCat")} (${base.length})`
           : `${catDisplay.get(state.category) || state.category} (${catCounts.get(state.category) || 0})`;
-        mobileCatLabel.textContent = `${catPrefix}${activeCatLabel}`;
+        mobileCatLabel.innerHTML = `<span class="step-badge step-badge-2">${escapeHtml(catBadge)}</span><span class="picker-text">${escapeHtml(catPrefix + activeCatLabel)}</span>`;
 
         const allBtn = document.createElement("button");
         allBtn.type = "button";
