@@ -150,6 +150,8 @@ export default async (req, context) => {
 
     let pageviews = 0, opens = 0, copies = 0, favorites = 0;
     const promptMap = new Map();
+    const categoryMap = new Map();
+    const sourceMap = new Map();
     const countryMap = new Map();
     const langMap = new Map();
     const deviceMap = new Map();
@@ -183,6 +185,16 @@ export default async (req, context) => {
       }
 
       if (ev.id && (ev.e === "open" || ev.e === "copy" || ev.e === "favorite")) {
+        if (ev.c) {
+          const catEntry = categoryMap.get(ev.c) || { category: ev.c, count: 0 };
+          catEntry.count++;
+          categoryMap.set(ev.c, catEntry);
+        }
+        if (ev.s) {
+          const srcEntry = sourceMap.get(ev.s) || { source: ev.s, count: 0 };
+          srcEntry.count++;
+          sourceMap.set(ev.s, srcEntry);
+        }
         const pe = promptMap.get(ev.id) || {
           prompt_id: ev.id,
           prompt_title: ev.ti || ev.id,
@@ -207,6 +219,8 @@ export default async (req, context) => {
     const top_prompts = [...promptMap.values()]
       .sort((a, b) => b.copies - a.copies || b.opens - a.opens || b.favorites - a.favorites)
       .slice(0, 30);
+    const top_categories = [...categoryMap.values()].sort((a, b) => b.count - a.count).slice(0, 15);
+    const top_sources = [...sourceMap.values()].sort((a, b) => b.count - a.count).slice(0, 15);
     const countries = [...countryMap.values()]
       .sort((a, b) => b.pageviews - a.pageviews || b.events - a.events)
       .slice(0, 30);
@@ -219,6 +233,8 @@ export default async (req, context) => {
       generated_at: new Date().toISOString(),
       totals: { pageviews, opens, copies, favorites, unique_countries: countryMap.size },
       top_prompts,
+      top_categories,
+      top_sources,
       countries,
       langs,
       devices,
@@ -350,6 +366,17 @@ const DASHBOARD_HTML = `<!doctype html>
 
     <div class="grid2">
       <div class="card">
+        <h2 style="margin:0 0 10px;font-size:16px">🏷️ 常用提示詞類型（子分類）</h2>
+        <div id="catsBox"></div>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:16px">📂 常用專區排行</h2>
+        <div id="sourcesBox"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
         <h2 style="margin:0 0 10px;font-size:16px">🌍 使用者國家分布</h2>
         <div id="countriesBox"></div>
       </div>
@@ -418,6 +445,16 @@ const DASHBOARD_HTML = `<!doctype html>
         ? data.top_prompts.map((p, i) => '<tr><td>' + (i + 1) + '</td><td><strong>' + esc(p.prompt_title || p.prompt_id) + '</strong><div class="muted">' + esc(p.prompt_id) + '</div></td><td class="muted">' + esc(p.category || p.source_tab) + '</td><td><strong>' + (p.copies || 0) + '</strong></td><td>' + (p.opens || 0) + '</td><td>' + (p.favorites || 0) + '</td></tr>').join("")
         : '<tr><td colspan="6" class="muted">目前尚無資料，訪客開始瀏覽／複製後就會自動累計。</td></tr>';
 
+      const SOURCE_NAMES = {
+        notebooklm:"📓 Google Notebook 專用", "gemini-special":"✨ Gemini 專屬",
+        "business-docs":"💼 商務文件", "client-pitch":"🎯 客戶提案",
+        "learning-methods":"🎓 高效學習方法", antigravity:"🚀 Antigravity 專用",
+        "latest-2026":"🔥 2026 最新", universal:"🌐 通用提示詞",
+        "zh-templates":"🇹🇼 繁中實用模板", agents:"🤖 AI 代理",
+        writing:"✍️ 台灣去 AI 味寫作", guides:"📖 提示工程指南"
+      };
+      renderBars(document.getElementById("catsBox"), data.top_categories || [], c => esc(c.category), c => c.count || 0);
+      renderBars(document.getElementById("sourcesBox"), data.top_sources || [], s => esc(SOURCE_NAMES[s.source] || s.source), s => s.count || 0);
       renderBars(document.getElementById("countriesBox"), data.countries || [], c => flag(c.country) + " " + esc(COUNTRY_NAMES[c.country] || c.country) + " (" + esc(c.country) + ")", c => c.pageviews || c.events || 0);
       renderBars(document.getElementById("langsBox"), data.langs || [], l => esc(LANG_NAMES[l.lang] || l.lang), l => l.count || 0);
       renderBars(document.getElementById("devicesBox"), data.devices || [], d => esc(DEV_NAMES[d.device] || d.device), d => d.count || 0);
