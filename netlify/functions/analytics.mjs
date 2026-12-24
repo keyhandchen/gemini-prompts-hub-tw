@@ -153,6 +153,7 @@ export default async (req, context) => {
     const categoryMap = new Map();
     const sourceMap = new Map();
     const countryMap = new Map();
+    const hostMap = new Map();
     const langMap = new Map();
     const deviceMap = new Map();
     const dailyMap = new Map();
@@ -175,6 +176,13 @@ export default async (req, context) => {
 
       const dv = ev.d || "desktop";
       deviceMap.set(dv, (deviceMap.get(dv) || 0) + 1);
+
+      const hostKey = (ev.h || "unknown").toLowerCase();
+      const he = hostMap.get(hostKey) || { host: hostKey, pageviews: 0, copies: 0, events: 0 };
+      he.events++;
+      if (ev.e === "pageview") he.pageviews++;
+      if (ev.e === "copy") he.copies++;
+      hostMap.set(hostKey, he);
 
       const day = String(ev.t || "").slice(0, 10);
       if (day) {
@@ -224,6 +232,9 @@ export default async (req, context) => {
     const countries = [...countryMap.values()]
       .sort((a, b) => b.pageviews - a.pageviews || b.events - a.events)
       .slice(0, 30);
+    const top_hosts = [...hostMap.values()]
+      .sort((a, b) => b.pageviews - a.pageviews || b.events - a.events)
+      .slice(0, 15);
     const langs = [...langMap.entries()].map(([lang, count]) => ({ lang, count })).sort((a, b) => b.count - a.count);
     const devices = [...deviceMap.entries()].map(([device, count]) => ({ device, count })).sort((a, b) => b.count - a.count);
     const daily = [...dailyMap.values()].sort((a, b) => a.day.localeCompare(b.day));
@@ -236,6 +247,7 @@ export default async (req, context) => {
       top_categories,
       top_sources,
       countries,
+      top_hosts,
       langs,
       devices,
       daily,
@@ -375,6 +387,11 @@ const DASHBOARD_HTML = `<!doctype html>
       </div>
     </div>
 
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:16px">🔗 來源網址排行（哪個網址最多人用）</h2>
+      <div id="hostsBox"></div>
+    </div>
+
     <div class="grid2">
       <div class="card">
         <h2 style="margin:0 0 10px;font-size:16px">🌍 使用者國家分布</h2>
@@ -455,6 +472,14 @@ const DASHBOARD_HTML = `<!doctype html>
       };
       renderBars(document.getElementById("catsBox"), data.top_categories || [], c => esc(c.category), c => c.count || 0);
       renderBars(document.getElementById("sourcesBox"), data.top_sources || [], s => esc(SOURCE_NAMES[s.source] || s.source), s => s.count || 0);
+      const HOST_NAMES = {
+        "gemini-prompts-hub-tw.pages.dev": "Cloudflare Pages (pages.dev)",
+        "keyhandchen.github.io": "GitHub Pages／Google Sites",
+        "gemini-prompts-hub-tw.netlify.app": "Netlify 主站",
+        "localhost": "本機預覽 (localhost)",
+        "127.0.0.1": "本機預覽 (127.0.0.1)"
+      };
+      renderBars(document.getElementById("hostsBox"), data.top_hosts || [], h => esc(HOST_NAMES[h.host] || h.host) + ' <span class="muted">(' + esc(h.host) + ')</span>', h => h.pageviews || h.events || 0);
       renderBars(document.getElementById("countriesBox"), data.countries || [], c => flag(c.country) + " " + esc(COUNTRY_NAMES[c.country] || c.country) + " (" + esc(c.country) + ")", c => c.pageviews || c.events || 0);
       renderBars(document.getElementById("langsBox"), data.langs || [], l => esc(LANG_NAMES[l.lang] || l.lang), l => l.count || 0);
       renderBars(document.getElementById("devicesBox"), data.devices || [], d => esc(DEV_NAMES[d.device] || d.device), d => d.count || 0);
