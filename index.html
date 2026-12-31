@@ -1999,7 +1999,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261227wk"></script>
+  <script src="data.js?v=20270101ais"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
@@ -2132,6 +2132,7 @@
           sources: {
             "gemini-special": "✨ Gemini 專屬",
             "notebooklm": "📓 Google Notebook 專用",
+            "ai-studio": "⚡ Google AI Studio 專用",
             "business-docs": "📊 商務報表與簡報",
             "client-pitch": "🤝 客戶簡報攻略",
             "learning-methods": "🎓 高效學習方法",
@@ -2147,6 +2148,7 @@
           sourceGuides: {
             "gemini-special": ["推薦：Google Gemini ＆ Google AI Studio（Gems / System Instructions / Thinking / Grounding / Canvas）", "直接貼進 Gemini 對話框、Google AI Studio，或存入 Gems／System Instructions 長期複用。"],
             "notebooklm": ["推薦：Google Notebook（需先上傳來源）", "請先上傳 PDF、文件、YouTube 或個人筆記；標註「語音／影片／簡報／資訊圖表」者請貼進右側 Studio 自訂指令欄。"],
+            "ai-studio": ["推薦：Google AI Studio（Build / Live API / Structured Outputs / Code Execution）", "依任務勾選右側對應開關（Structured Outputs、Grounding、Code Execution 或 Stream Realtime），效果最穩最省錢。"],
             "business-docs": ["推薦：Gemini Pro / Claude / ChatGPT", "寫正式報表、決策摘要與簡報大綱；建議先開啟上方「🎭 個性套用」帶入職稱與語氣，徹底去掉 AI 味。"],
             "client-pitch": ["推薦：Gemini / Claude / ChatGPT", "提案前依客戶性格或星座選一張，貼入簡報草稿幫你抓雷區、改開場白與模擬刁鑽提問。"],
             "learning-methods": ["推薦：Gemini / ChatGPT / Claude（直接一問一答互動）", "免先上傳檔案即可啟動費曼教學、主動回憶、刻意練習或一天重啟人生教練；若要讀特定講義請改用「📓 Google Notebook 專用」。"],
@@ -2163,9 +2165,12 @@
           guideTitle: "📖 如何使用本提示詞點選庫",
           guideSubtitle: "4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答",
           guideDone: "我知道了，開始使用",
-          changelogSummary: "🕒 最近更新：2027-01-01｜全新改版「靈感指令所 · PromptCraft TW」獨立誌風格 × 三裝置獨立介面 × 柔和護眼暖紙色（全站 604 筆）",
+          changelogSummary: "🕒 最近更新：2027-01-01｜獨立新設「⚡ Google AI Studio 專用」專區（6 大類 34 筆，全站 633 筆）",
           changelogHint: "點此展開／收合更新紀錄 ▾",
           changelogItems: [
+            ["2027-01-01", "⚡ 獨立新設「⚡ Google AI Studio 專用」主專區，分為 6 大類型並補齊 18 筆新提示詞（合計 34 筆）：Build 網頁＆App 工廠（Firebase／小店預約／部署修正）、結構化萃取＆自動化（Function Calling／台灣發票收據／客服分流）、多模態影音＆圖片（File Slicing／錄影轉 SOP／多圖抓漏）、即時語音＆多語口譯（Live API 客服／台日台英口譯／長輩兒童陪伴）、提示詞調校＆省錢（模型選型／A/B 盲測／Context Caching）、聯網查核＆程式碼分析（Code Execution Python 圖表／台灣法規查核／可嵌入試算小工具）（全站 633 筆）。"],
+            ["2027-01-01", "🚀 依常用主力工具再補強 6 筆高實用提示詞：Google Notebook（客戶全資料攻防提案簡報、新舊文件差異與吃虧條款總表）、Antigravity（五項網站上線總體檢、接手陌生舊專案最小風險計畫）、Google AI Studio（Structured Outputs JSON Schema 萃取包、System Instruction × 參數 × 邊界測試調校）（全站 615 筆）。"],
+            ["2027-01-01", "🆕 驗證全站 604 筆提示詞零錯誤後，再新增 5 筆 2026-12 最新功能提示詞：GPT Live 1.2 即時鏡頭／螢幕共享教學、GPT「Your Dot」會中私密側聊追蹤、GPT 聲音與音效多層設計、Google Notebook「關閉網路搜尋」純來源零幻覺查核、GPT 金融財報多公司並排篩選（全站 609 筆）。"],
             ["2027-01-01", "✨ 網站全面改版為獨立編輯誌品牌「靈感指令所 · PromptCraft TW」：換上溫潤襯線標題（Noto Serif TC）、柔和護眼暖紙配色（日間 #f2efe9／夜間 #1b1d1c）並放大全站閱讀字體；同步打造電腦／平板／手機三裝置獨立介面（電腦側欄＋雙欄即時編輯彈窗／平板單排橫滑＋雙欄／手機底部懸浮毛玻璃導覽列）與 3 張精選專題導覽卡。"],
             ["2026-12-27", "🗓️ 每週自動精選更新新增 5 筆三語提示詞：Google Notebook「漫畫工作室（Nano Banana 3）」直式條漫與單格 Revise 修訂、Google AI Studio「Gemini Helium」代理 × Deferred 離峰批次架構、2027 元旦・尾牙感恩合照賀卡（正體繁中大字）、Gemini Canvas 銀髮與親子「一步一頁」大字互動圖卡網頁、以及台灣職場／業務歲末感謝信 × 連假前零漏接交接卡（全站共 604 筆）。"],
             ["2026-12-23", "🔄 每週自動更新試跑新增 4 筆三語提示詞：Google Slides 一句話整份簡報批次改版、Google Notebook 單頁投影片精準修訂（Revise）、沉浸式語音總覽（Beta）配樂轉場音效導演指令、以及 2026 → 2027 羊年歲末年度溫柔回顧與 3 個關鍵目標規劃。"],
@@ -2255,6 +2260,7 @@
           sources: {
             "gemini-special": "✨ Gemini Exclusive",
             "notebooklm": "📓 Google Notebook",
+            "ai-studio": "⚡ Google AI Studio",
             "business-docs": "📊 Business Reports & Slides",
             "client-pitch": "🤝 Client Pitch Playbook",
             "learning-methods": "🎓 Learning Methods",
@@ -2270,6 +2276,7 @@
           sourceGuides: {
             "gemini-special": ["Best on: Google Gemini (Gems / @Workspace / Deep Research / Canvas)", "Paste directly into Gemini chat, or save Gem prompts into your left-sidebar Gems instructions for reuse."],
             "notebooklm": ["Best on: Google Notebook (Upload sources first)", "Upload PDFs, docs, YouTube links, or notes first; paste Audio/Video/Slide/Infographic prompts into Studio custom instructions."],
+            "ai-studio": ["Best on: Google AI Studio (Build / Live API / Structured Outputs / Code Execution)", "Toggle the matching right-panel capability (Structured Outputs, Grounding, Code Execution, or Stream Realtime) for best accuracy and lower cost."],
             "business-docs": ["Best on: Gemini Pro / Claude / ChatGPT", "For executive reports, metrics analysis, and slide decks—enable 🎭 Persona above to match your exact voice."],
             "client-pitch": ["Best on: Gemini / Claude / ChatGPT", "Pick the card matching your client's style or zodiac sign to tailor your opener, anticipate objections, and avoid landmines."],
             "learning-methods": ["Best on: Gemini / ChatGPT / Claude (Interactive 1-on-1)", "No file upload required—start Feynman, active recall, deliberate practice, or 1-Day Life Reset immediately. (For specific textbooks/notes, use 📓 Google Notebook.)"],
@@ -2286,9 +2293,12 @@
           guideTitle: "📖 How to Use This Prompts Hub",
           guideSubtitle: "4 simple steps to get personalized, zero-fluff outputs from Gemini, GPT, or Claude",
           guideDone: "Got it, let's start",
-          changelogSummary: "🕒 Last Updated: 2027-01-01 | Relaunched as PromptCraft TW: Independent Editorial UI, 3-Device Layouts & Eye-Care Palette (604 total)",
+          changelogSummary: "🕒 Last Updated: 2027-01-01 | Launched Dedicated \"⚡ Google AI Studio\" Tab (6 categories, 34 prompts — 633 total)",
           changelogHint: "Click to expand changelog ▾",
           changelogItems: [
+            ["2027-01-01", "⚡ Launched dedicated \"⚡ Google AI Studio\" top-level tab organized into 6 categories with 18 new prompts (34 total): Build Web & App Studio, Structured JSON & Automation (Function Calling / Receipts / Support Triage), Multimodal Video & Image (File Slicing / Screen-to-SOP / Multi-Image QA), Live Voice & Interpreter (Live API), Tuning/Evals/Cost Control, and Grounding & Code Execution (633 total)."],
+            ["2027-01-01", "🚀 Added 6 high-utility tool-specific prompts: Google Notebook (client deal brief & version diff table), Antigravity (5-point read-only site audit & safe codebase onboarding plan), and Google AI Studio (Structured Outputs JSON Schema kit & System Instruction/eval tuning lab) (615 total)."],
+            ["2027-01-01", "🆕 After auditing all 604 prompts (0 errors), added 5 new Dec 2026 release prompts: GPT Live 1.2 camera/screen-share coaching, GPT Your Dot private meeting tracker, GPT layered audio/SFX generation, Google Notebook Web-Search-Off closed-book audit, and GPT financial side-by-side screener (609 total)."],
             ["2027-01-01", "✨ Redesigned as independent editorial journal \"PromptCraft TW\" with Noto Serif TC display headings, warm eye-care paper palette (#f2efe9 light / #1b1d1c dark), enlarged readable fonts, dedicated Desktop/Tablet/Mobile interfaces (sidebar + split Studio modal, iPadOS horizontal rails, iOS floating glass bottom bar), and 3 featured spotlight cards."],
             ["2026-12-27", "🗓️ Weekly auto-update added 5 trilingual prompts: Google Notebook Comic Studio (Nano Banana 3) & Panel Revise, Gemini Helium & Deferred off-peak agent spec in AI Studio, 2027 New Year & Year-End Banquet photo-ready appreciation card, Gemini Canvas senior/kid large-text step-by-step interactive guide, and year-end client gratitude + zero-gap holiday handover card (604 total)."],
             ["2026-12-23", "🔄 Weekly auto-update test run added 4 trilingual prompts: Google Slides one-prompt full-deck restyle, Google Notebook single-slide Revise tool, Immersive Audio Overview (Beta) music/SFX director, and 2026 → 2027 Year-End Review & 3 Focus Goals."],
@@ -2378,6 +2388,7 @@
           sources: {
             "gemini-special": "✨ Gemini 専用",
             "notebooklm": "📓 Google Notebook 専用",
+            "ai-studio": "⚡ Google AI Studio 専用",
             "business-docs": "📊 ビジネス資料・報告書",
             "client-pitch": "🤝 顧客別プレゼン対策",
             "learning-methods": "🎓 効率的な学習法",
@@ -2393,6 +2404,7 @@
           sourceGuides: {
             "gemini-special": ["推奨：Google Gemini（Gems / @Workspace / Deep Research / Canvas）", "Geminiのチャット欄に直接貼り付けるか、Gem用プロンプトは左メニューの「Gems」指示欄にご登録のうえ繰り返しご活用ください。"],
             "notebooklm": ["推奨：Google Notebook（先に資料を追加してください）", "PDF・文書・YouTube・メモをソースとして追加したうえでご利用ください。音声・動画・スライド・インフォグラフィック系はStudioのカスタム指示欄へ貼り付けます。"],
+            "ai-studio": ["推奨：Google AI Studio（Build・Live API・構造化出力・Code Execution）", "用途に合わせて右側パネルの機能（構造化出力／Grounding／Code Execution／Stream Realtime）を切り替えてご利用ください。"],
             "business-docs": ["推奨：Gemini Pro / Claude / ChatGPT", "正式な報告書・データ分析・プレゼン構成の作成に適しております。上部の「🎭 文体設定の自動反映」で立場と文体をご指定いただくと自然な仕上がりになります。"],
             "client-pitch": ["推奨：Gemini / Claude / ChatGPT", "ご商談やご提案の前に、お取引先のタイプや星座に合わせてお選びください。提案書の草案を添えることで、改善点や想定質問を事前にご確認いただけます。"],
             "learning-methods": ["推奨：Gemini / ChatGPT / Claude（一問一答の対話形式）", "資料のアップロード不要で、ファインマン学習法・アクティブリコール・意図的練習・1日人生見直しプログラムをすぐにお試しいただけます。（特定の教材で学ぶ場合は「📓 Google Notebook 専用」をご活用ください。）"],
@@ -2409,9 +2421,12 @@
           guideTitle: "📖 本プロンプト集のご利用方法",
           guideSubtitle: "4つのステップで、Gemini・ChatGPT・Claude から自然で的確な回答を引き出していただけます",
           guideDone: "承知いたしました。利用を開始する",
-          changelogSummary: "🕒 最終更新：2027-01-01｜独立メディア風「PromptCraft TW」全面リニューアル×3端末専用UI×目に優しい配色（全604件）",
+          changelogSummary: "🕒 最終更新：2027-01-01｜「⚡ Google AI Studio 専用」タブを独立新設（6分類34件・全633件）",
           changelogHint: "クリックで更新履歴を開閉 ▾",
           changelogItems: [
+            ["2027-01-01", "⚡ 「⚡ Google AI Studio 専用」を独立タブへ昇格し、6分類＋新規18件（計34件）を整備いたしました：Build Web・アプリ開発、構造化抽出・自動化、マルチモーダル映像・画像、リアルタイム音声・通訳（Live API）、調整・評価・コスト最適化、検索根拠・コード分析（全633件）。"],
+            ["2027-01-01", "🚀 定番ツールの実用プロンプト6件を追加いたしました：Google Notebook（顧客資料一括整理・新旧文書差分表）、Antigravity（公開前5項目総点検・既存プロジェクト引継計画）、Google AI Studio（構造化JSON Schema設計・System Instruction＆検証ケース調整）（全615件）。"],
+            ["2027-01-01", "🆕 全604件の検証（エラー0件）を完了し、2026年12月公開の新機能プロンプト5件を追加いたしました：GPT Live 1.2 カメラ・画面共有案内、GPT Your Dot 会議サイドチャット追跡、GPT 多層サウンド・効果音生成、Google Notebook Web検索オフ資料準拠チェック、GPT 複数企業・金融横並び比較（全609件）。"],
             ["2027-01-01", "✨ 独立プロンプト誌「PromptCraft TW」として全面刷新いたしました：Noto Serif TC の見出し、目に優しい暖色ペーパー配色、大きめの読みやすい文字サイズに加え、PC・タブレット・スマホ別の専用操作UIおよび特集カード3種を導入いたしました。"],
             ["2026-12-27", "🗓️ 週次自動更新として5件の3言語プロンプトを追加いたしました：Google Notebook コミック生成（Nano Banana 3）＆部分改訂、Google AI Studio「Gemini Helium」× Deferred 非同期バッチ設計、2027年元旦・忘年会写真合成対応カード、Gemini Canvas シニア・親子向け「1画面1手順」大文字ガイド、および年末年始感謝状×連休前引き継ぎメモ（全604件）。"],
             ["2026-12-23", "🔄 週次自動更新のテスト実行として4件を追加いたしました：Google スライド全体一括リデザイン、Google Notebook 単一スライド改訂（Revise）、没入型音声概要（Beta）演出指示、2026→2027年 年末振り返り＆重点3目標設計。"],
@@ -2442,6 +2457,7 @@
         "all",
         "gemini-special",
         "notebooklm",
+        "ai-studio",
         "business-docs",
         "client-pitch",
         "learning-methods",

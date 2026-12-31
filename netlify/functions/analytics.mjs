@@ -463,7 +463,7 @@ const DASHBOARD_HTML = `<!doctype html>
         : '<tr><td colspan="6" class="muted">目前尚無資料，訪客開始瀏覽／複製後就會自動累計。</td></tr>';
 
       const SOURCE_NAMES = {
-        notebooklm:"📓 Google Notebook 專用", "gemini-special":"✨ Gemini 專屬",
+        notebooklm:"📓 Google Notebook 專用", "ai-studio":"⚡ Google AI Studio 專用", "gemini-special":"✨ Gemini 專屬",
         "business-docs":"💼 商務文件", "client-pitch":"🎯 客戶提案",
         "learning-methods":"🎓 高效學習方法", antigravity:"🚀 Antigravity 專用",
         "latest-2026":"🔥 2026 最新", universal:"🌐 通用提示詞",
