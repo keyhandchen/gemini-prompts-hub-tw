@@ -466,7 +466,7 @@ const DASHBOARD_HTML = `<!doctype html>
         notebooklm:"📓 Google Notebook 專用", "ai-studio":"⚡ Google AI Studio 專用", "gemini-special":"✨ Gemini 專屬",
         "business-docs":"💼 商務文件", "client-pitch":"🎯 客戶提案",
         "learning-methods":"🎓 高效學習方法", antigravity:"🚀 Antigravity 專用",
-        "latest-2026":"🔥 2026 最新", universal:"🌐 通用提示詞",
+        "latest-2026":"（舊）2026 最新", universal:"🌐 通用提示詞",
         "zh-templates":"🇹🇼 繁中實用模板", agents:"🤖 AI 代理",
         writing:"✍️ 台灣去 AI 味寫作", guides:"📖 提示工程指南"
       };
