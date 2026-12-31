@@ -15,7 +15,10 @@
       } catch {}
     })();
   </script>
-  <title>Gemini 專屬提示詞一站式點選庫（繁中整合版）</title>
+  <title>靈感指令所 PromptCraft TW — 台灣繁中 AI 提示詞誌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light dark;
@@ -1051,6 +1054,687 @@
       border-color: var(--accent);
       color: #ffffff;
     }
+
+    /* ============================================================
+       Apple-Minimalist 3-Device Dedicated UI (2027)
+       - Desktop (>= 1025px): Glass navbar + left sidebar + 3-col grid + split studio modal
+       - Tablet  (641-1024px): iPadOS horizontal segmented rails + 2-col touch grid
+       - Mobile  (<= 640px):  iOS single-hand feed + 1/2 step pickers + fixed glass bottom bar
+       ============================================================ */
+    :root {
+      color-scheme: light dark;
+      /* 柔和護眼配色：日間暖紙米白 × 溫潤炭灰 ｜ 夜間柔霧暖深灰 × 柔和米字 */
+      --bg: light-dark(#f2efe9, #1b1d1c);
+      --surface: light-dark(#faf8f4, #242726);
+      --surface-subtle: light-dark(#e8e3d9, #2e3230);
+      --border: light-dark(rgba(44, 42, 38, 0.11), rgba(228, 225, 216, 0.13));
+      --text: light-dark(#2c2a26, #e4e1d8);
+      --text-muted: light-dark(#5f5b52, #aaa69c);
+      --accent: light-dark(#3b6f8c, #7fb0cc);
+      --accent-hover: light-dark(#2f5b74, #96c1d9);
+      --accent-on: light-dark(#faf8f4, #14222b);
+      --accent-soft: light-dark(rgba(59, 111, 140, 0.12), rgba(127, 176, 204, 0.18));
+      --accent-text: light-dark(#2c566e, #a5cde3);
+      --success: light-dark(#2d7455, #6bc49c);
+      --star: light-dark(#b2741f, #e0b363);
+      --shadow: light-dark(0 1px 3px rgba(44, 42, 38, 0.05), 0 2px 6px rgba(0, 0, 0, 0.35));
+      --shadow-lg: light-dark(0 10px 26px rgba(44, 42, 38, 0.09), 0 14px 36px rgba(0, 0, 0, 0.5));
+      --radius: 18px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+      letter-spacing: 0.005em;
+    }
+
+    .brand-icon {
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      background: var(--text);
+      color: var(--surface);
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .brand h1 {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand p { font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.01em; }
+
+    /* Independent Editorial Hero Band */
+    .editorial-hero {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 28px 26px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+    }
+    .hero-headline {
+      margin: 0;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    .hero-sub {
+      margin: 12px 0 0;
+      max-width: 600px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .hero-stat-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .spotlight-card {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .spotlight-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+    .spotlight-num {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .spotlight-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .spotlight-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .spotlight-cta {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .library-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .library-heading h2 {
+      margin: 0;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .library-heading span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 1024px) {
+      .editorial-hero { padding: 24px 20px 20px; }
+      .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-stat-pill { align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .editorial-hero { padding: 18px 14px 16px; }
+      .hero-top { margin-bottom: 14px; gap: 12px; }
+      .hero-headline { font-size: 25px; }
+      .hero-sub { font-size: 14px; margin-top: 8px; }
+      .hero-stat-pill { display: none; }
+      .spotlight-grid {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 10px;
+        padding-bottom: 4px;
+      }
+      .spotlight-grid::-webkit-scrollbar { display: none; }
+      .spotlight-card { flex: 0 0 80%; padding: 15px 16px; }
+      .spotlight-title { font-size: 16px; }
+      .library-heading h2 { font-size: 17px; }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      padding: 12px 28px;
+      gap: 10px;
+    }
+    .search-input {
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      padding: 9px 38px 9px 38px;
+    }
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .ui-lang-group {
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      padding: 3px;
+    }
+    .ui-lang-btn {
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .ui-lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .fav-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Device indicator badge (subtle) */
+    .device-pill {
+      display: none;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100dvh - 100px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 4px 12px 6px;
+    }
+    .app-shell .tabs {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+    .app-shell .tab {
+      width: 100%;
+      justify-content: space-between;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      font-weight: 500;
+      background: transparent;
+      border-color: transparent;
+      color: var(--text);
+      text-align: left;
+    }
+    .app-shell .tab:hover {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      color: var(--text);
+    }
+    .app-shell .tab[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-text);
+      font-weight: 600;
+      box-shadow: none;
+    }
+    .app-shell .container {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .workspace-changelog {
+      margin-top: 0;
+      margin-bottom: 14px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      box-shadow: none;
+    }
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .quick-chips-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-right: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+    .tab-guide {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .cat-pill {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      gap: 13px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      box-shadow: var(--shadow-lg);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+    }
+    .card-summary {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .card-actions {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      gap: 9px;
+    }
+    .card-actions .btn {
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card-actions .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+    .card-actions .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-on);
+    }
+    .badge {
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .status-bar {
+      font-size: 14px;
+    }
+    .badge.slot-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: none;
+    }
+    .bottom-actions-bar {
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Split 2-Column Studio Dialog on Desktop */
+    @media (min-width: 920px) {
+      #promptDialog:modal {
+        width: min(1100px, calc(100vw - 40px));
+        height: min(86dvh, 820px);
+        max-height: calc(100dvh - 36px);
+        border-radius: 22px;
+      }
+      #promptDialog .dialog-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+        overflow: hidden;
+        padding: 18px 22px;
+        flex: 1;
+      }
+      .studio-left {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      .studio-right {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+        min-height: 0;
+      }
+      .studio-right .prompt-textarea {
+        flex: 1;
+        min-height: 360px;
+        height: 100%;
+        resize: none;
+        border-radius: 14px;
+        font-size: 15px;
+        line-height: 1.75;
+        padding: 16px;
+      }
+    }
+    .studio-left, .studio-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 💻 Medium Desktop (1025-1200px): 2 columns for breathing room */
+    @media (min-width: 1025px) and (max-width: 1220px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* 📱 Tablet (641px - 1024px): Dedicated iPadOS Horizontal Segmented Rail + 2-Col Touch Grid */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .topbar-inner { padding: 12px 20px; }
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 20px 56px;
+        gap: 14px;
+        width: 100%;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+        min-width: 0;
+        width: 100%;
+      }
+      .sidebar-label { display: none; }
+      .app-shell .container { min-width: 0; width: 100%; max-width: 100%; }
+      .app-shell .tabs {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 2px 6px;
+        gap: 8px;
+      }
+      .app-shell .tabs::-webkit-scrollbar { display: none; }
+      .app-shell .tab {
+        width: auto;
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 9px 16px;
+        min-height: 44px;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .app-shell .tab[aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      .cats-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .cats-bar::-webkit-scrollbar { display: none; }
+      .cat-pill { flex: 0 0 auto; min-height: 38px; font-size: 13.5px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      #statusHint { display: none; }
+      .card { padding: 18px; }
+      .card-actions .btn { min-height: 44px; font-size: 13.5px; }
+      .bottom-actions-bar { padding: 14px; gap: 10px; }
+      .bottom-actions-bar .fav-toggle { min-height: 44px; padding: 9px 16px; font-size: 14px; }
+    }
+
+    /* 📲 Mobile (<= 640px): Dedicated iOS Single-Hand UI + Floating Bottom Tab Bar */
+    @media (max-width: 640px) {
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .topbar {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--surface);
+      }
+      .topbar-inner { padding: 12px 14px; }
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px 14px 20px;
+        gap: 10px;
+        width: 100%;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+        min-width: 0;
+        width: 100%;
+      }
+      .sidebar-label { display: none; }
+      .app-shell .container { min-width: 0; width: 100%; max-width: 100%; }
+      .app-shell .tabs {
+        display: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-top: 6px;
+      }
+      .app-shell .tabs.mobile-open { display: flex; }
+      .app-shell .tab {
+        width: auto;
+        min-height: 40px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 13.5px;
+      }
+      .app-shell .tab[aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 16px; border-radius: 18px; }
+      .card-actions .btn { min-height: 44px; font-size: 14px; }
+      .quick-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin-bottom: 10px;
+      }
+      .quick-chips::-webkit-scrollbar { display: none; }
+      .quick-chip { flex: 0 0 auto; padding: 6px 12px; font-size: 13px; }
+      .workspace-changelog { padding: 10px 13px; font-size: 12.5px; margin-bottom: 10px; }
+
+      /* iOS Floating Glass Bottom Tab Bar */
+      .bottom-actions-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 40;
+        margin: 0;
+        padding: 6px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        border-radius: 22px;
+        background: color-mix(in srgb, var(--surface) 84%, transparent);
+        backdrop-filter: saturate(180%) blur(22px);
+        -webkit-backdrop-filter: saturate(180%) blur(22px);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+      }
+      .bottom-actions-bar .fav-toggle {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        min-height: 54px;
+        padding: 6px 2px;
+        border-radius: 16px;
+        border: none;
+        background: transparent;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bottom-actions-bar .fav-toggle span:first-child {
+        font-size: 18px;
+        line-height: 1;
+      }
+      .bottom-actions-bar .fav-toggle[aria-pressed="true"] {
+        background: var(--accent-soft);
+        color: var(--accent-text);
+      }
+      .site-footer {
+        padding-bottom: 20px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1058,10 +1742,10 @@
     <div class="topbar-inner">
       <div class="header-row">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">✦</div>
+          <div class="brand-icon" aria-hidden="true">靈</div>
           <div>
-            <h1 id="brandTitle">Gemini ＆ 三大 AI 提示詞點選庫</h1>
-            <p id="brandSubtitle">Gemini 專屬 × GPT / Claude 通用 × 台灣專家角色 × 去 AI 味寫作規則</p>
+            <h1 id="brandTitle">靈感指令所</h1>
+            <p id="brandSubtitle">PromptCraft TW · 繁英日三語 AI 提示詞誌</p>
           </div>
         </div>
 
@@ -1080,54 +1764,98 @@
           <span id="themeIcon">🌙</span> <span id="themeLabel">夜間護眼</span>
         </button>
       </div>
+    </div>
+  </header>
 
-      <details id="changelogBox" class="changelog-box">
-        <summary>
-          <span id="changelogSummary">🕒 最近更新：2026-12-10</span>
-          <span id="changelogHint" class="changelog-meta">點此展開更新內容 ▾</span>
-        </summary>
-        <ul id="changelogList" class="changelog-list"></ul>
-      </details>
+  <section class="editorial-hero" id="editorialHero" aria-label="精選主題">
+    <div class="hero-top">
+      <div>
+        <div class="hero-eyebrow" id="heroEyebrow">PROMPTCRAFT TW · 獨立編輯精選</div>
+        <h2 class="hero-headline" id="heroHeadline">寫給台灣人的<br>AI 靈感與指令誌</h2>
+        <p class="hero-sub" id="heroSub">不用背咒語、也不用整句重打。挑好專題、點選幾個欄位，即可一鍵複製到 Google Notebook、Gemini、ChatGPT 或 Claude。</p>
+      </div>
+      <div class="hero-stat-pill" aria-hidden="true">
+        <span class="hero-stat-num" id="heroTotalNum">604</span>
+        <span class="hero-stat-label" id="heroTotalLabel">筆繁／英／日三語指令</span>
+      </div>
+    </div>
+    <div class="spotlight-grid" id="spotlightGrid">
+      <button type="button" class="spotlight-card" data-spot="cards">
+        <span class="spotlight-num">01 · FEATURED</span>
+        <span class="spotlight-title">2027 羊年與台灣節慶賀卡</span>
+        <span class="spotlight-desc">支援上傳自己的照片、8 種 Q 版造型、對象敬語與背景地點，告別俗氣長輩圖。</span>
+        <span class="spotlight-cta">前往賀卡專題 →</span>
+      </button>
+      <button type="button" class="spotlight-card" data-spot="notebook">
+        <span class="spotlight-num">02 · WORKSPACE</span>
+        <span class="spotlight-title">Google Notebook 錄音・漫畫・音樂</span>
+        <span class="spotlight-desc">課堂／會議／研習獨立整理、10 種大師畫風與 BPM 樂器一鍵調整。</span>
+        <span class="spotlight-cta">探索 Notebook 專區 →</span>
+      </button>
+      <button type="button" class="spotlight-card" data-spot="slides">
+        <span class="spotlight-num">03 · PRODUCTIVITY</span>
+        <span class="spotlight-title">Google Slides 與職場高情商</span>
+        <span class="spotlight-desc">整份簡報批次改版、台灣職場回信、理財決策與長輩大字照顧卡。</span>
+        <span class="spotlight-cta">查看職場工具 →</span>
+      </button>
+    </div>
+  </section>
 
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="專區導覽">
+      <div class="sidebar-label" id="sidebarLabel">📂 專區導覽</div>
       <button id="mobileTabToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="sourceTabs">
         <span id="mobileTabLabel"><span class="step-badge">1 先按我</span><span class="picker-text">切換專區</span></span>
         <span class="picker-chevron" aria-hidden="true">▼</span>
       </button>
       <nav class="tabs" role="tablist" aria-label="提示詞來源分類" id="sourceTabs"></nav>
-    </div>
-  </header>
+    </aside>
 
-  <main class="container">
-    <div id="tabGuideBar" class="tab-guide" aria-live="polite"></div>
-    <button id="mobileCatToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="categoryBar" hidden>
-      <span id="mobileCatLabel"><span class="step-badge step-badge-2">2 再按我</span><span class="picker-text">子分類</span></span>
-      <span class="picker-chevron" aria-hidden="true">▼</span>
-    </button>
-    <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
-    <div class="status-bar">
-      <span id="resultCount">載入中...</span>
-      <span id="statusHint">點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem</span>
-    </div>
-    <section id="cardsGrid" class="grid" aria-live="polite"></section>
-    <div id="loadMoreWrap" class="load-more-wrap" hidden>
-      <button id="loadMoreBtn" class="btn" type="button">顯示更多提示詞</button>
-    </div>
+    <main class="container">
+      <div class="library-heading">
+        <h2 id="libraryHeadingTitle">瀏覽完整指令庫</h2>
+        <span id="libraryHeadingSub">支援關鍵字搜尋與一鍵快篩</span>
+      </div>
+      <details id="changelogBox" class="changelog-box workspace-changelog">
+        <summary>
+          <span id="changelogSummary">🕒 最近更新：2026-12-27</span>
+          <span id="changelogHint" class="changelog-meta">點此展開更新內容 ▾</span>
+        </summary>
+        <ul id="changelogList" class="changelog-list"></ul>
+      </details>
 
-    <div class="bottom-actions-bar" aria-label="常用功能捷徑">
-      <button id="favFilterBtn" class="fav-toggle" type="button" aria-pressed="false">
-        <span>★</span> <span id="favLabel">我的最愛</span> <span id="favCount">0</span>
+      <div id="quickChips" class="quick-chips" aria-label="熱門關鍵字快篩"></div>
+      <div id="tabGuideBar" class="tab-guide" aria-live="polite"></div>
+      <button id="mobileCatToggle" class="mobile-picker-btn" type="button" aria-expanded="false" aria-controls="categoryBar" hidden>
+        <span id="mobileCatLabel"><span class="step-badge step-badge-2">2 再按我</span><span class="picker-text">子分類</span></span>
+        <span class="picker-chevron" aria-hidden="true">▼</span>
       </button>
-      <button id="globalPersonaToggle" class="fav-toggle" type="button" aria-pressed="false" title="切換是否自動在所有提示詞帶入您的個性">
-        <span>🎭</span> <span id="globalPersonaLabel">個性套用：關</span>
-      </button>
-      <button id="howToUseBtn" class="fav-toggle" type="button">
-        <span>📖</span> <span id="howToUseLabel">如何使用</span>
-      </button>
-      <a id="openGeminiLink" class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
-        ✦ 開啟 Gemini ↗
-      </a>
-    </div>
-  </main>
+      <div id="categoryBar" class="cats-bar" aria-label="子分類篩選"></div>
+      <div class="status-bar">
+        <span id="resultCount">載入中...</span>
+        <span id="statusHint">點卡片可填寫變數或套用 Gemini 強化格式，或直接點「一鍵複製」貼到 Gemini / Gem</span>
+      </div>
+      <section id="cardsGrid" class="grid" aria-live="polite"></section>
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <button id="loadMoreBtn" class="btn" type="button">顯示更多提示詞</button>
+      </div>
+
+      <div class="bottom-actions-bar" aria-label="常用功能捷徑">
+        <button id="favFilterBtn" class="fav-toggle" type="button" aria-pressed="false">
+          <span>★</span> <span id="favLabel">我的最愛</span> <span id="favCount">0</span>
+        </button>
+        <button id="globalPersonaToggle" class="fav-toggle" type="button" aria-pressed="false" title="切換是否自動在所有提示詞帶入您的個性">
+          <span>🎭</span> <span id="globalPersonaLabel">個性套用：關</span>
+        </button>
+        <button id="howToUseBtn" class="fav-toggle" type="button">
+          <span>📖</span> <span id="howToUseLabel">如何使用</span>
+        </button>
+        <a id="openGeminiLink" class="fav-toggle" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+          <span>✦</span> <span>開啟 Gemini</span>
+        </a>
+      </div>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <a id="footerCollabLink" href="mailto:keyhandchen@gmail.com" title="寄信給 keyhandchen@gmail.com">✉ keyhand協作</a>
@@ -1148,18 +1876,8 @@
     </div>
 
     <div class="dialog-body">
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <div id="langSwitch" class="lang-switch" hidden>
-          <button type="button" class="lang-btn active" data-lang="zh">繁體中文版</button>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-          <button type="button" class="lang-btn" data-lang="ja">日本語版</button>
-        </div>
-        <button id="geminiBoostBtn" type="button" class="btn" aria-pressed="false" style="padding:6px 12px; font-size:12.5px;">
-          ✨ 套用 Gemini 繁中強化格式
-        </button>
-      </div>
-
-      <div id="varsBox" class="vars-box" hidden>
+      <div class="studio-left">
+        <div id="varsBox" class="vars-box" hidden>
         <div id="varsTitle" class="vars-title">✏️ 偵測到可替換欄位，直接填寫即可即時套入下方提示詞：</div>
         <div id="varsGrid" class="vars-grid"></div>
       </div>
@@ -1232,8 +1950,21 @@
           </div>
         </div>
       </details>
+      </div>
 
-      <textarea id="dialogTextarea" class="prompt-textarea" aria-label="完整提示詞內容"></textarea>
+      <div class="studio-right">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <div id="langSwitch" class="lang-switch" hidden>
+            <button type="button" class="lang-btn active" data-lang="zh">繁體中文版</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="ja">日本語版</button>
+          </div>
+          <button id="geminiBoostBtn" type="button" class="btn" aria-pressed="false" style="padding:6px 12px; font-size:12.5px;">
+            ✨ 套用 Gemini 繁中強化格式
+          </button>
+        </div>
+        <textarea id="dialogTextarea" class="prompt-textarea" aria-label="完整提示詞內容"></textarea>
+      </div>
     </div>
 
     <div class="dialog-footer">
@@ -1268,7 +1999,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261223bg"></script>
+  <script src="data.js?v=20261227wk"></script>
   <script>
     (() => {
       const ALL_ITEMS = Array.isArray(window.PROMPTS_DATA) ? window.PROMPTS_DATA : [];
@@ -1432,9 +2163,10 @@
           guideTitle: "📖 如何使用本提示詞點選庫",
           guideSubtitle: "4 個步驟，讓 Gemini / GPT / Claude 寫出最貼近您個人風格的回答",
           guideDone: "我知道了，開始使用",
-          changelogSummary: "🕒 最近更新：2026-12-23｜每週自動精選試跑：新增 4 筆（Slides 全份改版／Notebook 單頁修訂／沉浸式語音／2027 羊年目標，全站 599 筆）",
+          changelogSummary: "🕒 最近更新：2026-12-27｜每週自動精選：新增 5 筆（Google Notebook 漫畫工作室／Gemini Helium／2027 元旦尾牙賀卡／Canvas 銀髮親子圖卡／歲末交接信，全站 604 筆）",
           changelogHint: "點此展開／收合更新紀錄 ▾",
           changelogItems: [
+            ["2026-12-27", "🗓️ 每週自動精選更新新增 5 筆三語提示詞：Google Notebook「漫畫工作室（Nano Banana 3）」直式條漫與單格 Revise 修訂、Google AI Studio「Gemini Helium」代理 × Deferred 離峰批次架構、2027 元旦・尾牙感恩合照賀卡（正體繁中大字）、Gemini Canvas 銀髮與親子「一步一頁」大字互動圖卡網頁、以及台灣職場／業務歲末感謝信 × 連假前零漏接交接卡（全站共 604 筆）。"],
             ["2026-12-23", "🔄 每週自動更新試跑新增 4 筆三語提示詞：Google Slides 一句話整份簡報批次改版、Google Notebook 單頁投影片精準修訂（Revise）、沉浸式語音總覽（Beta）配樂轉場音效導演指令、以及 2026 → 2027 羊年歲末年度溫柔回顧與 3 個關鍵目標規劃。"],
             ["2026-12-22", "📓 Google Notebook 專用同步新增 3 筆 Google 2026 官方技巧：專案 Notebook 初始化盤點（#10）、手機隨身錄音×手寫拍照整合（#21）、簡報與影片總覽生成前共創審稿（#22）。"],
             ["2026-12-22", "🌐 精選自 Google 官方《70 of our most helpful tips and prompts of 2026》（2026-12-21），累計新增 22 筆台灣工作／業務／生活／學習提示詞：涵蓋 Sheets 批次查資料附來源、Docs Markdown、Chrome 一鍵 Skill、Gmail 長串追蹤、Gemini Live 早報、Canvas 閃卡／報價計算器、互動 3D 模擬、考科出題詳解、長條款與退費拆解、Canvas 旅遊行程、Antigravity /swarm、AI Studio 原生 Android，以及履歷、訂閱盤點、送禮、房間改造、穿搭、清冰箱、旅遊比較、草圖轉 App、精準改圖與防詐檢查。"],
@@ -1553,9 +2285,10 @@
           guideTitle: "📖 How to Use This Prompts Hub",
           guideSubtitle: "4 simple steps to get personalized, zero-fluff outputs from Gemini, GPT, or Claude",
           guideDone: "Got it, let's start",
-          changelogSummary: "🕒 Last Updated: 2026-12-23 | Weekly Test Run: Added 4 curated prompts (Slides, Notebook Revise, Immersive Audio, 2027 Review — 599 total)",
+          changelogSummary: "🕒 Last Updated: 2026-12-27 | Weekly Update: Added 5 curated prompts (Notebook Comic Studio, Gemini Helium, 2027 Card, Canvas Senior Guide, Year-End Handover — 604 total)",
           changelogHint: "Click to expand changelog ▾",
           changelogItems: [
+            ["2026-12-27", "🗓️ Weekly auto-update added 5 trilingual prompts: Google Notebook Comic Studio (Nano Banana 3) & Panel Revise, Gemini Helium & Deferred off-peak agent spec in AI Studio, 2027 New Year & Year-End Banquet photo-ready appreciation card, Gemini Canvas senior/kid large-text step-by-step interactive guide, and year-end client gratitude + zero-gap holiday handover card (604 total)."],
             ["2026-12-23", "🔄 Weekly auto-update test run added 4 trilingual prompts: Google Slides one-prompt full-deck restyle, Google Notebook single-slide Revise tool, Immersive Audio Overview (Beta) music/SFX director, and 2026 → 2027 Year-End Review & 3 Focus Goals."],
             ["2026-12-22", "📓 Added 3 Google 2026 Notebook prompts: Project Notebook starter audit (#10), mobile audio recorder + handwritten note synthesis (#21), and pre-render slide/video co-creation review (#22)."],
             ["2026-12-22", "🌐 Curated 22 practical prompts from Google's official \"70 of our most helpful tips and prompts of 2026\" (Dec 21, 2026): Sheets batch research, Docs Markdown, Chrome Skills, Gmail thread tracking, Live morning briefing, Canvas flashcards/calculators, interactive 3D sims, exam quizzes, fine-print decoder, Canvas trip planner, Antigravity /swarm, native Android in AI Studio, plus resume, subscription audit, gifts, room refresh, stylist, leftovers, 3-style trips, sketch-to-app, single-part edits & scam checks."],
@@ -1674,9 +2407,10 @@
           guideTitle: "📖 本プロンプト集のご利用方法",
           guideSubtitle: "4つのステップで、Gemini・ChatGPT・Claude から自然で的確な回答を引き出していただけます",
           guideDone: "承知いたしました。利用を開始する",
-          changelogSummary: "🕒 最終更新：2026-12-23｜週次自動更新テスト：最新4件を追加（全599件）",
+          changelogSummary: "🕒 最終更新：2026-12-27｜週次自動更新：最新5件を追加（Notebookコミック／Gemini Helium／2027元旦カード／Canvasシニアガイド／年末引き継ぎ・全604件）",
           changelogHint: "クリックで更新履歴を開閉 ▾",
           changelogItems: [
+            ["2026-12-27", "🗓️ 週次自動更新として5件の3言語プロンプトを追加いたしました：Google Notebook コミック生成（Nano Banana 3）＆部分改訂、Google AI Studio「Gemini Helium」× Deferred 非同期バッチ設計、2027年元旦・忘年会写真合成対応カード、Gemini Canvas シニア・親子向け「1画面1手順」大文字ガイド、および年末年始感謝状×連休前引き継ぎメモ（全604件）。"],
             ["2026-12-23", "🔄 週次自動更新のテスト実行として4件を追加いたしました：Google スライド全体一括リデザイン、Google Notebook 単一スライド改訂（Revise）、没入型音声概要（Beta）演出指示、2026→2027年 年末振り返り＆重点3目標設計。"],
             ["2026-12-22", "📓 Google Notebook 専用に3件を追加いたしました：プロジェクト専用Notebook初期点検（#10）、スマホ録音×手書きメモ写真統合（#21）、スライド・動画概要の生成前レビュー（#22）。"],
             ["2026-12-22", "🌐 Google公式ブログ「70 of our most helpful tips and prompts of 2026」（2026年12月21日公開）より、仕事・生活・学習に役立つ計22件を追加いたしました（スプレッドシート出典付き一括調査・Docs Markdown・Chrome Skill・Gmail長文追跡・朝の音声ブリーフィング・Canvas暗記カード／計算機・3Dモデル・試験クイズ・規約チェック・旅のしおり・Antigravity /swarm・AI StudioネイティブAndroidほか）。"],
@@ -1834,11 +2568,14 @@
             device: window.innerWidth <= 640 ? "mobile" : "desktop",
             host: location.hostname || "local",
           });
-          if (navigator.sendBeacon) {
-            navigator.sendBeacon(ANALYTICS_COLLECT_URL, new Blob([payload], { type: "application/json" }));
-          } else {
-            fetch(ANALYTICS_COLLECT_URL, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
-          }
+          fetch(ANALYTICS_COLLECT_URL, {
+            method: "POST",
+            body: payload,
+            headers: { "Content-Type": "application/json" },
+            mode: "cors",
+            credentials: "omit",
+            keepalive: true,
+          }).catch(() => {});
         } catch {}
       }
       if (!sessionStorage.getItem("prompts_hub_pv_sent")) {
@@ -1891,7 +2628,112 @@
         }
       }
 
+      function renderEditorialHero() {
+        const totalNum = document.getElementById("heroTotalNum");
+        if (totalNum) totalNum.textContent = ALL_ITEMS.length.toLocaleString();
+        const bt = document.getElementById("brandTitle");
+        const bs = document.getElementById("brandSubtitle");
+        const ey = document.getElementById("heroEyebrow");
+        const hl = document.getElementById("heroHeadline");
+        const hs = document.getElementById("heroSub");
+        const htl = document.getElementById("heroTotalLabel");
+        const lht = document.getElementById("libraryHeadingTitle");
+        const lhs = document.getElementById("libraryHeadingSub");
+        if (uiLang === "en") {
+          if (bt) bt.textContent = "PromptCraft TW";
+          if (bs) bs.textContent = "Independent Trilingual AI Prompt Journal";
+          if (ey) ey.textContent = "PROMPTCRAFT TW · INDEPENDENT EDITION";
+          if (hl) hl.innerHTML = "Curated AI Prompts<br>Built for Real Work & Life";
+          if (hs) hs.textContent = "No prompt memorization or endless rewriting. Pick a topic, tap a few options, and copy straight into Google Notebook, Gemini, ChatGPT, or Claude.";
+          if (htl) htl.textContent = "trilingual prompts";
+          if (lht) lht.textContent = "Explore the Library";
+          if (lhs) lhs.textContent = "Search or filter by section & category";
+        } else if (uiLang === "ja") {
+          if (bt) bt.textContent = "PromptCraft TW";
+          if (bs) bs.textContent = "三言語AIプロンプト専門誌";
+          if (ey) ey.textContent = "PROMPTCRAFT TW · 独立エディション";
+          if (hl) hl.innerHTML = "実務と暮らしに寄り添う<br>厳選AIプロンプト誌";
+          if (hs) hs.textContent = "難しい指示文を覚える必要はありません。テーマを選んで項目をタップするだけで、Google Notebook・Gemini・ChatGPT・Claude へすぐお使いいただけます。";
+          if (htl) htl.textContent = "件（繁・英・日）";
+          if (lht) lht.textContent = "プロンプト一覧";
+          if (lhs) lhs.textContent = "検索やカテゴリですばやく絞り込み";
+        } else {
+          if (bt) bt.textContent = "靈感指令所";
+          if (bs) bs.textContent = "PromptCraft TW · 繁英日三語 AI 提示詞誌";
+          if (ey) ey.textContent = "PROMPTCRAFT TW · 獨立編輯精選";
+          if (hl) hl.innerHTML = "寫給台灣人的<br>AI 靈感與指令誌";
+          if (hs) hs.textContent = "不用背咒語、也不用整句重打。挑好專題、點選幾個欄位，即可一鍵複製到 Google Notebook、Gemini、ChatGPT 或 Claude。";
+          if (htl) htl.textContent = "筆繁／英／日三語指令";
+          if (lht) lht.textContent = "瀏覽完整指令庫";
+          if (lhs) lhs.textContent = "支援關鍵字搜尋與一鍵快篩";
+        }
+        const sg = document.getElementById("spotlightGrid");
+        if (sg && !sg.dataset.bound) {
+          sg.dataset.bound = "1";
+          sg.querySelectorAll(".spotlight-card").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const spot = btn.dataset.spot;
+              state.query = "";
+              searchInput.value = "";
+              clearSearch.classList.remove("show");
+              state.shown = state.pageSize;
+              if (spot === "cards") {
+                state.source = "gemini-special";
+                state.category = "🧧 台灣節慶與賀卡圖片";
+              } else if (spot === "notebook") {
+                state.source = "notebooklm";
+                state.category = "全部";
+              } else if (spot === "slides") {
+                state.source = "gemini-special";
+                state.category = "📊 Google Slides 簡報專用";
+              }
+              renderTabs();
+              renderCategories();
+              renderCards();
+              const target = document.querySelector(".app-shell");
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          });
+        }
+      }
+
+      function renderQuickChips() {
+        renderEditorialHero();
+        const box = document.getElementById("quickChips");
+        const sbLabel = document.getElementById("sidebarLabel");
+        if (sbLabel) {
+          sbLabel.textContent = uiLang === "ja" ? "📂 カテゴリ一覧" : uiLang === "en" ? "📂 Sections" : "📂 專區導覽";
+        }
+        if (!box) return;
+        const label = uiLang === "ja" ? "人気検索：" : uiLang === "en" ? "Quick find:" : "熱門快篩：";
+        const tags = uiLang === "ja"
+          ? ["年賀", "録音", "スライド", "漫画", "音楽", "旅行", "お薬", "2027"]
+          : uiLang === "en"
+          ? ["Lunar New Year", "Meeting", "Slides", "Comic", "Music", "Trip", "Quiz", "2027"]
+          : ["羊年", "賀卡", "錄音", "Google Slides", "漫畫", "音樂", "藥袋", "旅遊", "2027"];
+        box.innerHTML = `<span class="quick-chips-label">${escapeHtml(label)}</span>`;
+        for (const kw of tags) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "quick-chip";
+          b.textContent = kw;
+          b.addEventListener("click", () => {
+            searchInput.value = kw;
+            state.source = "all";
+            state.category = "全部";
+            state.query = kw.toLowerCase();
+            state.shown = state.pageSize;
+            clearSearch.classList.add("show");
+            renderTabs();
+            renderCategories();
+            renderCards();
+          });
+          box.appendChild(b);
+        }
+      }
+
       function renderTabs() {
+        renderQuickChips();
         const counts = { all: ALL_ITEMS.length };
         for (const item of ALL_ITEMS) {
           counts[item.source] = (counts[item.source] || 0) + 1;
@@ -2045,7 +2887,13 @@
           top.className = "card-top";
           const badges = document.createElement("div");
           badges.className = "badges";
+          const slotMatches = getPrompt(item).match(/\[[^\]\n]{1,360}\](?!\()/g);
+          const slotCount = slotMatches ? new Set(slotMatches).size : 0;
+          const slotBadge = slotCount > 0
+            ? `<span class="badge slot-badge">⚡ ${slotCount}${uiLang === "ja" ? "項目選択可" : uiLang === "en" ? " slots" : " 個選項"}</span>`
+            : "";
           badges.innerHTML = `<span class="badge">${escapeHtml(getCat(item))}</span>` +
+            slotBadge +
             (state.source === "all" ? `<span class="badge subtle">${escapeHtml(getSourceLabel(item.source))}</span>` : "");
 
           const star = document.createElement("button");
